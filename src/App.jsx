@@ -161,6 +161,40 @@ function Novenytar({ novenyek, onNoveny, agyasLista, q, setQ, fej }) {
   );
 }
 
+function FaKartya({ fa, novenyek, szerkeszthet, onMent, onNoveny, onClose }) {
+  const [v, setV] = useState({ nev: fa.faFelul?.nev || '', latin: fa.latin || '', noveny: fa.noveny || '', felvesz: false });
+  const [folyik, setFolyik] = useState(false); const [hiba, setHiba] = useState(null);
+  useEffect(() => setV({ nev: fa.faFelul?.nev || '', latin: fa.latin || '', noveny: fa.noveny || '', felvesz: false }), [fa.id]);
+  const kapcsolt = novenyek.find((p) => p.id === (fa.noveny || ''));
+  const ment = async (e) => {
+    e.preventDefault(); setFolyik(true); setHiba(null);
+    try { await onMent(fa, v); } catch (err) { setHiba(err.message); } finally { setFolyik(false); }
+  };
+  return (
+    <aside className="kartya" role="dialog" aria-label="Fa">
+      <button className="bezar" onClick={onClose} aria-label="Bezárás">×</button>
+      <div className="kod-sor"><div className="kod">🌳</div><span className="kod-teljes">{fa.id.startsWith('h') ? 'hátsó kert' : 'fa'}</span></div>
+      <div className="hu">{fa.faFelul?.nev || fa.nev}</div>
+      {fa.latin && <div className="la">{fa.latin}</div>}
+      <div className="tenyek"><div><span>Lombkorona</span><b>kb. {(fa.r * 2).toFixed(1).replace('.', ',')} m</b></div><div><span>Típus</span><b>{fa.tipus === 'orokzold' ? 'örökzöld' : 'lombhullató'}</b></div></div>
+      {kapcsolt && <button className="tv-noveny" onClick={() => onNoveny(kapcsolt)}><b>{kapcsolt.magyar || kapcsolt.latin}</b><i>{kapcsolt.kod} – megnyitom a kártyáját</i></button>}
+      {szerkeszthet && (
+        <form className="szerk" onSubmit={ment} style={{ marginTop: 14 }}>
+          <label>Milyen fa ez?<input value={v.nev} placeholder="pl. Diófa, Meggyfa, Nyírfa" onChange={(e) => setV({ ...v, nev: e.target.value })} /></label>
+          <label>Latin név (ha tudod)<input value={v.latin} placeholder="pl. Juglans regia" onChange={(e) => setV({ ...v, latin: e.target.value })} /></label>
+          <label>Kapcsolás a növénylistához<select value={v.noveny} onChange={(e) => setV({ ...v, noveny: e.target.value, felvesz: false })}>
+            <option value="">nincs</option>
+            {novenyek.filter((p) => p.kategoria === 'kert').sort((a, b) => (a.magyar || '').localeCompare(b.magyar || '', 'hu')).map((p) => <option key={p.id} value={p.id}>{p.magyar || p.latin} ({p.kod || p.id})</option>)}
+          </select></label>
+          {!v.noveny && <label className="pipa"><input type="checkbox" checked={v.felvesz} onChange={(e) => setV({ ...v, felvesz: e.target.checked })} /> Vegyük fel a Növénytárba is</label>}
+          {hiba && <div className="uzenet hiba">{hiba}</div>}
+          <button className="fo-gomb" disabled={folyik || !v.nev.trim()}>{folyik ? 'Mentés…' : 'Mentés'}</button>
+        </form>
+      )}
+    </aside>
+  );
+}
+
 function NovenytarOldal({ novenyek, onNoveny, agyasLista }) {
   const [nezet, setNezet] = useState(() => mentett('tar-nezet', 'kert'));
   const [q, setQ] = useState('');
@@ -192,6 +226,7 @@ export default function App() {
   const [agyas, setAgyas] = useState(null);
   const [kiv, setKiv] = useState(null);
   const [ajanloCel, setAjanloCel] = useState(null);
+  const [faKiv, setFaKiv] = useState(null);
   const [beall, setBeall] = useState(false);
   const [munkamenet, setMunkamenet] = useState(undefined);
   const [profil, setProfil] = useState(null);
@@ -236,6 +271,25 @@ export default function App() {
     setNovenyek((l) => [...l, uj]);
     setKiv(uj);
   };
+  const faMent = async (fa, v) => {
+    let noveny = v.noveny || null;
+    if (!noveny && v.felvesz) {
+      const gen = (v.latin.trim().split(/\s+/)[0] || '').replace(/[^A-Za-z]/g, '');
+      const vanGen = gen && novenyek.find((p) => (p.latin || '').startsWith(gen + ' '));
+      const foglalt = new Set(novenyek.map((p) => p.rovid));
+      let pre = vanGen?.rovid || (gen.length >= 3 ? gen.slice(0, 3).toUpperCase() : 'FAK');
+      if (!vanGen && foglalt.has(pre) && pre !== 'FAK') pre = (gen[0] + gen.slice(-2)).toUpperCase();
+      const szam = Math.max(0, ...novenyek.filter((p) => p.rovid === pre).map((p) => +(p.id.split('-')[1] || 0))) + 1;
+      const id = `${pre}-${String(szam).padStart(2, '0')}`;
+      const uj = { id, kod: id, rovid: pre, magyar: v.nev.trim(), latin: v.latin.trim() || null, zona: 'fa', kategoria: 'kert', agyas: null, honapok: [], szin: null,
+        megjegyzes: 'A hátsó kert fája – a térképről felvéve.', viragzas: null, metszes: null, apolas: null };
+      await elemMent('noveny', uj); setNovenyek((l) => [...l, uj]); noveny = id;
+    }
+    const elem = { ...(fa.faFelul || {}), id: 'to-fa-' + fa.id, alap: fa.id, fa: true, nev: v.nev.trim(), latin: v.latin.trim() || null, noveny };
+    await elemMent('to', elem);
+    setTovekDb((l) => [...l.filter((x) => x.id !== elem.id), elem]);
+    setFaKiv({ ...fa, nev: elem.nev, latin: elem.latin, noveny, faFelul: elem });
+  };
   const frissit = async () => {
     setFrissul(true); setHiba(null);
     try { await adatFrissites(); await betolt(); } catch (e) { setHiba(e.message); } finally { setFrissul(false); }
@@ -252,7 +306,7 @@ export default function App() {
   if (munkamenet === undefined) return <div className="betolt"><Logo meret={56} /></div>;
   if (!munkamenet) return <Belepes nev={nev} logo={<Logo meret={64} />} />;
   const agyasLista = [...ALAP_AGYASOK, ...agyasokDb.map((b) => b.betu)];
-  const terkepProps = { novenyek, honap, setHonap, reteg, setReteg, kivalasztott: kiv, agyas, setAgyas };
+  const terkepProps = { novenyek, honap, setHonap, reteg, setReteg, kivalasztott: kiv, agyas, setAgyas, onFa: (t) => { setKiv(null); setFaKiv(t); } };
   const testverek = kiv ? novenyek.filter((p) => rovidKod(p) === rovidKod(kiv)) : null;
   const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];
 
@@ -301,6 +355,7 @@ export default function App() {
         onMent={() => { kilepesOr.current?.ment(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
         onElvet={() => { kilepesOr.current?.elvet(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
         onMegse={() => setKilepKerdes(null)} />}
+      {faKiv && !kiv && <FaKartya fa={faKiv} novenyek={novenyek} szerkeszthet={szerkeszthet} onMent={faMent} onNoveny={(p) => { setFaKiv(null); setKiv(p); }} onClose={() => setFaKiv(null)} />}
       {ajanloCel && <Ajanlo cel={ajanloCel} novenyek={novenyek} tovekDb={tovekDb} onNoveny={setKiv} onClose={() => setAjanloCel(null)} />}
       <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} agyasLista={agyasLista}
         onFelvesz={felvesz} onAjanlo={(p) => { setAjanloCel({ tipus: 'noveny', p }); setKiv(null); }} kertbenVan={kiv?.katalogus && novenyek.some((p) => latinKulcs(p.latin) === latinKulcs(kiv.latin))} />

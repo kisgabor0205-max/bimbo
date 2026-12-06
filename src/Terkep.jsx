@@ -18,7 +18,7 @@ function agyasKeret(id, sajat) {
 }
 const zonaSzin = (z) => (z === 'magas' || z === 'fa' ? 'var(--high)' : z === 'kozep' ? 'var(--mid)' : 'var(--low)');
 
-export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas, tovekDb = [], agyasokDb = [], szerk = null, onAjanlo }) {
+export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas, tovekDb = [], agyasokDb = [], szerk = null, onAjanlo, onFa }) {
   const [vb, setVb] = useState(TELJES);
   const [lomb, setLomb] = useState(() => { try { return localStorage.getItem('lomb') !== '0'; } catch { return true; } });
   const lombValt = () => setLomb((v) => { try { localStorage.setItem('lomb', v ? '0' : '1'); } catch { /* */ } return !v; });
@@ -56,6 +56,8 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     if (h / w > asp) w = h / asp; else h = w * asp;
     setVb([(x0 + x1) / 2 - w / 2, H - (y0 + y1) / 2 - h / 2, w, h]);
   }, [szerkKulcs]); // eslint-disable-line react-hooks/exhaustive-deps
+  const faAdat = (t) => { const o = felul[t.id]; return o ? { ...t, nev: o.nev || t.nev, latin: o.latin, noveny: o.noveny || null, faFelul: o } : t; };
+  const klikFa = (fn) => (e) => { if (drag.current?.moved) return; e.stopPropagation(); fn(); };
   const telek = (e) => { const [lx, ly] = toLocal(e); return [lx, H - ly]; };
   const agyasNal = (x, y) => {
     for (const b of agyasokDb) if (pontBent([x, y], b.pontok)) return b.betu;
@@ -280,7 +282,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             ))}
 
             {/* fák */}
-            {FAK.map((t) => (
+            {FAK.map((t0) => { const t = faAdat(t0); return (
               <g key={t.id} opacity={agyas && agyas !== 'A' ? 0.55 : 1}>
                 {lomb ? (<>
                 <circle cx={t.x} cy={t.y} r={t.r} fill={t.szin} fillOpacity={t.tipus === 'orokzold' ? 0.4 : 0.28} filter="url(#akvarell)" pointerEvents="none" />
@@ -289,8 +291,10 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
                 {lomb && [0, 1, 2, 3, 4, 5].map((k) => (
                   <line key={k} x1={t.x} y1={t.y} x2={t.x + Math.cos(k * 1.047) * t.r * 0.7} y2={t.y + Math.sin(k * 1.047) * t.r * 0.7} stroke="var(--ink)" strokeOpacity=".35" strokeWidth=".035" pointerEvents="none" />
                 ))}
+                {onFa && <circle className="fa-torzs" cx={t.x} cy={t.y} r={Math.max(0.3, Math.min(t.r * 0.35, 0.6))} fill="var(--paper)" fillOpacity=".01" stroke="none" onClick={klikFa(() => onFa(t))} />}
+                {onFa && <circle cx={t.x} cy={t.y} r={0.12} fill={t.nev !== t0.nev ? 'var(--acc)' : 'var(--ink)'} fillOpacity=".55" pointerEvents="none" />}
               </g>
-            ))}
+            ); })}
             <circle cx={TER_B.x} cy={TER_B.y} r={TER_B.r} fill="var(--side)" stroke="var(--soft)" strokeWidth=".03" />
             <path d={AKNA} fill="#b9b2a6" stroke="var(--ink)" strokeWidth={sw(.05)} />
             <circle cx={CSOBOGO.x} cy={CSOBOGO.y} r={CSOBOGO.r} fill="#bcd8e6" stroke="#6f9db5" strokeWidth=".05" filter="url(#ceruza)" />
@@ -369,7 +373,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           <text x="-1.7" y={ty(17.5)} className="t-ut" style={fs(.9)} transform={`rotate(-90 -1.7 ${ty(17.5)})`}>közút</text>
           <text x="10" y={ty(-1.9)} className="t-ut" style={fs(.9)}>Bajcsy-Zsilinszky utca</text>
           <text x="16.1" y={ty(10.3)} className="t-nagy" style={fs(1.4)}>HÁZ</text>
-          <text x="17.35" y={ty(18.3)} className="t-kicsi" style={fs(.75)}>garázs</text>
+          <text x="17.35" y={ty(19.8)} className="t-kicsi" style={fs(.75)}>garázs</text>
           <text x="10.7" y={ty(14.4)} className="t-kicsi" style={fs(.75)}>terasz</text>
           <text x="4.2" y={ty(18.2)} className="t-kicsi" style={fs(.75)}>kocsibeálló</text>
           <text x="7.3" y={ty(12.5)} className="t-kicsi" style={fs(.6)} transform={`rotate(-90 7.3 ${ty(12.5)})`}>járda</text>
@@ -386,7 +390,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           {reszlet && <text x={19.1} y={ty(1.6) + 0.1} className="t-kicsi" style={fs(.5)}>vízóra</text>}
           {reszlet && <text x={CSOBOGO.x} y={ty(CSOBOGO.y) - 0.6} className="t-kicsi" style={fs(.75)}>csobogó</text>}
           {reszlet && <text x={MADARETETO.x} y={ty(MADARETETO.y) + 0.5} className="t-kicsi" style={fs(.6)}>madáretető</text>}
-          {reszlet && FAK.filter((t) => t.id.startsWith('olaj')).map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.12} className="t-kicsi" style={fs(.7)}>olajfa</text>)}
+          {FAK.map(faAdat).filter((t) => t.faFelul?.nev || (reszlet && t.id.startsWith('olaj'))).map((t) => <text key={t.id} x={t.x} y={ty(t.y) + Math.min(t.r * 0.55, 0.9) + 0.35} className="t-kicsi t-fanev" style={fs(.7)} pointerEvents="none">{t.faFelul?.nev || 'olajfa'}</text>)}
           <g transform={`translate(21.6 ${ty(31.5)}) rotate(35)`} opacity={reszlet ? 0 : 1}>
             <path d="M0 0.9 L0 -0.9 M-0.35 -0.45 L0 -0.9 L0.35 -0.45" stroke="var(--ink)" strokeWidth=".09" fill="none" />
             <text x="0" y="-1.15" className="t-kicsi" style={fs(.75)}>É</text>

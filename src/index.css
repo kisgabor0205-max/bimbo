@@ -264,3 +264,4 @@ svg.szerk-ultet{ cursor:copy; }
 .chips .ajanlo-gomb{ background:var(--paper); border-color:var(--acc); color:var(--acc); font-weight:700; }
 @media (max-width: 760px){ .ajanlo{ left:8px; right:8px; top:auto; bottom:62px; width:auto; max-height:72vh; } .chips{ flex-wrap:wrap; } }
 .ajanlo-nev{ display:block; } .forras-cimke{ display:inline-block; }
+.fa-torzs{ cursor:pointer; } .t-fanev{ font-family:var(--hand); fill:var(--ink); }
