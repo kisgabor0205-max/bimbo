@@ -50,15 +50,15 @@ export const LEPCSO = [[11.6, 7.14], [12.84, 7.14], [12.84, 8.4], [11.6, 8.4]];
 export const BEJARAT = { x: 12.84, y1: 7.2, y2: 8.4 };
 
 export const ELEMEK = {
-  kavics: poly([[0, 16.45], [0, 19.7], [8.1, 19.7], [11.2, 22.7], [11.2, 19.47], [12.53, 19.47], [12.53, 16.45]]),
+  kavics: poly([[0, 16.45], [0, 19.7], [8.1, 19.7], [11.2, 22.7], [12.53, 22.7], [12.53, 16.45]]),
   // földszinti alaprajz (m=1:50): konyha–előszoba szárny X 12,84-ig, az étkező kiugrása X 11,89-ig, a nappali X 12,53-ig
   terasz: poly([[9.7, 12.25], [12.53, 12.25], [12.53, 16.17], [9.7, 16.17]]),
   haz: poly([[12.84, 4.55], [12.84, 8.4], [11.89, 8.4], [11.89, 12.25], [12.53, 12.25], [12.53, 16.17], [20, 16.17], [20, 4.55]]),
   garazs: poly([[12.53, 16.17], [20, 16.17], [20, 19.47], [12.53, 19.47]]), // 3,30 × 7,47 m: a ház hátsó végétől, a kapuja a kocsibeálló felé
   // második garázs az első mellett (a hátsó kert felé), a kocsibeálló töréséig
-  garazs2: poly([[11.2, 19.47], [20, 19.47], [20, 22.7], [11.2, 22.7]]),
+  garazs2: poly([[12.53, 19.47], [20, 19.47], [20, 22.7], [12.53, 22.7]]),
   // pincelejáró: a kiugró étkező előtt, a terasz felőli oldalon, 1,8 m hosszan (szélessége kb. 1 m)
-  pince: poly([[10.9, 10.45], [11.89, 10.45], [11.89, 12.25], [10.9, 12.25]]),
+  pince: poly([[9.7, 10.45], [11.89, 10.45], [11.89, 12.25], [9.7, 12.25]]), // a háztól a járdáig
 };
 
 export const kor = (x, y, r) => `M${f(x - r)} ${f(y)} a${r} ${r} 0 1 0 ${f(2 * r)} 0 a${r} ${r} 0 1 0 ${f(-2 * r)} 0 Z`;

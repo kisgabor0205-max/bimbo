@@ -318,3 +318,6 @@ svg.forgatva text.forg-allo{ rotate:0deg; }
 .t-bejarat{ fill:var(--acc); font-weight:700; }
 .t-meret{ fill:var(--acc); font-weight:700; text-anchor:middle; paint-order:stroke; stroke:var(--paper); font-family:var(--body, inherit); }
 .t-meret.t-el{ fill:var(--ink); }
+.hatter-feltolt{ display:block; text-align:center; cursor:pointer; margin:6px 0; }
+.hatter-kiskep{ width:42px; height:42px; object-fit:cover; border-radius:6px; cursor:pointer; }
+.tv-agyas.on{ background:color-mix(in srgb, var(--acc) 12%, transparent); border-radius:8px; }

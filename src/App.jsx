@@ -246,6 +246,8 @@ export default function App() {
   const [agyasokDb, setAgyasokDb] = useState([]);
   const [teendoDb, setTeendoDb] = useState([]);
   const [kertelemekDb, setKertelemekDb] = useState([]);
+  const [hatterek, setHatterek] = useState([]); // kézzel rajzolt tervek fotói (a Tervezőben a térkép alá): helyzet, méret
+  const [hatterKepek, setHatterKepek] = useState({}); // a képek külön sorban (hatterkep-<id>), hogy igazításkor ne töltődjenek fel újra
   const [nyersKat, setNyersKat] = useState([]);
   const [importUzenet, setImportUzenet] = useState(null);
   const [tolt, setTolt] = useState(false);
@@ -264,6 +266,8 @@ export default function App() {
       const [pr, nv, tv, ag, ve, te, be, ke] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas'), adatverzio(), elemekBetolt('teendo'), elemekBetolt('beallitas'), elemekBetolt('terv')]);
       setKertelemekDb(ke);
       setNyersKat(be.filter((b) => b.id.startsWith('katalogus-nyers-')));
+      setHatterek(be.filter((b) => b.id.startsWith('hatter-')));
+      setHatterKepek(Object.fromEntries(be.filter((b) => b.id.startsWith('hatterkep-')).map((b) => ['hatter-' + b.id.slice('hatterkep-'.length), b.kep])));
       setTeendoDb(te);
       setVerzio(ve);
       setProfil(pr); setNovenyek(nv); setTovekDb(tv); setAgyasokDb(ag.sort((a, b) => a.betu.localeCompare(b.betu)));
@@ -397,7 +401,7 @@ export default function App() {
         {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} onAjanlo={(id, nev) => setAjanloCel({ tipus: 'agyas', id, nev })} onNyomtat={(id, nev) => setNyomtatCel({ id, nev })} />}
         {lap === 'tar' && <NovenytarOldal novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} katalogus={katalogus} />}
         {lap === 'tervezo' && (szerkeszthet
-          ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb} kertelemekDb={kertelemekDb} setKertelemekDb={setKertelemekDb} katalogus={katalogus} onFelvesz={(k) => felvesz(k, false)}
+          ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb} kertelemekDb={kertelemekDb} setKertelemekDb={setKertelemekDb} katalogus={katalogus} onFelvesz={(k) => felvesz(k, false)} hatterek={hatterek} setHatterek={setHatterek} hatterKepek={hatterKepek} setHatterKepek={setHatterKepek}
               terkepProps={terkepProps} onNoveny={(p) => p && setKiv(p)} kilepesOr={kilepesOr} />
           : <Hamarosan cim="Tervező" szoveg="A tervezéshez szerkesztői jog kell – szólj Gábornak." />)}
         {lap === 'teendok' && <Teendok novenyek={novenyek} teendoDb={teendoDb} setTeendoDb={setTeendoDb} szerkeszthet={szerkeszthet} onNoveny={(p) => p && setKiv(p)} />}

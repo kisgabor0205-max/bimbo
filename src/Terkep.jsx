@@ -158,6 +158,15 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     try { svg.current.setPointerCapture(e.pointerId); } catch { /* */ }
     huz.current = { el, start: telek(e), x: e.clientX, y: e.clientY, moved: false, pos: null };
   };
+  const hatterMod = szerk?.eszkoz === 'hatter';
+  const hatterLe = (hk) => (e) => {
+    if (!hatterMod) return;
+    e.stopPropagation();
+    pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pointers.current.size > 1) { megszakit(); return; }
+    try { svg.current.setPointerCapture(e.pointerId); } catch { /* */ }
+    huz.current = { hk, start: telek(e), x: e.clientX, y: e.clientY, moved: false, pos: null };
+  };
   const onMove = (e) => {
     if (!pointers.current.has(e.pointerId)) return;
     const prev = [...pointers.current.values()];
@@ -183,6 +192,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
       const [px, py] = telek(e);
       if (h.fogas != null) { if (!h.kezdve) { h.kezdve = true; szerk.onFogasKezd?.(); } szerk.onFogasHuz(h.fogas, kerek(px), kerek(py)); return; }
       if (h.el) { h.pos = { elem: true, id: h.el.id, dx: kerek(px - h.start[0]), dy: kerek(py - h.start[1]) }; setHuzPoz(h.pos); return; }
+      if (h.hk) { h.pos = { hatter: true, id: h.hk.id, dx: kerek(px - h.start[0]), dy: kerek(py - h.start[1]) }; setHuzPoz(h.pos); return; }
       h.pos = { id: h.t.id, x: kerek(px + h.dx), y: kerek(py + h.dy) };
       setHuzPoz(h.pos);
       return;
@@ -211,6 +221,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
       const h = huz.current; huz.current = null;
       if (h.fogas != null) { if (!h.moved) szerk.onFogasValaszt(h.fogas); return; }
       if (h.el) { if (h.moved && h.pos) szerk.onElemHuz(h.el, h.pos.dx, h.pos.dy); else szerk.onElemValaszt(h.el); setHuzPoz(null); return; }
+      if (h.hk) { if (h.moved && h.pos) szerk.onHatterHuz(h.hk, h.pos.dx, h.pos.dy); else szerk.onHatterValaszt?.(h.hk); setHuzPoz(null); return; }
       if (h.moved && h.pos) { szerk.onToHuz(h.t, h.pos.x, h.pos.y, agyasNal(h.pos.x, h.pos.y)); setHuzPoz(null); }
       else szerk.onToValaszt(h.t);
       return;
@@ -350,7 +361,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <path d={ELEMEK.garazs} fill="var(--mid)" fillOpacity=".35" stroke="var(--ink)" strokeWidth={sw(.06)} filter="url(#ceruza)" />
             <path d={ELEMEK.garazs2} fill="var(--mid)" fillOpacity=".25" stroke="var(--ink)" strokeWidth={sw(.06)} filter="url(#ceruza)" />
             <path d={ELEMEK.pince} fill="var(--side)" stroke="var(--ink)" strokeWidth={sw(.04)} />
-            {[0.25, 0.5, 0.75, 1.0, 1.25, 1.5].map((d) => <line key={d} x1={10.9} y1={12.25 - d} x2={11.89} y2={12.25 - d} stroke="var(--ink)" strokeOpacity=".45" strokeWidth={sw(.025)} />)}
+            {[0.25, 0.5, 0.75, 1.0, 1.25, 1.5].map((d) => <line key={d} x1={9.7} y1={12.25 - d} x2={11.89} y2={12.25 - d} stroke="var(--ink)" strokeOpacity=".45" strokeWidth={sw(.025)} />)}
 
             <path d={KAVICS_B} fill="var(--side)" /><path d={KAVICS_B} fill="url(#kavicsm)" />
             {/* ágyások */}
@@ -446,6 +457,18 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
               );
             })}
 
+            {/* kézzel rajzolt terv fotója (csak a Tervezőben) – áttetszően, a méretre igazítva */}
+            {(szerk?.hatterek || []).filter((hk) => hk.lathato !== false).map((hk) => {
+              const dx = huzPoz?.hatter && huzPoz.id === hk.id ? huzPoz.dx : 0, dy = huzPoz?.hatter && huzPoz.id === hk.id ? huzPoz.dy : 0;
+              const w = hk.szel, h = hk.szel * (hk.arany || 1);
+              return (
+                <g key={hk.id} transform={`translate(${hk.cx + dx} ${hk.cy + dy}) rotate(${-(hk.forg || 0)}) scale(1 -1)`} opacity={hk.atl ?? 0.5}
+                  pointerEvents={hatterMod ? undefined : 'none'} onPointerDown={hatterLe(hk)} style={hatterMod ? { cursor: 'grab' } : undefined}>
+                  <image href={hk.kep} x={-w / 2} y={-h / 2} width={w} height={h} preserveAspectRatio="none" />
+                  {hatterMod && szerk.kijeloltHatter === hk.id && <rect x={-w / 2} y={-h / 2} width={w} height={h} fill="none" stroke="var(--acc)" strokeWidth={sw(.08)} strokeDasharray={`${sw(.3)} ${sw(.15)}`} />}
+                </g>);
+            })}
+
             {/* kijelölt tő */}
             {szerk?.kijelolt && (() => {
               const t = [...cTovek, ...cFak, ...egyeb, ...ujTovek].find((x) => x.id === szerk.kijelolt); if (!t) return null;
@@ -501,8 +524,8 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           <text x="10" y={ty(-1.9)} className="t-ut forg-allo" style={fs(.9)}>Bajcsy-Zsilinszky utca</text>
           <text x="15.95" y={ty(10.3)} className="t-nagy" style={fs(1.4)}>HÁZ</text>
           <text x="16.3" y={ty(17.8)} className="t-kicsi" style={fs(.75)}>garázs</text>
-          <text x="15.6" y={ty(21.1)} className="t-kicsi" style={fs(.75)}>garázs 2</text>
-          {reszlet && <text x="11.4" y={ty(11.35)} className="t-kicsi fuggoleges" style={fs(.4)} transform={forg ? undefined : `rotate(-90 11.4 ${ty(11.35)})`}>pincelejáró</text>}
+          <text x="16.3" y={ty(21.1)} className="t-kicsi" style={fs(.75)}>garázs 2</text>
+          {reszlet && <text x="10.8" y={ty(11.35)} className="t-kicsi" style={fs(.45)}>pincelejáró</text>}
           <text x="11.1" y={ty(14.3)} className="t-kicsi" style={fs(.75)}>terasz</text>
           <text x="4.2" y={ty(18.2)} className="t-kicsi" style={fs(.75)}>kocsibeálló</text>
           <text x="9.2" y={ty(13.9)} className="t-kicsi fuggoleges" style={fs(.6)} transform={forg ? undefined : `rotate(-90 9.2 ${ty(13.9)})`}>járda</text>

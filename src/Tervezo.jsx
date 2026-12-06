@@ -8,6 +8,7 @@ const ESZKOZOK = [
   ['valaszt', 'Kijelölés, húzás', 'Koppints egy tőre a kijelöléshez, vagy húzd át máshová. Két ujjal nagyíts és mozgasd a térképet.'],
   ['ultet', 'Ültetés', 'Válassz növényt a listából, majd koppints a térképre, ahová kerüljön. Gépen a listából egérrel is ráhúzhatod.'],
   ['elem', 'Kertelemek', 'Válassz elemet lent. Tárgyat koppintással teszel le; utat, szegélyt, felületet pontonként rajzolsz. A meglévő elemeket koppintással jelölöd ki, húzással mozgatod.'],
+  ['hatter', 'Papírterv', 'Fotózd le a papírra rajzolt tervet: áttetszően a térkép alá kerül. Húzd a helyére, igazítsd a méretét és az elforgatását, aztán az Ágyások vagy a Kertelemek eszközzel rajzold át.'],
   ['rajz', 'Ágyások', 'Új ágyás: koppints a sarokpontokra – húzással a térképet mozgatod. Szabadkézi rajzhoz kapcsold be lent a kapcsolót, Pencillel mindig rajzol. Lent bármelyik ágyás formáját pontonként igazíthatod.'],
 ];
 const BETUK = 'DEFGHIJKLMNOPQRSTUVWXYZ';
@@ -67,7 +68,7 @@ function NovenyKereso({ novenyek, katalogus = [], ertek, alapSzoveg, onValaszt, 
   );
 }
 
-export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, tovekDb, setTovekDb, agyasokDb, setAgyasokDb, kertelemekDb = [], setKertelemekDb, terkepProps, onNoveny, kilepesOr }) {
+export default function Tervezo({ katalogus, onFelvesz, hatterek = [], setHatterek, hatterKepek = {}, setHatterKepek, novenyek, setNovenyek, tovekDb, setTovekDb, agyasokDb, setAgyasokDb, kertelemekDb = [], setKertelemekDb, terkepProps, onNoveny, kilepesOr }) {
   const [eszkoz, setEszkoz] = useState('valaszt');
   const [kijelolt, setKijelolt] = useState(null); // tő
   const [varo, setVaro] = useState(null); // ültetésre váró növény id
@@ -86,7 +87,7 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
   const setVissza = (f) => setVisszaAllapot((v) => (visszaTar = typeof f === 'function' ? f(v) : f));
   const [allapot, setAllapot] = useState(null); // 'ment' | 'ok' | hiba szöveg
 
-  const setterek = { to: setTovekDb, agyas: setAgyasokDb, noveny: setNovenyek, [DB_TIPUS]: setKertelemekDb };
+  const setterek = { to: setTovekDb, agyas: setAgyasokDb, noveny: setNovenyek, [DB_TIPUS]: setKertelemekDb, beallitas: setHatterek };
   const helyiAllit = (tipus, id, uj) => setterek[tipus]((l) => (uj ? (l.some((x) => x.id === id) ? l.map((x) => (x.id === id ? uj : x)) : [...l, uj]) : l.filter((x) => x.id !== id)));
 
   // lépések: [{ tipus, id, uj (null = törlés), elott (null = nem létezett) }]
@@ -183,6 +184,33 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
     setIgazit({ elem: e, kulcs: 'elem:' + e.id, nev: elemNev(e), pontok: e.pontok.map((p) => [...p]), sima: !!e.sima, nyitott, szel: nyitott ? e.szel ?? TIPUSOK[e.tipus].szel : null, kiv: null, elott: e });
   };
   const rajzoltElem = elemTipus && TIPUSOK[elemTipus].fajta !== 'pont';
+
+  // --- papírterv (kézi rajz fotója) ---------------------------------------------
+  const [hatterKij, setHatterKij] = useState(null);
+  const [hatterToltes, setHatterToltes] = useState(null);
+  const hatterAkt = hatterek.find((h) => h.id === hatterKij) || null;
+  const hatterLepes = (h, v) => ({ tipus: 'beallitas', id: h.id, elott: h, uj: v ? { ...h, ...v } : null });
+  const csuszkaKezd = useRef(null); // csúszka húzásakor csak a végén mentünk
+  const hatterElo = (v) => { if (!hatterAkt) return; if (!csuszkaKezd.current) csuszkaKezd.current = hatterAkt; helyiAllit('beallitas', hatterAkt.id, { ...hatterAkt, ...v }); };
+  const hatterVeg = () => { const k = csuszkaKezd.current; csuszkaKezd.current = null; if (k && hatterAkt) vegrehajt([{ tipus: 'beallitas', id: k.id, elott: k, uj: hatterAkt }]); };
+  const hatterFeltolt = async (fajl) => {
+    if (!fajl) return; setHatterToltes('A kép feldolgozása…');
+    try {
+      const url = URL.createObjectURL(fajl);
+      const img = await new Promise((ok, hiba) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => hiba(new Error('nem olvasható kép')); i.src = url; });
+      const max = 1600, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      const kep = c.toDataURL('image/jpeg', 0.72);
+      const kulcs = uid();
+      await sorban(() => elemMent('beallitas', { id: 'hatterkep-' + kulcs, kep }));
+      setHatterKepek((m) => ({ ...m, ['hatter-' + kulcs]: kep }));
+      const uj = { id: 'hatter-' + kulcs, nev: (fajl.name || 'Papírterv').replace(/\.[^.]+$/, ''), arany: c.height / c.width, cx: 10, cy: 17.5, szel: 20, forg: 0, atl: 0.5, lathato: true };
+      await vegrehajt([{ tipus: 'beallitas', id: uj.id, elott: null, uj }]);
+      setHatterKij(uj.id); setHatterToltes(null);
+    } catch (e) { setHatterToltes('Nem sikerült: ' + e.message); }
+  };
+  const onHatterHuz = (h, dx, dy) => { vegrehajt([hatterLepes(h, { cx: Math.round((h.cx + dx) * 100) / 100, cy: Math.round((h.cy + dy) * 100) / 100 })]); setHatterKij(h.id); };
 
   // --- ágyás rajzolása ----------------------------------------------------------
   const onPont = (p, folyamatos) => {
@@ -293,6 +321,7 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
   const valt = (e) => ved(() => { setEszkoz(e); setKijelolt(null); setIgazit(null); rajzElvet(); setElemTipus(null); setElemKij(null); if (e !== 'ultet') setVaro(null); });
   const szerk = {
     eszkoz: igazit ? 'igazit' : eszkoz, kijelolt: kijelolt?.id, vazlat, sima, igazit, szabadkezi,
+    hatterek: hatterek.filter((h) => h.lathato !== false).map((h) => ({ ...h, kep: hatterKepek[h.id] })).filter((h) => h.kep), kijeloltHatter: hatterKij, onHatterHuz, onHatterValaszt: (h) => setHatterKij(h.id),
     elemTipus, kijeloltElem: elemKij, elemRajz: eszkoz === 'elem' && rajzoltElem, vazlatNyitott: eszkoz === 'elem' && rajzoltElem && TIPUSOK[elemTipus].fajta === 'vonal', vazlatSzel: eszkoz === 'elem' && rajzoltElem ? TIPUSOK[elemTipus].szel : null,
     onElemHuz, onElemValaszt: (e) => { setElemKij(e.id); setElemTipus(null); },
     sugo: igazit ? 'Húzd a pontokat a helyükre. Koppints egy pontra, hogy kijelöld (törléshez vagy utána új pont beszúrásához).' : ESZKOZOK.find((x) => x[0] === eszkoz)[2],
@@ -382,6 +411,39 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
               <button className="masod-gomb" disabled={igazit.kiv == null || igazit.pontok.length <= (igazit.nyitott ? 2 : 3)} onClick={pontTorol}>− Kijelölt pont</button>
             </div>
             <div className="small">Az új pont a kijelölt után kerül be (ha nincs kijelölt, a végére).</div>
+          </div>
+        )}
+
+        {eszkoz === 'hatter' && (
+          <div className="tv-blokk">
+            <div className="tv-cim">Papírterv a térkép alatt</div>
+            <label className="fo-gomb hatter-feltolt">📷 Fotó a papírtervről
+              <input type="file" accept="image/*" onChange={(e) => { hatterFeltolt(e.target.files?.[0]); e.target.value = ''; }} hidden />
+            </label>
+            {hatterToltes && <div className="small">{hatterToltes}</div>}
+            {hatterek.map((h) => (
+              <div key={h.id} className={'tv-agyas' + (h.id === hatterKij ? ' on' : '')}>
+                <img src={hatterKepek[h.id]} alt="" className="hatter-kiskep" onClick={() => setHatterKij(h.id)} />
+                <span className="tv-agyas-nev" onClick={() => setHatterKij(h.id)}>{h.nev}</span>
+                <button className="masod-gomb" onClick={() => vegrehajt([hatterLepes(h, { lathato: h.lathato === false })])} title="Látszik / rejtve">{h.lathato === false ? '🙈' : '👁'}</button>
+                <button className="masod-gomb" onClick={() => { if (window.confirm('Törlöd ezt a papírtervet?')) { vegrehajt([hatterLepes(h, null)]); setHatterKij(null); } }} aria-label="Törlés">×</button>
+              </div>))}
+            {hatterAkt && (<>
+              <div className="small">Húzd a képet a térképen a helyére (két ujjal közben nagyíthatsz). A méretet érdemes egy ismert hosszhoz igazítani, pl. a ház 11,62 m-es oldalához.</div>
+              <label className="tv-mezo">Szélesség: {String(hatterAkt.szel.toFixed(1)).replace('.', ',')} m
+                <input type="range" min="2" max="45" step="0.1" value={hatterAkt.szel} onChange={(e) => hatterElo({ szel: +e.target.value })} onPointerUp={hatterVeg} onKeyUp={hatterVeg} onTouchEnd={hatterVeg} /></label>
+              <label className="tv-mezo">Elforgatás: {Math.round(hatterAkt.forg || 0)}°
+                <input type="range" min="-180" max="180" step="0.5" value={hatterAkt.forg || 0} onChange={(e) => hatterElo({ forg: +e.target.value })} onPointerUp={hatterVeg} onKeyUp={hatterVeg} onTouchEnd={hatterVeg} /></label>
+              <div className="tv-sor">
+                <button className="masod-gomb" onClick={() => vegrehajt([hatterLepes(hatterAkt, { forg: ((hatterAkt.forg || 0) - 90 + 540) % 360 - 180 })])}>⟲ 90°</button>
+                <button className="masod-gomb" onClick={() => vegrehajt([hatterLepes(hatterAkt, { forg: ((hatterAkt.forg || 0) + 90 + 540) % 360 - 180 })])}>⟳ 90°</button>
+                <button className="masod-gomb" onClick={() => vegrehajt([hatterLepes(hatterAkt, { szel: Math.round(hatterAkt.szel * 0.98 * 100) / 100 })])}>− 2%</button>
+                <button className="masod-gomb" onClick={() => vegrehajt([hatterLepes(hatterAkt, { szel: Math.round(hatterAkt.szel * 1.02 * 100) / 100 })])}>+ 2%</button>
+              </div>
+              <label className="tv-mezo">Átlátszóság
+                <input type="range" min="0.1" max="1" step="0.05" value={hatterAkt.atl ?? 0.5} onChange={(e) => hatterElo({ atl: +e.target.value })} onPointerUp={hatterVeg} onKeyUp={hatterVeg} onTouchEnd={hatterVeg} /></label>
+              <div className="small">Ha a helyén van, válts az Ágyások vagy a Kertelemek eszközre: a kép ott is látszik, így át tudod rajzolni. A 👁 gombbal elrejtheted.</div>
+            </>)}
           </div>
         )}
 
