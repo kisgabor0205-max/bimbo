@@ -1,5 +1,7 @@
 // Nemzetség szerinti alapadatok a katalógus kiegészítéséhez (Claude kertészeti ismeretei; háziállat: ASPCA-lista szerint, ahol szerepel)
 export const NEMZ = {
+"Agave": {"hu": "Agávé", "kat": "évelő", "vir": "ritkán (évtizedek után)", "mag": "40–100 cm", "feny": "napos", "viz": "kevés (téli nedvességre érzékeny)", "tel": "−12…−20 °C (fajtól függ, szárazon)", "bep": false, "allat": "MÉRGEZŐ (nedv, enyhe–közepes) – macska, kutya"},
+"Strelitzia": {"hu": "Papagájvirág", "kat": "évelő", "vir": "tél–tavasz (dézsában)", "mag": "1–1,5 m", "feny": "napos – világos", "viz": "közepes", "tel": "nem télálló (+5 °C fölött teleltetendő)", "bep": false, "allat": "enyhén mérgező (termés, mag) – macska, kutya"},
 "Acanthus": {
 "hu": "Medveköröm",
 "kat": "évelő",
@@ -4941,6 +4943,8 @@ export const NEMZ = {
 }
 };
 export const FAJ = {
+"Prunus cerasifera": {"hu": "Vérszilva", "kat": "cserje, fa", "vir": "márc–ápr", "mag": "5–8 m", "feny": "napos", "viz": "kevés – közepes", "tel": "−25 °C", "bep": true, "allat": "‼ MÉRGEZŐ (levél, mag, kéreg) – macska, kutya"},
+"Olea europaea": {"hu": "Olajfa", "kat": "cserje, fa", "vir": "máj–jún", "mag": "2–5 m (dézsában kisebb)", "feny": "napos", "viz": "kevés", "tel": "−10…−12 °C (fiatalon téli takarás)", "bep": false, "allat": "nem mérgező (ASPCA)"},
 "Allium schoenoprasum": {
 "hu": "Metélőhagyma",
 "kat": "fűszer, haszon",

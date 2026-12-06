@@ -86,3 +86,42 @@ export async function adatFrissites() {
   if (error) throw error;
   return sorok.length;
 }
+
+// Egyszeri pótlás (2026-12-06): a két olajfa (olivafa.com) és a két vörös lombú fa (vérszilva) adatai
+const FA_POTLAS = 'beallitas-fak-2026-12';
+const FA_NOVENYEK = [
+  { elotag: 'OLE', fak: ['olaj1', 'olaj2'], magyar: 'Olajfa', latin: 'Olea europaea', viragzas: 'máj–jún', honapok: [5, 6], szin: null, magassag: '2–5 m', zona: 'fa',
+    feny: 'napos', viz: 'kevés', telallo: '−10…−12 °C (fiatalon téli takarás)', haziallat: 'nem mérgező (ASPCA)', beporzo: false,
+    metszes: 'Tavasszal, a fagyok elmúltával ritkító metszés: a befelé növő, keresztező és elhalt ágakat vedd ki.',
+    apolas: 'Tűző napra, jó vízelvezetésű helyre. Tartós fagyban a tövet takard, −10 °C alatt a koronára is tegyél fátyolfóliát.',
+    megjegyzes: 'Sandra’s Olive Trees (olivafa.com, Káptalantóti) – a fajta pontosítandó.' },
+  { elotag: 'PRU', fak: ['vf1', 'vf2'], magyar: 'Vérszilva', latin: 'Prunus cerasifera (bordó lombú)', viragzas: 'márc–ápr', honapok: [3, 4], szin: '#f0b7c6', magassag: '5–8 m', zona: 'fa',
+    feny: 'napos', viz: 'kevés – közepes', telallo: '−25 °C', haziallat: '‼ MÉRGEZŐ (levél, mag, kéreg) – macska, kutya', beporzo: true,
+    metszes: 'Virágzás után, nyár elején: a vízhajtásokat és a keresztező ágakat vágd ki.',
+    apolas: 'Igénytelen, szárazságtűrő; a bordó lombszín napon a legszebb. A lehullott termést érdemes összeszedni a kutya miatt.',
+    megjegyzes: 'Bordó lombú díszszilva; a fajta pontosítandó (pl. \'Nigra\' vagy \'Pissardii\').' },
+];
+export async function faPotlas(novenyek, tovekDb) {
+  const { data } = await sb.from('elemek').select('id').eq('id', FA_POTLAS).maybeSingle();
+  if (data) return null;
+  const ujNov = [], ujTo = [];
+  for (const f of FA_NOVENYEK) {
+    const { elotag, fak, ...adat } = f;
+    let p = novenyek.find((x) => (x.latin || '').startsWith(adat.latin.split(' ').slice(0, 2).join(' ')));
+    if (!p) {
+      const foglalt = await foglaltAzonositok(elotag);
+      let n = 1; while (foglalt.has(`${elotag}-${String(n).padStart(2, '0')}`)) n++;
+      const id = `${elotag}-${String(n).padStart(2, '0')}`;
+      p = { id, kod: id, rovid: elotag, ...adat, kategoria: 'kert', agyas: null };
+      await elemMent('noveny', p); ujNov.push(p);
+    }
+    for (const fa of fak) {
+      const id = 'to-fa-' + fa; const o = tovekDb.find((t) => t.id === id);
+      if (o?.noveny) continue;
+      const elem = { ...(o || {}), id, alap: fa, fa: true, nev: o?.nev || adat.magyar, latin: o?.latin || adat.latin, noveny: p.id };
+      await elemMent('to', elem); ujTo.push(elem);
+    }
+  }
+  await sb.from('elemek').upsert({ id: FA_POTLAS, tipus: 'beallitas', adat: { mikor: new Date().toISOString() } });
+  return { ujNov, ujTo };
+}

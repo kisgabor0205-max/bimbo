@@ -8,7 +8,7 @@ import Teendok from './Teendok.jsx';
 import Ajanlo from './Ajanlo.jsx';
 import Nyomtatas from './Nyomtatas.jsx';
 import Belepes from './Belepes.jsx';
-import { sb, profilom, elemekBetolt, elemMent, foglaltAzonositok, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
+import { sb, profilom, elemekBetolt, elemMent, foglaltAzonositok, faPotlas, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
 import { ALAP_AGYASOK, rovidKod, betuSzin } from './kert.js';
 
@@ -259,6 +259,9 @@ export default function App() {
       setTeendoDb(te);
       setVerzio(ve);
       setProfil(pr); setNovenyek(nv); setTovekDb(tv); setAgyasokDb(ag.sort((a, b) => a.betu.localeCompare(b.betu)));
+      if (nv.length && !be.some((b) => b.id === 'beallitas-fak-2026-12') && (pr?.szerep === 'admin' || pr?.szerep === 'szerkeszto')) {
+        faPotlas(nv, tv).then((r) => { if (!r) return; setNovenyek((l) => [...l, ...r.ujNov]); setTovekDb((l) => [...l.filter((t) => !r.ujTo.some((u) => u.id === t.id)), ...r.ujTo]); }).catch(() => {});
+      }
     }
     catch (e) { setHiba(e.message); } finally { setTolt(false); }
   };
