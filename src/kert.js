@@ -68,8 +68,8 @@ const aP = (x, y) => { const w = AH[6] * x + AH[7] * y + 1; return [(AH[0] * x +
 
 // az A ágyás körvonala telek-koordinátákban (felülnézeti fotó + ceruzás terv): a bal fát a ház és a kocsibeálló felől,
 // a jobb fát C alakban öleli, köztük gyepgyűrű; a C nyitott oldala a kocsibeálló felé néz
-// a fotón követett körvonal (képpontok): a bal fa koronája körül, felül a kerítés felőli íven, a jobb fát C alakban ölelve (nyitott a kocsibeálló felé), alul a ház felőli íven
-const A_KORVONAL = [[483,924],[420,871],[379,800],[365,720],[379,640],[420,569],[501,507],[600,485],[650,450],[700,395],[780,340],[880,305],[1000,290],[1120,300],[1250,325],[1350,360],[1450,362],[1550,325],[1650,285],[1670,330],[1660,400],[1630,475],[1560,450],[1480,440],[1400,455],[1330,500],[1280,570],[1262,640],[1285,720],[1340,785],[1420,835],[1530,862],[1625,838],[1630,900],[1600,960],[1550,1010],[1450,1060],[1350,1090],[1250,1095],[1150,1085],[1050,1105],[950,1150],[850,1190],[770,1210],[700,1205],[620,1190],[560,1140],[520,1080],[500,1000]].map((q) => aP(...q));
+// a fotón követett körvonal (képpontok): mindkét vérszilvát C alakban öleli – a bal (utca felőli) nyitott az utca, a jobb a kocsibeálló felé –, felül a kerítés felőli ív, alul a ház felőli ív
+const A_KORVONAL = [[480,902],[600,930],[720,902],[808,825],[840,720],[808,615],[720,538],[600,510],[650,450],[700,395],[780,340],[880,305],[1000,290],[1120,300],[1250,325],[1350,360],[1450,362],[1550,325],[1650,285],[1670,330],[1660,400],[1630,475],[1560,450],[1480,440],[1400,455],[1330,500],[1280,570],[1262,640],[1285,720],[1340,785],[1420,835],[1530,862],[1625,838],[1630,900],[1600,960],[1550,1010],[1450,1060],[1350,1090],[1250,1095],[1150,1085],[1050,1105],[950,1150],[850,1190],[770,1210],[700,1205],[620,1190],[560,1140],[520,1080],[500,1000]].map((q) => aP(...q));
 
 // A színezett (B) terv rajzpixelei → telek: balra a szomszéd (X 20), fent az utca (Y 0,3)
 const bP = (x, y) => [20 - (x - 415) / 169, 0.3 + (y - 300) / 274];
@@ -77,13 +77,13 @@ const bP = (x, y) => [20 - (x - 415) / 169, 0.3 + (y - 300) / 274];
 
 export const AGYASOK = [
   {
-    id: 'A', nev: 'Vörös fák ágyása', leiras: 'A ház bal oldalán, a közút felőli kerítés és a járda között: egy nagy, ívelt ágyás a két vérszilvával és az olajfával, benne két téglaágyás. A kocsibeálló felőli vérszilvát C alakban öleli, nyitott oldala a kocsibeálló felé néz. A méretezett ceruzás terv alapján.',
+    id: 'A', nev: 'Vörös fák ágyása', leiras: 'A ház bal oldalán, a közút felőli kerítés és a járda között: egy nagy, ívelt ágyás a két vérszilvával és az olajfával, benne két téglaágyás. Mindkét vérszilvát C alakban öleli: az utca felőlit az utca, a kocsibeálló felőlit a kocsibeálló felé nyitva. A méretezett ceruzás terv alapján.',
     ut: simaZart(A_KORVONAL, 0.35),
     fulek: [
       kor(...aP(600, 720), 0.9),
       kor(...aP(1497, 638), 0.9),
     ],
-    magasagyasok: [poly([[778, 918], [862, 995], [770, 1100], [690, 1005]].map((q) => aP(...q))), poly([[1295, 885], [1372, 925], [1300, 1005], [1210, 930]].map((q) => aP(...q)))],
+    magasagyasok: [[6.92, 5.63], [5.97, 8.9]].map(([x, y]) => poly([[x + 0.75, y], [x, y + 0.75], [x - 0.75, y], [x, y - 0.75]])), // két kb. 1 × 1 m-es négyzet, egyik csúcsuk a ház felőli külső oldal felé néz
     cimke: aP(1000, 640),
   },
   {
