@@ -98,7 +98,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
     if (pointers.current.size > 1) { megszakit(); return; }
     try { svg.current.setPointerCapture(e.pointerId); } catch { /* */ }
-    if (szerk?.eszkoz === 'rajz') { const p = telek(e); rajz.current = { start: p, last: null, x: e.clientX, y: e.clientY }; return; }
+    if (szerk?.eszkoz === 'rajz' && (szerk.szabadkezi || e.pointerType === 'pen')) { const p = telek(e); rajz.current = { start: p, last: null, x: e.clientX, y: e.clientY }; return; }
     drag.current = { x: e.clientX, y: e.clientY, vb };
   };
   const fogasLe = (i) => (e) => {
