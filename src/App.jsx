@@ -237,6 +237,7 @@ export default function App() {
   const [tovekDb, setTovekDb] = useState([]);
   const [agyasokDb, setAgyasokDb] = useState([]);
   const [teendoDb, setTeendoDb] = useState([]);
+  const [kertelemekDb, setKertelemekDb] = useState([]);
   const [nyersKat, setNyersKat] = useState([]);
   const [importUzenet, setImportUzenet] = useState(null);
   const [tolt, setTolt] = useState(false);
@@ -252,7 +253,8 @@ export default function App() {
   const betolt = async () => {
     setTolt(true); setHiba(null);
     try {
-      const [pr, nv, tv, ag, ve, te, be] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas'), adatverzio(), elemekBetolt('teendo'), elemekBetolt('beallitas')]);
+      const [pr, nv, tv, ag, ve, te, be, ke] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas'), adatverzio(), elemekBetolt('teendo'), elemekBetolt('beallitas'), elemekBetolt('terv')]);
+      setKertelemekDb(ke);
       setNyersKat(be.filter((b) => b.id.startsWith('katalogus-nyers-')));
       setTeendoDb(te);
       setVerzio(ve);
@@ -329,7 +331,7 @@ export default function App() {
   if (munkamenet === undefined) return <div className="betolt"><Logo meret={56} /></div>;
   if (!munkamenet) return <Belepes nev={nev} logo={<Logo meret={64} />} />;
   const agyasLista = [...ALAP_AGYASOK, ...agyasokDb.map((b) => b.betu)];
-  const terkepProps = { novenyek, honap, setHonap, reteg, setReteg, kivalasztott: kiv, agyas, setAgyas, onFa: (t) => { setKiv(null); setFaKiv(t); } };
+  const terkepProps = { kertelemekDb, novenyek, honap, setHonap, reteg, setReteg, kivalasztott: kiv, agyas, setAgyas, onFa: (t) => { setKiv(null); setFaKiv(t); } };
   const testverek = kiv ? novenyek.filter((p) => rovidKod(p) === rovidKod(kiv)) : null;
   const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];
 
@@ -369,7 +371,7 @@ export default function App() {
         {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} onAjanlo={(id, nev) => setAjanloCel({ tipus: 'agyas', id, nev })} onNyomtat={(id, nev) => setNyomtatCel({ id, nev })} />}
         {lap === 'tar' && <NovenytarOldal novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} katalogus={katalogus} />}
         {lap === 'tervezo' && (szerkeszthet
-          ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb}
+          ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb} kertelemekDb={kertelemekDb} setKertelemekDb={setKertelemekDb}
               terkepProps={terkepProps} onNoveny={(p) => p && setKiv(p)} kilepesOr={kilepesOr} />
           : <Hamarosan cim="Tervező" szoveg="A tervezéshez szerkesztői jog kell – szólj Gábornak." />)}
         {lap === 'teendok' && <Teendok novenyek={novenyek} teendoDb={teendoDb} setTeendoDb={setTeendoDb} szerkeszthet={szerkeszthet} onNoveny={(p) => p && setKiv(p)} />}

@@ -296,3 +296,9 @@ svg.szerk-ultet{ cursor:copy; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .tovabbiak{ grid-column:1/-1; justify-self:center; margin:8px 0 20px; }
+.elem-csoport{ margin-top:8px; }
+.elem-paletta{ display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:6px; }
+.elem-gomb{ display:flex; align-items:center; gap:6px; padding:7px 8px; border:1px solid var(--line,#ddd); border-radius:10px; background:var(--paper,#fff); font:inherit; font-size:13px; text-align:left; cursor:pointer; color:inherit; }
+.elem-gomb span{ font-size:16px; width:20px; text-align:center; }
+.elem-gomb.on{ border-color:var(--acc); background:color-mix(in srgb, var(--acc) 14%, transparent); }
+svg .kertelem{ cursor:grab; }
