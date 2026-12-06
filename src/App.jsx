@@ -226,7 +226,6 @@ function Hamarosan({ cim, szoveg }) {
 
 export default function App() {
   const [tema, setTema] = useState(() => mentett('tema', 'rozsa'));
-  const [nevIdx, setNevIdx] = useState(() => +mentett('nev', 0));
   const [lap, setLapNyers] = useState('terkep');
   const kilepesOr = useRef(null);
   const [kilepKerdes, setKilepKerdes] = useState(null);
@@ -354,9 +353,8 @@ export default function App() {
     const v = TEMAK[tema].v; for (const k in v) document.documentElement.style.setProperty(k, v[k]);
     ment('tema', tema);
   }, [tema]);
-  useEffect(() => ment('nev', nevIdx), [nevIdx]);
 
-  const nev = NEVEK[nevIdx];
+  const nev = NEVEK[0]; // egyetlen név: Bimbó – Timi Kertbirodalma
   const katalogus = useMemo(() => katalogusEpit(KATALOGUS, nyersKat, egyertelmuElotagok(novenyek)), [nyersKat, novenyek]);
   if (munkamenet === undefined) return <div className="betolt"><Logo meret={56} /></div>;
   if (!munkamenet) return <Belepes nev={nev} logo={<Logo meret={64} />} />;
@@ -376,8 +374,6 @@ export default function App() {
           <div className="beall">
             <div className="beall-cim">Téma</div>
             {Object.entries(TEMAK).map(([k, t]) => <label key={k}><input type="radio" name="tema" checked={tema === k} onChange={() => setTema(k)} /> {t.nev}</label>)}
-            <div className="beall-cim">Név</div>
-            {NEVEK.map((n, i) => <label key={i}><input type="radio" name="nev" checked={nevIdx === i} onChange={() => setNevIdx(i)} /> {n.cim}{n.al ? ` – ${n.al}` : ''}</label>)}
             <div className="beall-cim">Fiók</div>
             <div className="small">{profil?.nev || profil?.email} · {({ admin: 'admin', szerkeszto: 'szerkesztő', nezo: 'néző' })[profil?.szerep] || ''}</div>
             <button className="masod-gomb" onClick={() => sb.auth.signOut()}>Kijelentkezés</button>
@@ -412,7 +408,7 @@ export default function App() {
         onElvet={() => { kilepesOr.current?.elvet(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
         onMegse={() => setKilepKerdes(null)} />}
       {nyomtatCel && <Nyomtatas agyas={nyomtatCel.id} agyasNev={nyomtatCel.nev} terkepProps={{ ...terkepProps, onFa: undefined }} tovekDb={tovekDb} agyasokDb={agyasokDb}
-        novenyek={novenyek} appNev={nev.cim} onClose={() => setNyomtatCel(null)} />}
+        novenyek={novenyek} appNev={`${nev.cim} – ${nev.al}`} onClose={() => setNyomtatCel(null)} />}
       {faKiv && !kiv && <FaKartya fa={faKiv} novenyek={novenyek} szerkeszthet={szerkeszthet} onMent={faMent} onNoveny={(p) => { setFaKiv(null); setKiv(p); }} onClose={() => setFaKiv(null)} />}
       {ajanloCel && <Ajanlo katalogus={katalogus} cel={ajanloCel} novenyek={novenyek} tovekDb={tovekDb} onNoveny={setKiv} onClose={() => setAjanloCel(null)} />}
       <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} agyasLista={agyasLista}
