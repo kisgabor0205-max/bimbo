@@ -1,0 +1,7054 @@
+[
+{
+"id": "kat-001",
+"magyar": "Medveköröm",
+"latin": "Acanthus mollis",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f0e6ef",
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ACA"
+},
+{
+"id": "kat-002",
+"magyar": "Tarkalevelű medveköröm",
+"latin": "Acanthus mollis 'Whitewater'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f0e6ef",
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "ACA"
+},
+{
+"id": "kat-003",
+"magyar": "Cickafark – pasztell keverék",
+"latin": "Achillea millefolium 'Summer Pastels'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#f0c9a8",
+"magassag": "50–70 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet",
+"Innoflora"
+],
+"elotag": "ACH"
+},
+{
+"id": "kat-004",
+"magyar": "Cickafark",
+"latin": "Achillea millefolium 'Cerise Queen'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#c0304a",
+"magassag": "50–70 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ACH"
+},
+{
+"id": "kat-005",
+"magyar": "Cickafark",
+"latin": "Achillea millefolium 'Paprika'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#d9534f",
+"magassag": "50–70 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ACH"
+},
+{
+"id": "kat-006",
+"magyar": "Cickafark",
+"latin": "Achillea millefolium 'Terracotta'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#d98a4f",
+"magassag": "50–70 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ACH"
+},
+{
+"id": "kat-007",
+"magyar": "Cickafark",
+"latin": "Achillea millefolium 'Walter Funcke'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#d9534f",
+"magassag": "50–70 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ACH"
+},
+{
+"id": "kat-008",
+"magyar": "Cickafark",
+"latin": "Achillea millefolium 'Cassis'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#8e2f45",
+"magassag": "50–70 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ACH"
+},
+{
+"id": "kat-009",
+"magyar": "Jószagú cickafark",
+"latin": "Achillea filipendulina 'Cloth of Gold'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#f2cf4a",
+"magassag": "90–120 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ACH"
+},
+{
+"id": "kat-010",
+"magyar": "Balkáni cickafark",
+"latin": "Achillea 'Little Moonshine'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#f2e07a",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ACH"
+},
+{
+"id": "kat-011",
+"magyar": "Kenyérbél cickafark",
+"latin": "Achillea ptarmica 'The Pearl'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "50–70 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ACH"
+},
+{
+"id": "kat-012",
+"magyar": "Szerelemvirág",
+"latin": "Agapanthus 'Blue Globe'",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#7b9fd6",
+"magassag": "60–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−10 °C; téli takarás / dézsa",
+"beporzo": true,
+"haziallat": "mérgező lehet (enyhe)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "AGP"
+},
+{
+"id": "kat-013",
+"magyar": "Fehér szerelemvirág",
+"latin": "Agapanthus africanus 'Albus'",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#f4f1ea",
+"magassag": "60–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−10 °C; téli takarás / dézsa",
+"beporzo": true,
+"haziallat": "mérgező lehet (enyhe)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "AGP"
+},
+{
+"id": "kat-014",
+"magyar": "Izsópfű",
+"latin": "Agastache 'Black Adder'",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#6b5bb5",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C (jó vízelvezetés)",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet",
+"Innoflora"
+],
+"elotag": "AGA"
+},
+{
+"id": "kat-015",
+"magyar": "Ánizsillatú izsópfű",
+"latin": "Agastache foeniculum 'Astello Indigo'",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#6b5bb5",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C (jó vízelvezetés)",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "AGA"
+},
+{
+"id": "kat-016",
+"magyar": "Izsópfű",
+"latin": "Agastache 'Bolero'",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#c0508a",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C (jó vízelvezetés)",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "AGA"
+},
+{
+"id": "kat-017",
+"magyar": "Izsópfű",
+"latin": "Agastache pallida 'Globetrotter'",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#9b7fc4",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C (jó vízelvezetés)",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Garden Centrum"
+],
+"elotag": "AGA"
+},
+{
+"id": "kat-018",
+"magyar": "Izsópfű",
+"latin": "Agastache 'Blue Fortune'",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#7d6fc6",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C (jó vízelvezetés)",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "AGA"
+},
+{
+"id": "kat-019",
+"magyar": "Izsópfű",
+"latin": "Agastache 'Beelicious Pink'",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#e08aa8",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C (jó vízelvezetés)",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "AGA"
+},
+{
+"id": "kat-020",
+"magyar": "Izsópfű",
+"latin": "Agastache cana",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#e08aa8",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C (jó vízelvezetés)",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "AGA"
+},
+{
+"id": "kat-021",
+"magyar": "Indás ínfű (bordó levelű)",
+"latin": "Ajuga reptans 'Atropurpurea'",
+"katkat": "évelő",
+"viragzas": "ápr–jún",
+"honapok": [
+4,
+5,
+6
+],
+"szin": "#6b5bb5",
+"magassag": "10–15 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "AJU"
+},
+{
+"id": "kat-022",
+"magyar": "Indás ínfű",
+"latin": "Ajuga reptans 'Braunherz'",
+"katkat": "évelő",
+"viragzas": "ápr–jún",
+"honapok": [
+4,
+5,
+6
+],
+"szin": "#6b5bb5",
+"magassag": "10–15 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Növényfutár"
+],
+"elotag": "AJU"
+},
+{
+"id": "kat-023",
+"magyar": "Indás ínfű (tarka levelű)",
+"latin": "Ajuga reptans 'Burgundy Glow'",
+"katkat": "évelő",
+"viragzas": "ápr–jún",
+"honapok": [
+4,
+5,
+6
+],
+"szin": "#7d6fc6",
+"magassag": "10–15 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "AJU"
+},
+{
+"id": "kat-024",
+"magyar": "Lágyszőrű palástfű",
+"latin": "Alchemilla mollis 'Auslese'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#d8e07a",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ALC"
+},
+{
+"id": "kat-025",
+"magyar": "Törpe palástfű",
+"latin": "Alchemilla erythropoda 'Alma'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#d8e07a",
+"magassag": "15–20 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ALC"
+},
+{
+"id": "kat-026",
+"magyar": "Díszhagyma",
+"latin": "Allium 'Millenium'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#b07ac0",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (hagymaféle)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ALL"
+},
+{
+"id": "kat-027",
+"magyar": "Azúrkék díszhagyma",
+"latin": "Allium caeruleum",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#7b9fd6",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (hagymaféle)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ALL"
+},
+{
+"id": "kat-028",
+"magyar": "Szikkimi díszhagyma",
+"latin": "Allium sikkimense",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#6b5bb5",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (hagymaféle)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ALL"
+},
+{
+"id": "kat-029",
+"magyar": "Arkansasi csillagmeténg",
+"latin": "Amsonia hubrichtii",
+"katkat": "évelő",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#b7c8e8",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "enyhén mérgező lehet (tejnedv)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "AMS"
+},
+{
+"id": "kat-030",
+"magyar": "Csillagmeténg",
+"latin": "Amsonia tabernaemontana 'Blue Ice'",
+"katkat": "évelő",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#9fb3e0",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "enyhén mérgező lehet (tejnedv)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "AMS"
+},
+{
+"id": "kat-031",
+"magyar": "Ezüstös gyöngykosárka",
+"latin": "Anaphalis triplinervis 'Schwefellicht'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ANP"
+},
+{
+"id": "kat-032",
+"magyar": "Kínai szellőrózsa",
+"latin": "Anemone hupehensis 'Princess Pink'",
+"katkat": "évelő",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#f0b7c6",
+"magassag": "60–100 cm",
+"zona": "kozep",
+"feny": "félárnyék – napos",
+"viz": "közepes – sok",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (boglárkaféle; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Innoflora"
+],
+"elotag": "ANE"
+},
+{
+"id": "kat-033",
+"magyar": "Kínai szellőrózsa",
+"latin": "Anemone hupehensis 'Pink Saucer'",
+"katkat": "évelő",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#f0b7c6",
+"magassag": "60–100 cm",
+"zona": "kozep",
+"feny": "félárnyék – napos",
+"viz": "közepes – sok",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (boglárkaféle; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ANE"
+},
+{
+"id": "kat-034",
+"magyar": "Japán szellőrózsa",
+"latin": "Anemone × hybrida 'Honorine Jobert'",
+"katkat": "évelő",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#f4f1ea",
+"magassag": "60–100 cm",
+"zona": "kozep",
+"feny": "félárnyék – napos",
+"viz": "közepes – sok",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (boglárkaféle; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "ANE"
+},
+{
+"id": "kat-035",
+"magyar": "Japán szellőrózsa",
+"latin": "Anemone × hybrida 'Königin Charlotte'",
+"katkat": "évelő",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#e8a3bd",
+"magassag": "60–100 cm",
+"zona": "kozep",
+"feny": "félárnyék – napos",
+"viz": "közepes – sok",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (boglárkaféle; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ANE"
+},
+{
+"id": "kat-036",
+"magyar": "Japán szellőrózsa",
+"latin": "Anemone × hybrida 'Serenade'",
+"katkat": "évelő",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#e08aa8",
+"magassag": "60–100 cm",
+"zona": "kozep",
+"feny": "félárnyék – napos",
+"viz": "közepes – sok",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (boglárkaféle; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ANE"
+},
+{
+"id": "kat-037",
+"magyar": "Törpe őszirózsa",
+"latin": "Aster dumosus 'Lady in Blue'",
+"katkat": "évelő",
+"viragzas": "szept–okt",
+"honapok": [
+9,
+10
+],
+"szin": "#7b9fd6",
+"magassag": "30–120 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "AST"
+},
+{
+"id": "kat-038",
+"magyar": "Törpe őszirózsa",
+"latin": "Aster dumosus 'Schneekissen'",
+"katkat": "évelő",
+"viragzas": "szept–okt",
+"honapok": [
+9,
+10
+],
+"szin": "#f4f1ea",
+"magassag": "30–120 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "AST"
+},
+{
+"id": "kat-039",
+"magyar": "Kopasz őszirózsa",
+"latin": "Aster novi-belgii 'Crimson Brocade'",
+"katkat": "évelő",
+"viragzas": "szept–okt",
+"honapok": [
+9,
+10
+],
+"szin": "#c0304a",
+"magassag": "80–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "AST"
+},
+{
+"id": "kat-040",
+"magyar": "Kopasz őszirózsa",
+"latin": "Aster novi-belgii 'Winston Churchill'",
+"katkat": "évelő",
+"viragzas": "szept–okt",
+"honapok": [
+9,
+10
+],
+"szin": "#8e2f45",
+"magassag": "80–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "AST"
+},
+{
+"id": "kat-041",
+"magyar": "Kopasz őszirózsa",
+"latin": "Aster novi-belgii 'Neron'",
+"katkat": "évelő",
+"viragzas": "szept–okt",
+"honapok": [
+9,
+10
+],
+"szin": "#9b5fb0",
+"magassag": "60–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "AST"
+},
+{
+"id": "kat-042",
+"magyar": "Kerti tollbuga",
+"latin": "Astilbe 'Fanal'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#c0304a",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ASI"
+},
+{
+"id": "kat-043",
+"magyar": "Tollbuga",
+"latin": "Astilbe 'Erika'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#e08aa8",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ASI"
+},
+{
+"id": "kat-044",
+"magyar": "Kerti tollbuga",
+"latin": "Astilbe 'Snowdrift'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f4f1ea",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ASI"
+},
+{
+"id": "kat-045",
+"magyar": "Tollbuga",
+"latin": "Astilbe 'Washington'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f4f1ea",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ASI"
+},
+{
+"id": "kat-046",
+"magyar": "Japán hölgypáfrány",
+"latin": "Athyrium niponicum 'Burgundy Lace'",
+"katkat": "évelő",
+"viragzas": null,
+"honapok": [],
+"szin": "#8e6f8a",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "sok",
+"telallo": "−30 °C",
+"beporzo": false,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "ATH"
+},
+{
+"id": "kat-047",
+"magyar": "Gímpáfrány",
+"latin": "Asplenium scolopendrium",
+"katkat": "évelő",
+"viragzas": null,
+"honapok": [],
+"szin": "#6f8f6a",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "félárnyék – árnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet",
+"Special Mix"
+],
+"elotag": "ASP"
+},
+{
+"id": "kat-048",
+"magyar": "Pázsitviola",
+"latin": "Aubrieta 'Florado Neon Pink'",
+"katkat": "évelő",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#e05a9a",
+"magassag": "5–10 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "AUB"
+},
+{
+"id": "kat-049",
+"magyar": "Pázsitviola (kék)",
+"latin": "Aubrieta 'Hamburger Stadtpark'",
+"katkat": "évelő",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#7d6fc6",
+"magassag": "5–10 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "AUB"
+},
+{
+"id": "kat-050",
+"magyar": "Görög peszterce",
+"latin": "Ballota pseudodictamnus",
+"katkat": "évelő",
+"viragzas": "jún–júl",
+"honapok": [
+6,
+7
+],
+"szin": "#c9ccc8",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "BAL"
+},
+{
+"id": "kat-051",
+"magyar": "Szívlevelű bőrlevél",
+"latin": "Bergenia cordifolia 'Bressingham White'",
+"katkat": "évelő",
+"viragzas": "márc–máj",
+"honapok": [
+3,
+4,
+5
+],
+"szin": "#f4f1ea",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Special Mix"
+],
+"elotag": "BER"
+},
+{
+"id": "kat-052",
+"magyar": "Szívlevelű bőrlevél",
+"latin": "Bergenia cordifolia 'Bach'",
+"katkat": "évelő",
+"viragzas": "márc–máj",
+"honapok": [
+3,
+4,
+5
+],
+"szin": "#e08aa8",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "BER"
+},
+{
+"id": "kat-053",
+"magyar": "Kárpáti harangvirág",
+"latin": "Campanula carpatica 'Blue'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#7b9fd6",
+"magassag": "20–25 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "CAM"
+},
+{
+"id": "kat-054",
+"magyar": "Csomós harangvirág",
+"latin": "Campanula glomerata",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#6b5bb5",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "CAM"
+},
+{
+"id": "kat-055",
+"magyar": "Pettyegetett harangvirág",
+"latin": "Campanula punctata 'Rubriflora'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#c07a9a",
+"magassag": "20–60 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "CAM"
+},
+{
+"id": "kat-056",
+"magyar": "Keskenylevelű menyecskeszem",
+"latin": "Coreopsis verticillata 'Moonbeam'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#f2e07a",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Garden Centrum"
+],
+"elotag": "COR"
+},
+{
+"id": "kat-057",
+"magyar": "Szarkaláb",
+"latin": "Delphinium elatum 'Pagan Purples'",
+"katkat": "évelő",
+"viragzas": "jún–júl",
+"honapok": [
+6,
+7
+],
+"szin": "#4b3b8f",
+"magassag": "120–180 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "‼ ERŐSEN MÉRGEZŐ macskára, kutyára (minden része)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "DEL"
+},
+{
+"id": "kat-058",
+"magyar": "Ezüstös pázsitszulák",
+"latin": "Dichondra argentea 'Silver Falls'",
+"katkat": "évelő",
+"viragzas": null,
+"honapok": [],
+"szin": "#c9ccc8",
+"magassag": "5–10 cm (csüngő)",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "nem télálló – egynyári",
+"beporzo": false,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "DIC"
+},
+{
+"id": "kat-059",
+"magyar": "Kasvirág – vegyes színű",
+"latin": "Echinacea purpurea 'Cayenne Spirit'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#d9534f",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés – közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "ECH"
+},
+{
+"id": "kat-060",
+"magyar": "Bíbor kasvirág",
+"latin": "Echinacea purpurea 'Magnus'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#d9668f",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés – közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "ECH"
+},
+{
+"id": "kat-061",
+"magyar": "Kék szamárkenyér",
+"latin": "Echinops bannaticus 'Blue Globe'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#7b9fd6",
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ECP"
+},
+{
+"id": "kat-062",
+"magyar": "Sötétkék szamárkenyér",
+"latin": "Echinops ritro",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#6b7fc6",
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ECP"
+},
+{
+"id": "kat-063",
+"magyar": "Alpesi erika",
+"latin": "Erica carnea 'December Red'",
+"katkat": "évelő",
+"viragzas": "dec–ápr",
+"honapok": [
+12,
+1,
+2,
+3,
+4
+],
+"szin": "#c0508a",
+"magassag": "20–30 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C (savanyú talaj)",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ERI"
+},
+{
+"id": "kat-064",
+"magyar": "Alpesi erika",
+"latin": "Erica carnea 'Challenger'",
+"katkat": "évelő",
+"viragzas": "dec–ápr",
+"honapok": [
+12,
+1,
+2,
+3,
+4
+],
+"szin": "#c0304a",
+"magassag": "20–30 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C (savanyú talaj)",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ERI"
+},
+{
+"id": "kat-065",
+"magyar": "Erika",
+"latin": "Erica × darleyensis 'White Perfection'",
+"katkat": "évelő",
+"viragzas": "dec–ápr",
+"honapok": [
+12,
+1,
+2,
+3,
+4
+],
+"szin": "#f4f1ea",
+"magassag": "20–30 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C (savanyú talaj)",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Special Mix"
+],
+"elotag": "ERI"
+},
+{
+"id": "kat-066",
+"magyar": "Spanyol küllőrojt",
+"latin": "Erigeron karvinskianus",
+"katkat": "évelő",
+"viragzas": "máj–okt",
+"honapok": [
+5,
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#f0d6e0",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ERG"
+},
+{
+"id": "kat-067",
+"magyar": "Kék iringó",
+"latin": "Eryngium planum 'Blue Hobbit'",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#7b9fd6",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ERY"
+},
+{
+"id": "kat-068",
+"magyar": "Eukaliptusz",
+"latin": "Eucalyptus gunnii 'Silver Dollar'",
+"katkat": "cserje, fa",
+"viragzas": null,
+"honapok": [],
+"szin": "#9fb7c4",
+"magassag": "1–3 m (dézsában)",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−10 °C; védett hely / dézsa",
+"beporzo": false,
+"haziallat": "MÉRGEZŐ macskára, kutyára",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Special Mix"
+],
+"elotag": "EUC"
+},
+{
+"id": "kat-069",
+"magyar": "Sédkender",
+"latin": "Eupatorium maculatum 'Atropurpureum'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#b05f8f",
+"magassag": "100–180 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "mérgező (nagyobb mennyiségben)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "EUP"
+},
+{
+"id": "kat-070",
+"magyar": "Törpe sédkender",
+"latin": "Eupatorium 'Baby Joe'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#c07a9a",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "mérgező (nagyobb mennyiségben)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "EUP"
+},
+{
+"id": "kat-071",
+"magyar": "Erdei kutyatej",
+"latin": "Euphorbia amygdaloides 'Purpurea'",
+"katkat": "évelő",
+"viragzas": "ápr–jún",
+"honapok": [
+4,
+5,
+6
+],
+"szin": "#c9d36a",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ – tejnedve bőr- és szemirritáló",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Special Mix"
+],
+"elotag": "EUH"
+},
+{
+"id": "kat-072",
+"magyar": "Velencei kutyatej",
+"latin": "Euphorbia characias ssp. wulfenii",
+"katkat": "évelő",
+"viragzas": "ápr–jún",
+"honapok": [
+4,
+5,
+6
+],
+"szin": "#d8e07a",
+"magassag": "80–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ – tejnedve bőr- és szemirritáló",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "EUH"
+},
+{
+"id": "kat-073",
+"magyar": "Délszaki kutyatej",
+"latin": "Euphorbia myrsinites",
+"katkat": "évelő",
+"viragzas": "ápr–jún",
+"honapok": [
+4,
+5,
+6
+],
+"szin": "#d8e07a",
+"magassag": "15–20 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ – tejnedve bőr- és szemirritáló",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "EUH"
+},
+{
+"id": "kat-074",
+"magyar": "Kokárdavirág",
+"latin": "Gaillardia aristata 'Burgunder'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#8e2f45",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Garden Centrum"
+],
+"elotag": "GAI"
+},
+{
+"id": "kat-075",
+"magyar": "Kokárdavirág",
+"latin": "Gaillardia aristata 'Kobold'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#e07a3f",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "GAI"
+},
+{
+"id": "kat-076",
+"magyar": "Kokárdavirág",
+"latin": "Gaillardia aristata 'Arizona Apricot'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#f0a04b",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "GAI"
+},
+{
+"id": "kat-077",
+"magyar": "Szagos müge",
+"latin": "Galium odoratum",
+"katkat": "évelő",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#f4f1ea",
+"magassag": "15–20 cm",
+"zona": "alacsony",
+"feny": "árnyék – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nagy mennyiségben mérgező lehet",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "GAL"
+},
+{
+"id": "kat-078",
+"magyar": "Díszgyertya",
+"latin": "Gaura lindheimeri 'Gaudi Red'",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#c0508a",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15…−20 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "GAU"
+},
+{
+"id": "kat-079",
+"magyar": "Fehér díszgyertya",
+"latin": "Gaura lindheimeri",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#f4f1ea",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15…−20 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "GAU"
+},
+{
+"id": "kat-080",
+"magyar": "Sárga gyömbérgyökér",
+"latin": "Geum 'Lemon Drops'",
+"katkat": "évelő",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#f2e07a",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "GEU"
+},
+{
+"id": "kat-081",
+"magyar": "Fátyolvirág",
+"latin": "Gypsophila 'Rosenschleier'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f0d6e0",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "GYP"
+},
+{
+"id": "kat-082",
+"magyar": "Őszi napfényvirág",
+"latin": "Helenium autumnale 'Helena Red Shades'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#a8343f",
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet",
+"Garden Centrum"
+],
+"elotag": "HLN"
+},
+{
+"id": "kat-083",
+"magyar": "Napvirág",
+"latin": "Helianthemum 'The Bride'",
+"katkat": "évelő",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#f4f1ea",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "HEL"
+},
+{
+"id": "kat-084",
+"magyar": "Napvirág",
+"latin": "Helianthemum 'Lawrenson's Pink'",
+"katkat": "évelő",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#f0b7c6",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "HEL"
+},
+{
+"id": "kat-085",
+"magyar": "Napvirág",
+"latin": "Helianthemum 'Cerise Queen'",
+"katkat": "évelő",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#c0304a",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "HEL"
+},
+{
+"id": "kat-086",
+"magyar": "Keleti hunyor",
+"latin": "Helleborus orientalis 'Double Aubergine White Edge'",
+"katkat": "évelő",
+"viragzas": "febr–ápr",
+"honapok": [
+2,
+3,
+4
+],
+"szin": "#6b2f4f",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "félárnyék – árnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "HEE"
+},
+{
+"id": "kat-087",
+"magyar": "Keleti hunyor",
+"latin": "Helleborus 'Purple Double'",
+"katkat": "évelő",
+"viragzas": "febr–ápr",
+"honapok": [
+2,
+3,
+4
+],
+"szin": "#6b3b6f",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "félárnyék – árnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "HEE"
+},
+{
+"id": "kat-088",
+"magyar": "Sásliliom",
+"latin": "Hemerocallis 'EveryDaylily Pink Wing'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f0a0a8",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "‼ MACSKÁRA NAGYON MÉRGEZŐ – vesekárosodást okozhat. Kutyára nem.",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "HEM"
+},
+{
+"id": "kat-089",
+"magyar": "Sásliliom",
+"latin": "Hemerocallis 'Siloam Paul Watts'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#a8343f",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "‼ MACSKÁRA NAGYON MÉRGEZŐ – vesekárosodást okozhat. Kutyára nem.",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "HEM"
+},
+{
+"id": "kat-090",
+"magyar": "Tűzeső",
+"latin": "Heuchera sanguinea 'Ruby Bells'",
+"katkat": "évelő",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#c0304a",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "HEU"
+},
+{
+"id": "kat-091",
+"magyar": "Tűzeső (bordó levelű)",
+"latin": "Heuchera 'Palace Purple'",
+"katkat": "évelő",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#6b3b4f",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet",
+"Special Mix"
+],
+"elotag": "HEU"
+},
+{
+"id": "kat-092",
+"magyar": "Turbáncső – vegyes",
+"latin": "Heucherella",
+"katkat": "évelő",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#c08a9a",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "HEC"
+},
+{
+"id": "kat-093",
+"magyar": "Árnyékliliom (sárga-zöld levelű)",
+"latin": "Hosta 'June'",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#c9b5e0",
+"magassag": "40–70 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "közepes – sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet",
+"Special Mix"
+],
+"elotag": "HOS"
+},
+{
+"id": "kat-094",
+"magyar": "Árnyékliliom",
+"latin": "Hosta 'Paul's Glory'",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#c9b5e0",
+"magassag": "40–70 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "közepes – sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "HOS"
+},
+{
+"id": "kat-095",
+"magyar": "Árnyékliliom (óriás)",
+"latin": "Hosta 'Sagae'",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#c9b5e0",
+"magassag": "70–90 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "közepes – sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "HOS"
+},
+{
+"id": "kat-096",
+"magyar": "Fáklyaliliom",
+"latin": "Kniphofia uvaria 'Flamenco'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#e07a3f",
+"magassag": "60–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15 °C; téli takarás",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "KNI"
+},
+{
+"id": "kat-097",
+"magyar": "Fehér levendula",
+"latin": "Lavandula angustifolia 'Arctic Snow'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f4f1ea",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20…−25 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "LAV"
+},
+{
+"id": "kat-098",
+"magyar": "Levendula",
+"latin": "Lavandula × intermedia 'Fragrant Memories'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#9b8fd0",
+"magassag": "60–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20…−25 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "LAV"
+},
+{
+"id": "kat-099",
+"magyar": "Levendula",
+"latin": "Lavandula angustifolia 'Super Blue'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#6b5bb5",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20…−25 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "LAV"
+},
+{
+"id": "kat-100",
+"magyar": "Levendula",
+"latin": "Lavandula × intermedia 'Grosso'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#7d6fc6",
+"magassag": "60–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20…−25 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe – ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "LAV"
+},
+{
+"id": "kat-101",
+"magyar": "Dohánygyökér",
+"latin": "Lewisia rediviva",
+"katkat": "évelő",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f0b7c6",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "kevés",
+"telallo": "−20 °C (pangó víz nélkül)",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "LEW"
+},
+{
+"id": "kat-102",
+"magyar": "Fehér díszcsorba",
+"latin": "Liatris spicata 'Floristan White'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "60–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "LIA"
+},
+{
+"id": "kat-103",
+"magyar": "Hamuvirág",
+"latin": "Ligularia 'Bottle Rocket'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f2cf4a",
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "félárnyék",
+"viz": "sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "LIG"
+},
+{
+"id": "kat-104",
+"magyar": "Hamuvirág",
+"latin": "Ligularia dentata 'Othello'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f0a04b",
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "félárnyék",
+"viz": "sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "LIG"
+},
+{
+"id": "kat-105",
+"magyar": "Gyöngyikés gyepliliom",
+"latin": "Liriope muscari 'Moneymaker'",
+"katkat": "évelő",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#9b7fc4",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "LIR"
+},
+{
+"id": "kat-106",
+"magyar": "Gyöngyikés gyepliliom",
+"latin": "Liriope muscari 'Lilac Wonder'",
+"katkat": "évelő",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#b7a9dc",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "LIR"
+},
+{
+"id": "kat-107",
+"magyar": "Csillagfürt",
+"latin": "Lupinus polyphyllus 'Towering Inferno'",
+"katkat": "évelő",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#c0304a",
+"magassag": "80–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ (főleg a mag) – macska, kutya",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "LUP"
+},
+{
+"id": "kat-108",
+"magyar": "Piros csillagfürt",
+"latin": "Lupinus polyphyllus (piros)",
+"katkat": "évelő",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#d9534f",
+"magassag": "80–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ (főleg a mag) – macska, kutya",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "LUP"
+},
+{
+"id": "kat-109",
+"magyar": "Bársonyos kakukkszegfű",
+"latin": "Lychnis coronaria",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#d9306f",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "LYC"
+},
+{
+"id": "kat-110",
+"magyar": "Keletázsiai lizinka",
+"latin": "Lysimachia clethroides",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f4f1ea",
+"magassag": "5–80 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "LYS"
+},
+{
+"id": "kat-111",
+"magyar": "Pénzlevelű lizinka",
+"latin": "Lysimachia nummularia 'Goldii'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f2cf4a",
+"magassag": "5 cm (talajtakaró)",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "LYS"
+},
+{
+"id": "kat-112",
+"magyar": "Méhbalzsam",
+"latin": "Monarda didyma 'Balmy Pink'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#e08aa8",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Special Mix"
+],
+"elotag": "MON"
+},
+{
+"id": "kat-113",
+"magyar": "Méhbalzsam",
+"latin": "Monarda didyma 'Balmy Purple'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#9b3f8f",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "MON"
+},
+{
+"id": "kat-114",
+"magyar": "Méhbalzsam",
+"latin": "Monarda bradburiana",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#e3c3d9",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "MON"
+},
+{
+"id": "kat-115",
+"magyar": "Macskamenta",
+"latin": "Nepeta × faassenii 'Walker's Low'",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#9b8fd0",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező – macskák kedvence",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Special Mix"
+],
+"elotag": "NEP"
+},
+{
+"id": "kat-116",
+"magyar": "Macskamenta",
+"latin": "Nepeta × faassenii 'Cat's Pajamas'",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#7b6fc6",
+"magassag": "25–30 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező – macskák kedvence",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "NEP"
+},
+{
+"id": "kat-117",
+"magyar": "Kaukázusi macskamenta",
+"latin": "Nepeta racemosa 'Little Tich'",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#9b8fd0",
+"magassag": "20–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező – macskák kedvence",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "NEP"
+},
+{
+"id": "kat-118",
+"magyar": "Macskamenta",
+"latin": "Nepeta nervosa 'Blue Moon'",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#6b7fc6",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező – macskák kedvence",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "NEP"
+},
+{
+"id": "kat-119",
+"magyar": "Japán macskamenta",
+"latin": "Nepeta subsessilis 'Purple Prelude'",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#9b7fc4",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező – macskák kedvence",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "NEP"
+},
+{
+"id": "kat-120",
+"magyar": "Rózsaszín ligetszépe",
+"latin": "Oenothera speciosa 'Siskiyou'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#f0b7c6",
+"magassag": "20–30 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "OEN"
+},
+{
+"id": "kat-121",
+"magyar": "Ligetszépe",
+"latin": "Oenothera macrocarpa",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#f2e07a",
+"magassag": "20–30 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "OEN"
+},
+{
+"id": "kat-122",
+"magyar": "Fekete kígyószakáll",
+"latin": "Ophiopogon planiscapus 'Nigrescens'",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#3d2b33",
+"magassag": "15–20 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": false,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Garden Centrum"
+],
+"elotag": "OPH"
+},
+{
+"id": "kat-123",
+"magyar": "Bíborlevelű bugatölcsér",
+"latin": "Penstemon digitalis 'Husker Red'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f4e6ef",
+"magassag": "60–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "PES"
+},
+{
+"id": "kat-124",
+"magyar": "Bugás lángvirág",
+"latin": "Phlox paniculata 'Starfire'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#c0304a",
+"magassag": "70–100 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "PHL"
+},
+{
+"id": "kat-125",
+"magyar": "Bugás lángvirág",
+"latin": "Phlox paniculata 'Tenor'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#d9306f",
+"magassag": "70–100 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "PHL"
+},
+{
+"id": "kat-126",
+"magyar": "Bugás lángvirág",
+"latin": "Phlox paniculata 'Uspech'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#9b5fb0",
+"magassag": "70–100 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "PHL"
+},
+{
+"id": "kat-127",
+"magyar": "Foltos lángvirág",
+"latin": "Phlox maculata 'Natascha'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f0b7c6",
+"magassag": "70–100 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "PHL"
+},
+{
+"id": "kat-128",
+"magyar": "Árlevelű lángvirág",
+"latin": "Phlox subulata 'Bavaria'",
+"katkat": "évelő",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#e3dcf0",
+"magassag": "10–15 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "PHL"
+},
+{
+"id": "kat-129",
+"magyar": "Pompás kúpvirág",
+"latin": "Rudbeckia fulgida 'Goldsturm'",
+"katkat": "évelő",
+"viragzas": "júl–okt",
+"honapok": [
+7,
+8,
+9,
+10
+],
+"szin": "#f2cf4a",
+"magassag": "60–80 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "enyhén mérgező lehet (macska)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "RUD"
+},
+{
+"id": "kat-130",
+"magyar": "Ligeti zsálya",
+"latin": "Salvia nemorosa 'Caradonna'",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#4b3b8f",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "SAL"
+},
+{
+"id": "kat-131",
+"magyar": "Őszi zsálya",
+"latin": "Salvia greggii 'Lemon Light'",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#f2e07a",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "SAL"
+},
+{
+"id": "kat-132",
+"magyar": "Őszi zsálya",
+"latin": "Salvia greggii 'Amethyst Lips'",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#b07ac0",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "SAL"
+},
+{
+"id": "kat-133",
+"magyar": "Rózsaszín zsálya",
+"latin": "Salvia 'Pink Amistad'",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#e05a9a",
+"magassag": "80–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−5 °C; fagymentesen teleltesd",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "SAL"
+},
+{
+"id": "kat-134",
+"magyar": "Bókoló zsálya",
+"latin": "Salvia nutans",
+"katkat": "évelő",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#4b3b8f",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "SAL"
+},
+{
+"id": "kat-135",
+"magyar": "Őszi vérfű",
+"latin": "Sanguisorba officinalis 'Tanna'",
+"katkat": "évelő",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#6b1f2f",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes – sok",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "SAN"
+},
+{
+"id": "kat-136",
+"magyar": "Ördögszem",
+"latin": "Scabiosa columbaria 'Butterfly Blue'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#9fb3e0",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "SCA"
+},
+{
+"id": "kat-137",
+"magyar": "Japán ördögszem",
+"latin": "Scabiosa japonica 'Pink Diamonds'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#f0b7c6",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "SCA"
+},
+{
+"id": "kat-138",
+"magyar": "Bajkáli csukóka",
+"latin": "Scutellaria baicalensis",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#6b5bb5",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "SCU"
+},
+{
+"id": "kat-139",
+"magyar": "Pompás varjúháj",
+"latin": "Sedum spectabile 'Stardust'",
+"katkat": "évelő",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#f4f1ea",
+"magassag": "40–50 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Special Mix"
+],
+"elotag": "SED"
+},
+{
+"id": "kat-140",
+"magyar": "Pompás varjúháj",
+"latin": "Sedum spectabile 'Hot Stuff'",
+"katkat": "évelő",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#e08aa8",
+"magassag": "40–50 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Special Mix"
+],
+"elotag": "SED"
+},
+{
+"id": "kat-141",
+"magyar": "Hamis Salamon-pecsét",
+"latin": "Smilacina racemosa",
+"katkat": "évelő",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "SMI"
+},
+{
+"id": "kat-142",
+"magyar": "Nyuszifül",
+"latin": "Stachys byzantina",
+"katkat": "évelő",
+"viragzas": "jún–júl",
+"honapok": [
+6,
+7
+],
+"szin": "#c9ccc8",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Special Mix"
+],
+"elotag": "STA"
+},
+{
+"id": "kat-143",
+"magyar": "Csészerojt",
+"latin": "Tellima grandiflora",
+"katkat": "évelő",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#e3e8c0",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "félárnyék – árnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "TEL"
+},
+{
+"id": "kat-144",
+"magyar": "Erdei borkóró",
+"latin": "Thalictrum aquilegifolium 'Black Stockings'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#b07ac0",
+"magassag": "80–150 cm",
+"zona": "magas",
+"feny": "félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "mérgező lehet (boglárkaféle)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "THA"
+},
+{
+"id": "kat-145",
+"magyar": "Erdei borkóró",
+"latin": "Thalictrum aquilegifolium 'Nimbus Pink'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#e3b5d0",
+"magassag": "80–150 cm",
+"zona": "magas",
+"feny": "félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "mérgező lehet (boglárkaféle)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "THA"
+},
+{
+"id": "kat-146",
+"magyar": "Szárnyastermésű borkóró",
+"latin": "Thalictrum delavayi 'Hewitt's Double'",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#c9a3d9",
+"magassag": "80–150 cm",
+"zona": "magas",
+"feny": "félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "mérgező lehet (boglárkaféle)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "THA"
+},
+{
+"id": "kat-147",
+"magyar": "Karéjos turbántok",
+"latin": "Tiarella wherryi",
+"katkat": "évelő",
+"viragzas": "ápr–jún",
+"honapok": [
+4,
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "20–30 cm",
+"zona": "alacsony",
+"feny": "árnyék – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "TIA"
+},
+{
+"id": "kat-148",
+"magyar": "Kerti pletyka",
+"latin": "Tradescantia 'Zwanenburg Blue'",
+"katkat": "évelő",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#4b5fb0",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "enyhén mérgező (bőrirritáció)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "TRA"
+},
+{
+"id": "kat-149",
+"magyar": "Ernyős verbéna",
+"latin": "Verbena bonariensis",
+"katkat": "évelő",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#8f6fc6",
+"magassag": "100–150 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−10…−15 °C; magról újul",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "VRB"
+},
+{
+"id": "kat-150",
+"magyar": "Hosszúlevelű veronika",
+"latin": "Veronica longifolia",
+"katkat": "évelő",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#7b6fc6",
+"magassag": "40–70 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "VER"
+},
+{
+"id": "kat-151",
+"magyar": "Kis meténg",
+"latin": "Vinca minor 'Ralph Shugart'",
+"katkat": "évelő",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#7b9fd6",
+"magassag": "10–20 cm (talajtakaró)",
+"zona": "alacsony",
+"feny": "félárnyék – árnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet",
+"Special Mix"
+],
+"elotag": "VIN"
+},
+{
+"id": "kat-152",
+"magyar": "Tarka nagy meténg",
+"latin": "Vinca major 'Variegata'",
+"katkat": "évelő",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#7b9fd6",
+"magassag": "10–20 cm (talajtakaró)",
+"zona": "alacsony",
+"feny": "félárnyék – árnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet",
+"Special Mix"
+],
+"elotag": "VIN"
+},
+{
+"id": "kat-153",
+"magyar": "Kerti pálmaliliom",
+"latin": "Yucca filamentosa 'Color Guard'",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#f4f1ea",
+"magassag": "60–150 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "mérgező (szaponinok)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "YUC"
+},
+{
+"id": "kat-154",
+"magyar": "Ezüsthalom üröm",
+"latin": "Artemisia schmidtiana 'Silver Mound'",
+"katkat": "évelő",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#c9ccc8",
+"magassag": "20–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": false,
+"haziallat": "mérgező (ürömféle)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "ART"
+},
+{
+"id": "kat-155",
+"magyar": "Közepes rezgőfű",
+"latin": "Briza media",
+"katkat": "díszfű",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#c8b58a",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Növényfutár"
+],
+"elotag": "BRI"
+},
+{
+"id": "kat-156",
+"magyar": "Tarka nádtippan",
+"latin": "Calamagrostis × acutiflora 'Overdam'",
+"katkat": "díszfű",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#d8cfb8",
+"magassag": "90–150 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "CAG"
+},
+{
+"id": "kat-157",
+"magyar": "Nádtippan",
+"latin": "Calamagrostis × acutiflora 'Karl Foerster'",
+"katkat": "díszfű",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#c8b58a",
+"magassag": "90–150 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "CAG"
+},
+{
+"id": "kat-158",
+"magyar": "Koreai nádtippan",
+"latin": "Calamagrostis brachytricha",
+"katkat": "díszfű",
+"viragzas": "jún–szept",
+"honapok": [
+6,
+7,
+8,
+9
+],
+"szin": "#c9b5c9",
+"magassag": "90–150 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "CAG"
+},
+{
+"id": "kat-159",
+"magyar": "Bronzsás",
+"latin": "Carex buchananii",
+"katkat": "díszfű",
+"viragzas": null,
+"honapok": [],
+"szin": "#a8845a",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "CAR"
+},
+{
+"id": "kat-160",
+"magyar": "Tarka japán sás",
+"latin": "Carex morrowii 'Ice Dance'",
+"katkat": "díszfű",
+"viragzas": null,
+"honapok": [],
+"szin": "#dfe5d0",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "CAR"
+},
+{
+"id": "kat-161",
+"magyar": "Pálmalevelű sás",
+"latin": "Carex muskingumensis",
+"katkat": "díszfű",
+"viragzas": null,
+"honapok": [],
+"szin": "#9fbf7a",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "CAR"
+},
+{
+"id": "kat-162",
+"magyar": "Narancsos sás",
+"latin": "Carex testacea 'Prairie Fire'",
+"katkat": "díszfű",
+"viragzas": null,
+"honapok": [],
+"szin": "#d98a4f",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "CAR"
+},
+{
+"id": "kat-163",
+"magyar": "Pampafű",
+"latin": "Cortaderia selloana 'White Feather'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#f4f1ea",
+"magassag": "150–250 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−15…−20 °C; tövét kösd össze télre",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "COT"
+},
+{
+"id": "kat-164",
+"magyar": "Törpe pampafű",
+"latin": "Cortaderia selloana 'Pumila'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#f4f1ea",
+"magassag": "100–150 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−15…−20 °C; tövét kösd össze télre",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "COT"
+},
+{
+"id": "kat-165",
+"magyar": "Sédbúza",
+"latin": "Deschampsia cespitosa 'Goldtau'",
+"katkat": "díszfű",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#d8b56a",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "DES"
+},
+{
+"id": "kat-166",
+"magyar": "Kék csenkesz",
+"latin": "Festuca glauca 'Elijah Blue'",
+"katkat": "díszfű",
+"viragzas": "jún–júl",
+"honapok": [
+6,
+7
+],
+"szin": "#9fb7c4",
+"magassag": "20–30 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "FES"
+},
+{
+"id": "kat-167",
+"magyar": "Kék csenkesz",
+"latin": "Festuca glauca 'Eisvogel'",
+"katkat": "díszfű",
+"viragzas": "jún–júl",
+"honapok": [
+6,
+7
+],
+"szin": "#9fb7c4",
+"magassag": "20–30 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "FES"
+},
+{
+"id": "kat-168",
+"magyar": "Aranysárga japán erdeifű",
+"latin": "Hakonechloa macra 'All Gold'",
+"katkat": "díszfű",
+"viragzas": null,
+"honapok": [],
+"szin": "#e0d06a",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "HAK"
+},
+{
+"id": "kat-169",
+"magyar": "Vörös alangfű",
+"latin": "Imperata cylindrica 'Red Baron'",
+"katkat": "díszfű",
+"viragzas": null,
+"honapok": [],
+"szin": "#c0304a",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "IMP"
+},
+{
+"id": "kat-170",
+"magyar": "Gyöngyperje",
+"latin": "Melica altissima 'Atropurpurea'",
+"katkat": "díszfű",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#8e5f7a",
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "MEL"
+},
+{
+"id": "kat-171",
+"magyar": "Molnárpántlika",
+"latin": "Miscanthus sinensis 'Pink Cloud'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#e3b5c2",
+"magassag": "120–180 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Növényfutár",
+"Special Mix"
+],
+"elotag": "MIS"
+},
+{
+"id": "kat-172",
+"magyar": "Japánfű",
+"latin": "Miscanthus sinensis 'Red Cloud'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#c07a8a",
+"magassag": "120–180 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "MIS"
+},
+{
+"id": "kat-173",
+"magyar": "Törpe japánfű",
+"latin": "Miscanthus sinensis 'Adagio'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#e8d8c0",
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "MIS"
+},
+{
+"id": "kat-174",
+"magyar": "Törpe zebrafű",
+"latin": "Miscanthus sinensis 'Little Zebra'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#d8c8a8",
+"magassag": "80–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "MIS"
+},
+{
+"id": "kat-175",
+"magyar": "Kékperje",
+"latin": "Molinia caerulea 'Moorhexe'",
+"katkat": "díszfű",
+"viragzas": "aug–szept",
+"honapok": [
+8,
+9
+],
+"szin": "#8e7f6a",
+"magassag": "50–90 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "MOL"
+},
+{
+"id": "kat-176",
+"magyar": "Vattacukorfű",
+"latin": "Muhlenbergia capillaris",
+"katkat": "díszfű",
+"viragzas": "szept–okt",
+"honapok": [
+9,
+10
+],
+"szin": "#e08aa8",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15 °C (jó vízelvezetés)",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "MUH"
+},
+{
+"id": "kat-177",
+"magyar": "Vesszős köles",
+"latin": "Panicum virgatum 'Northwind'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#9fb7a4",
+"magassag": "100–150 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "PAN"
+},
+{
+"id": "kat-178",
+"magyar": "Vesszős köles",
+"latin": "Panicum virgatum 'Heavy Metal'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#9fb7c4",
+"magassag": "100–150 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "PAN"
+},
+{
+"id": "kat-179",
+"magyar": "Keleti tollborzfű",
+"latin": "Pennisetum orientale 'Fairy Tails'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#f0d6e0",
+"magassag": "50–90 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "PEN"
+},
+{
+"id": "kat-180",
+"magyar": "Törpe tollborzfű",
+"latin": "Pennisetum alopecuroides 'Little Bunny'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#d8cfb8",
+"magassag": "30–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "PEN"
+},
+{
+"id": "kat-181",
+"magyar": "Keleti tollborzfű",
+"latin": "Pennisetum orientale",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#e8d0d8",
+"magassag": "50–90 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "PEN"
+},
+{
+"id": "kat-182",
+"magyar": "Seprűs csomósperje",
+"latin": "Schizachyrium scoparium 'Ha Ha Tonka'",
+"katkat": "díszfű",
+"viragzas": "aug–szept",
+"honapok": [
+8,
+9
+],
+"szin": "#9fb7c4",
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−35 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "SCH"
+},
+{
+"id": "kat-183",
+"magyar": "Fenyérfű",
+"latin": "Andropogon gerardii 'Red October'",
+"katkat": "díszfű",
+"viragzas": "aug–okt",
+"honapok": [
+8,
+9,
+10
+],
+"szin": "#8e2f45",
+"magassag": "60–150 cm",
+"zona": "magas",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "AND"
+},
+{
+"id": "kat-184",
+"magyar": "Őszi nyúlfarkfű",
+"latin": "Sesleria autumnalis",
+"katkat": "díszfű",
+"viragzas": "szept–okt",
+"honapok": [
+9,
+10
+],
+"szin": "#c8d0a8",
+"magassag": "40–50 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "SES"
+},
+{
+"id": "kat-185",
+"magyar": "Hajszálvékony árvalányhaj",
+"latin": "Stipa tenuissima",
+"katkat": "díszfű",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#e0d6a8",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": false,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "STI"
+},
+{
+"id": "kat-186",
+"magyar": "Tárnicslonc",
+"latin": "Abelia × grandiflora",
+"katkat": "cserje, fa",
+"viragzas": "júl–okt",
+"honapok": [
+7,
+8,
+9,
+10
+],
+"szin": "#f4e6ef",
+"magassag": "100–150 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−15 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "ABE"
+},
+{
+"id": "kat-187",
+"magyar": "Japán juhar (bordó, szeldelt)",
+"latin": "Acer palmatum 'Garnet'",
+"katkat": "cserje, fa",
+"viragzas": null,
+"honapok": [],
+"szin": "#8e2f45",
+"magassag": "1,5–3 m",
+"zona": "fa",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ACE"
+},
+{
+"id": "kat-188",
+"magyar": "Japán juhar",
+"latin": "Acer palmatum 'Osakazuki'",
+"katkat": "cserje, fa",
+"viragzas": null,
+"honapok": [],
+"szin": "#a8343f",
+"magassag": "1,5–3 m",
+"zona": "fa",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ACE"
+},
+{
+"id": "kat-189",
+"magyar": "Cserjés vadgesztenye",
+"latin": "Aesculus parviflora",
+"katkat": "cserje, fa",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#f4f1ea",
+"magassag": "2–3 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ (termés, levél) – macska, kutya",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "AES"
+},
+{
+"id": "kat-190",
+"magyar": "Kanadai fanyarka",
+"latin": "Amelanchier lamarckii",
+"katkat": "cserje, fa",
+"viragzas": "ápr",
+"honapok": [
+4
+],
+"szin": "#f4f1ea",
+"magassag": "3–5 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "a magja enyhén mérgező",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "AME"
+},
+{
+"id": "kat-191",
+"magyar": "Tarka japán babérsom",
+"latin": "Aucuba japonica 'Variegata'",
+"katkat": "cserje, fa",
+"viragzas": null,
+"honapok": [],
+"szin": "#c9b84a",
+"magassag": "1–2 m",
+"zona": "fa",
+"feny": "félárnyék – árnyék",
+"viz": "közepes",
+"telallo": "−15 °C",
+"beporzo": false,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "AUC"
+},
+{
+"id": "kat-192",
+"magyar": "Törpe japán borbolya",
+"latin": "Berberis thunbergii 'Admiration'",
+"katkat": "cserje, fa",
+"viragzas": "máj",
+"honapok": [
+5
+],
+"szin": "#c0504a",
+"magassag": "40–60 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "enyhén mérgező lehet",
+"megjegyzes": null,
+"forras": [
+"Növényfutár",
+"Special Mix"
+],
+"elotag": "BEB"
+},
+{
+"id": "kat-193",
+"magyar": "Japán borbolya",
+"latin": "Berberis thunbergii 'Orange Sunrise'",
+"katkat": "cserje, fa",
+"viragzas": "máj",
+"honapok": [
+5
+],
+"szin": "#e07a3f",
+"magassag": "50–150 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "enyhén mérgező lehet",
+"megjegyzes": null,
+"forras": [
+"Növényfutár",
+"Special Mix"
+],
+"elotag": "BEB"
+},
+{
+"id": "kat-194",
+"magyar": "Törpe nyári orgona",
+"latin": "Buddleja davidii 'Butterfly Candy Little White'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "60–90 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "BUD"
+},
+{
+"id": "kat-195",
+"magyar": "Törpe nyári orgona",
+"latin": "Buddleja davidii 'Buzz Violet'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#8f6fc6",
+"magassag": "100–150 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "BUD"
+},
+{
+"id": "kat-196",
+"magyar": "Törpe nyári orgona",
+"latin": "Buddleja davidii 'Buzz Ivory'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f1ecd0",
+"magassag": "100–150 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "BUD"
+},
+{
+"id": "kat-197",
+"magyar": "Törpe nyári orgona",
+"latin": "Buddleja davidii 'Little Ruby'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#a8343f",
+"magassag": "90–120 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "BUD"
+},
+{
+"id": "kat-198",
+"magyar": "Törpe nyári orgona",
+"latin": "Buddleja davidii 'Little Rockstars Blue'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#7b6fc6",
+"magassag": "60–90 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "BUD"
+},
+{
+"id": "kat-199",
+"magyar": "Törpe nyári orgona",
+"latin": "Buddleja davidii 'Little Rockstars Pink'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#e08aa8",
+"magassag": "60–90 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "BUD"
+},
+{
+"id": "kat-200",
+"magyar": "Törpe nyári orgona",
+"latin": "Buddleja 'Pink Micro Chip'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f0b7c6",
+"magassag": "60–90 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "BUD"
+},
+{
+"id": "kat-201",
+"magyar": "Lilabogyó",
+"latin": "Callicarpa bodinieri",
+"katkat": "cserje, fa",
+"viragzas": "júl",
+"honapok": [
+7
+],
+"szin": "#b07ac0",
+"magassag": "150–200 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": "Ősszel feltűnő lila bogyók.",
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "CAL"
+},
+{
+"id": "kat-202",
+"magyar": "Kékszakáll",
+"latin": "Caryopteris × clandonensis 'Heavenly Blue'",
+"katkat": "cserje, fa",
+"viragzas": "aug–szept",
+"honapok": [
+8,
+9
+],
+"szin": "#4b5fb0",
+"magassag": "60–100 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "CAY"
+},
+{
+"id": "kat-203",
+"magyar": "Sárga levelű kékszakáll",
+"latin": "Caryopteris × clandonensis 'Hint of Gold'",
+"katkat": "cserje, fa",
+"viragzas": "aug–szept",
+"honapok": [
+8,
+9
+],
+"szin": "#6b7fc6",
+"magassag": "60–100 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Növényfutár",
+"Special Mix"
+],
+"elotag": "CAY"
+},
+{
+"id": "kat-204",
+"magyar": "Sárga levelű kékszakáll",
+"latin": "Caryopteris × clandonensis 'Worcester Gold'",
+"katkat": "cserje, fa",
+"viragzas": "aug–szept",
+"honapok": [
+8,
+9
+],
+"szin": "#6b7fc6",
+"magassag": "60–100 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "CAY"
+},
+{
+"id": "kat-205",
+"magyar": "Japánbirs",
+"latin": "Chaenomeles × superba",
+"katkat": "cserje, fa",
+"viragzas": "márc–ápr",
+"honapok": [
+3,
+4
+],
+"szin": "#d9534f",
+"magassag": "100–150 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "CHA"
+},
+{
+"id": "kat-206",
+"magyar": "Tarka levelű som",
+"latin": "Cornus alba 'Sibirica Variegata'",
+"katkat": "cserje, fa",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "1,5–3 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": "Télen piros vesszők.",
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "CON"
+},
+{
+"id": "kat-207",
+"magyar": "Veresgyűrűs som",
+"latin": "Cornus sanguinea 'Midwinter Fire'",
+"katkat": "cserje, fa",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "1,5–3 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": "Télen narancs-piros vesszők.",
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "CON"
+},
+{
+"id": "kat-208",
+"magyar": "Sárga vesszejű som",
+"latin": "Cornus stolonifera 'Flaviramea'",
+"katkat": "cserje, fa",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "1,5–3 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "CON"
+},
+{
+"id": "kat-209",
+"magyar": "Japán virágos som",
+"latin": "Cornus kousa",
+"katkat": "cserje, fa",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "3–5 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "CON"
+},
+{
+"id": "kat-210",
+"magyar": "Bordó cserszömörce",
+"latin": "Cotinus coggygria 'Royal Purple'",
+"katkat": "cserje, fa",
+"viragzas": "jún–júl",
+"honapok": [
+6,
+7
+],
+"szin": "#8e2f45",
+"magassag": "2–4 m",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "COI"
+},
+{
+"id": "kat-211",
+"magyar": "Karcsú gyöngyvirágcserje",
+"latin": "Deutzia gracilis",
+"katkat": "cserje, fa",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "60–150 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "DEU"
+},
+{
+"id": "kat-212",
+"magyar": "Kúszó kecskerágó",
+"latin": "Euonymus fortunei 'Emerald Gaiety'",
+"katkat": "cserje, fa",
+"viragzas": null,
+"honapok": [],
+"szin": "#dfe5d0",
+"magassag": "30–100 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": false,
+"haziallat": "MÉRGEZŐ macskára, kutyára",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "EUO"
+},
+{
+"id": "kat-213",
+"magyar": "Japán kecskerágó",
+"latin": "Euonymus japonicus 'Aureovariegata'",
+"katkat": "cserje, fa",
+"viragzas": null,
+"honapok": [],
+"szin": "#c9b84a",
+"magassag": "1–2 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": false,
+"haziallat": "MÉRGEZŐ macskára, kutyára",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "EUO"
+},
+{
+"id": "kat-214",
+"magyar": "Gyöngycserje",
+"latin": "Exochorda 'The Bride'",
+"katkat": "cserje, fa",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#f4f1ea",
+"magassag": "1–1,5 m",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "EXO"
+},
+{
+"id": "kat-215",
+"magyar": "Aranyvessző",
+"latin": "Forsythia × intermedia",
+"katkat": "cserje, fa",
+"viragzas": "márc–ápr",
+"honapok": [
+3,
+4
+],
+"szin": "#f2cf4a",
+"magassag": "1–2,5 m",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "FOR"
+},
+{
+"id": "kat-216",
+"magyar": "Mályvacserje",
+"latin": "Hibiscus syriacus",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#9b7fc4",
+"magassag": "1,5–2,5 m",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "enyhén mérgező lehet (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "HIB"
+},
+{
+"id": "kat-217",
+"magyar": "Bugás hortenzia",
+"latin": "Hydrangea paniculata 'Silver Dollar'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "100–200 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe emésztési tünetek)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "HYD"
+},
+{
+"id": "kat-218",
+"magyar": "Bugás hortenzia",
+"latin": "Hydrangea paniculata 'Kyushu'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "1,5–2 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe emésztési tünetek)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "HYD"
+},
+{
+"id": "kat-219",
+"magyar": "Cserjés hortenzia",
+"latin": "Hydrangea arborescens 'Annabelle'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "100–200 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe emésztési tünetek)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "HYD"
+},
+{
+"id": "kat-220",
+"magyar": "Tölgylevelű hortenzia",
+"latin": "Hydrangea quercifolia",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "100–200 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (enyhe emésztési tünetek)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "HYD"
+},
+{
+"id": "kat-221",
+"magyar": "Orbáncfű",
+"latin": "Hypericum 'Hidcote'",
+"katkat": "cserje, fa",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f2cf4a",
+"magassag": "50–100 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ (fényérzékenység) – ASPCA",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "HYP"
+},
+{
+"id": "kat-222",
+"magyar": "Orbáncfű",
+"latin": "Hypericum × inodorum 'Magical Beauty'",
+"katkat": "cserje, fa",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f2cf4a",
+"magassag": "50–100 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ (fényérzékenység) – ASPCA",
+"megjegyzes": "Piros bogyótermés.",
+"forras": [
+"Tom-Kert"
+],
+"elotag": "HYP"
+},
+{
+"id": "kat-223",
+"magyar": "Orbáncfű",
+"latin": "Hypericum 'Miracle'",
+"katkat": "cserje, fa",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f2cf4a",
+"magassag": "50–100 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ (fényérzékenység) – ASPCA",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "HYP"
+},
+{
+"id": "kat-224",
+"magyar": "Nagyvirágú orbáncfű",
+"latin": "Hypericum calycinum",
+"katkat": "cserje, fa",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f2cf4a",
+"magassag": "30–40 cm",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ (fényérzékenység) – ASPCA",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "HYP"
+},
+{
+"id": "kat-225",
+"magyar": "Viráglonc",
+"latin": "Kolkwitzia amabilis",
+"katkat": "cserje, fa",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f0d6e0",
+"magassag": "2–3 m",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "KOL"
+},
+{
+"id": "kat-226",
+"magyar": "Selyemmirtusz",
+"latin": "Lagerstroemia indica 'Berlingot Menthe'",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#e08aa8",
+"magassag": "1–3 m",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−15 °C; védett hely",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "LAG"
+},
+{
+"id": "kat-227",
+"magyar": "Kínai rojtosvirág",
+"latin": "Loropetalum chinense",
+"katkat": "cserje, fa",
+"viragzas": "márc–ápr",
+"honapok": [
+3,
+4
+],
+"szin": "#d9306f",
+"magassag": "1–1,5 m",
+"zona": "fa",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−12 °C; védett hely",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "LOR"
+},
+{
+"id": "kat-228",
+"magyar": "Liliomfa",
+"latin": "Magnolia 'Susan'",
+"katkat": "cserje, fa",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#9b3f8f",
+"magassag": "3–5 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "MAG"
+},
+{
+"id": "kat-229",
+"magyar": "Nagyvirágú liliomfa",
+"latin": "Magnolia × soulangeana",
+"katkat": "cserje, fa",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#f0d6e0",
+"magassag": "4–6 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "MAG"
+},
+{
+"id": "kat-230",
+"magyar": "Tarka illatcserje",
+"latin": "Osmanthus heterophyllus 'Goshiki'",
+"katkat": "cserje, fa",
+"viragzas": "szept–okt",
+"honapok": [
+9,
+10
+],
+"szin": "#f4f1ea",
+"magassag": "1–2 m",
+"zona": "fa",
+"feny": "félárnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "OSM"
+},
+{
+"id": "kat-231",
+"magyar": "Sudárzsálya",
+"latin": "Perovskia atriplicifolia",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#8f9fd6",
+"magassag": "80–120 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "PER"
+},
+{
+"id": "kat-232",
+"magyar": "Jezsámen",
+"latin": "Philadelphus 'Belle Etoile'",
+"katkat": "cserje, fa",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "1–3 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "PHI"
+},
+{
+"id": "kat-233",
+"magyar": "Bordó hólyagvessző",
+"latin": "Physocarpus opulifolius 'Diabolo'",
+"katkat": "cserje, fa",
+"viragzas": "jún",
+"honapok": [
+6
+],
+"szin": "#f0d6e0",
+"magassag": "1,5–2,5 m",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "PHY"
+},
+{
+"id": "kat-234",
+"magyar": "Piros cserjés pimpó",
+"latin": "Potentilla fruticosa 'Red Ace'",
+"katkat": "cserje, fa",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#d9534f",
+"magassag": "60–100 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés – közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "POT"
+},
+{
+"id": "kat-235",
+"magyar": "Babérmeggy",
+"latin": "Prunus laurocerasus 'Novita'",
+"katkat": "cserje, fa",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#f4f1ea",
+"magassag": "1–3 m",
+"zona": "fa",
+"feny": "napos – árnyék",
+"viz": "közepes",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "‼ ERŐSEN MÉRGEZŐ (levél, mag) – macska, kutya",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert",
+"Special Mix"
+],
+"elotag": "PRU"
+},
+{
+"id": "kat-236",
+"magyar": "Talajtakaró rózsa",
+"latin": "Rosa 'The Fairy'",
+"katkat": "cserje, fa",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#f0b7c6",
+"magassag": "50–100 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "ROA"
+},
+{
+"id": "kat-237",
+"magyar": "Talajtakaró rózsa",
+"latin": "Rosa 'Red Fairy'",
+"katkat": "cserje, fa",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#c0304a",
+"magassag": "50–100 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "ROA"
+},
+{
+"id": "kat-238",
+"magyar": "Talajtakaró rózsa",
+"latin": "Rosa 'Lovely Fairy'",
+"katkat": "cserje, fa",
+"viragzas": "jún–okt",
+"honapok": [
+6,
+7,
+8,
+9,
+10
+],
+"szin": "#e08aa8",
+"magassag": "50–100 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Tom-Kert"
+],
+"elotag": "ROA"
+},
+{
+"id": "kat-239",
+"magyar": "Törpe gyöngyvessző",
+"latin": "Spiraea japonica 'Little Princess'",
+"katkat": "cserje, fa",
+"viragzas": "jún–júl",
+"honapok": [
+6,
+7
+],
+"szin": "#f0b7c6",
+"magassag": "50–80 cm",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "SPI"
+},
+{
+"id": "kat-240",
+"magyar": "Törpe orgona",
+"latin": "Syringa meyeri 'Palibin'",
+"katkat": "cserje, fa",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#c9a3d9",
+"magassag": "1–1,5 m",
+"zona": "fa",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−35 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "SYR"
+},
+{
+"id": "kat-241",
+"magyar": "Kikeleti bangita",
+"latin": "Viburnum × bodnantense",
+"katkat": "cserje, fa",
+"viragzas": "nov–márc",
+"honapok": [
+11,
+12,
+1,
+2,
+3
+],
+"szin": "#f0d6e0",
+"magassag": "1,5–3 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "enyhén mérgező lehet (termés)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Special Mix"
+],
+"elotag": "VIB"
+},
+{
+"id": "kat-242",
+"magyar": "Japán hóbogyó-bangita",
+"latin": "Viburnum plicatum 'Mariesii'",
+"katkat": "cserje, fa",
+"viragzas": "márc–máj",
+"honapok": [
+3,
+4,
+5
+],
+"szin": "#f4f1ea",
+"magassag": "1,5–3 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "enyhén mérgező lehet (termés)",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "VIB"
+},
+{
+"id": "kat-243",
+"magyar": "Barátcserje",
+"latin": "Vitex agnus-castus",
+"katkat": "cserje, fa",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#8f6fc6",
+"magassag": "1,5–3 m",
+"zona": "fa",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "VIT"
+},
+{
+"id": "kat-244",
+"magyar": "Rózsalonc",
+"latin": "Weigela 'Bristol Ruby'",
+"katkat": "cserje, fa",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#c0304a",
+"magassag": "1–2,5 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "WEI"
+},
+{
+"id": "kat-245",
+"magyar": "Rózsalonc (sötét levelű)",
+"latin": "Weigela 'Black and White'",
+"katkat": "cserje, fa",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "1–2,5 m",
+"zona": "fa",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem ismert mérgező hatás",
+"megjegyzes": null,
+"forras": [
+"Special Mix"
+],
+"elotag": "WEI"
+},
+{
+"id": "kat-246",
+"magyar": "Metélőhagyma",
+"latin": "Allium schoenoprasum",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#c9a3d9",
+"magassag": "25–40 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (hagymaféle)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ALL"
+},
+{
+"id": "kat-247",
+"magyar": "Kínai metélőhagyma",
+"latin": "Allium tuberosum",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#f4f1ea",
+"magassag": "25–40 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "MÉRGEZŐ macskára, kutyára (hagymaféle)",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Növényfutár"
+],
+"elotag": "ALL"
+},
+{
+"id": "kat-248",
+"magyar": "Tárkony",
+"latin": "Artemisia dracunculus",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": null,
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ART"
+},
+{
+"id": "kat-249",
+"magyar": "Kólaillatú üröm",
+"latin": "Artemisia abrotanum 'Cola'",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": null,
+"magassag": "60–90 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": false,
+"haziallat": "mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "ART"
+},
+{
+"id": "kat-250",
+"magyar": "Curryfű",
+"latin": "Helichrysum italicum",
+"katkat": "fűszer, haszon",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f2cf4a",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15 °C",
+"beporzo": true,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Innoflora",
+"Növényfutár"
+],
+"elotag": "HEI"
+},
+{
+"id": "kat-251",
+"magyar": "Nemes babér",
+"latin": "Laurus nobilis",
+"katkat": "fűszer, haszon",
+"viragzas": "ápr",
+"honapok": [
+4
+],
+"szin": null,
+"magassag": "1–2 m (dézsában)",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−10 °C; fagymentesen teleltesd",
+"beporzo": false,
+"haziallat": "MÉRGEZŐ macskára, kutyára (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Növényfutár"
+],
+"elotag": "LAU"
+},
+{
+"id": "kat-252",
+"magyar": "Lestyán",
+"latin": "Levisticum officinale",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–aug",
+"honapok": [
+7,
+8
+],
+"szin": "#d8e07a",
+"magassag": "100–150 cm",
+"zona": "magas",
+"feny": "napos – félárnyék",
+"viz": "közepes – sok",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "LEV"
+},
+{
+"id": "kat-253",
+"magyar": "Citromverbéna",
+"latin": "Lippia citriodora 'Limoncello'",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "60–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−5 °C; fagymentesen teleltesd",
+"beporzo": true,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "LIP"
+},
+{
+"id": "kat-254",
+"magyar": "Citromfű",
+"latin": "Melissa officinalis",
+"katkat": "fűszer, haszon",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f4f1ea",
+"magassag": "50–80 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "mérgező lehet (ASPCA; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Növényfutár"
+],
+"elotag": "MEI"
+},
+{
+"id": "kat-255",
+"magyar": "Borsmenta",
+"latin": "Mentha × piperita",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#c9a3d9",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "sok",
+"telallo": "−30 °C; erősen terjed",
+"beporzo": true,
+"haziallat": "mérgező lehet (ASPCA; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "MEN"
+},
+{
+"id": "kat-256",
+"magyar": "Marokkói menta",
+"latin": "Mentha spicata 'Moroccan'",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#c9a3d9",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "sok",
+"telallo": "−30 °C; erősen terjed",
+"beporzo": true,
+"haziallat": "mérgező lehet (ASPCA; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "MEN"
+},
+{
+"id": "kat-257",
+"magyar": "Almaillatú tarka menta",
+"latin": "Mentha suaveolens 'Variegata'",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f0d6e0",
+"magassag": "30–60 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "sok",
+"telallo": "−30 °C; erősen terjed",
+"beporzo": true,
+"haziallat": "mérgező lehet (ASPCA; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "MEN"
+},
+{
+"id": "kat-258",
+"magyar": "Bazsalikom",
+"latin": "Ocimum basilicum 'Green Sensation'",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "egynyári / fagyérzékeny",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "OCI"
+},
+{
+"id": "kat-259",
+"magyar": "Oregánó",
+"latin": "Origanum vulgare",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#e3b5d0",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "mérgező lehet (ASPCA; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ORI"
+},
+{
+"id": "kat-260",
+"magyar": "Arany oregánó",
+"latin": "Origanum vulgare 'Aureum'",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#e3b5d0",
+"magassag": "30–50 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "mérgező lehet (ASPCA; enyhe)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Növényfutár"
+],
+"elotag": "ORI"
+},
+{
+"id": "kat-261",
+"magyar": "Petrezselyem",
+"latin": "Petroselinum crispum",
+"katkat": "fűszer, haszon",
+"viragzas": null,
+"honapok": [],
+"szin": null,
+"magassag": "25–40 cm",
+"zona": "alacsony",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "kétéves",
+"beporzo": false,
+"haziallat": "nagy mennyiségben mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "PET"
+},
+{
+"id": "kat-262",
+"magyar": "Rebarbara",
+"latin": "Rheum rhabarbarum 'Victoria'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": null,
+"magassag": "80–120 cm",
+"zona": "kozep",
+"feny": "napos – félárnyék",
+"viz": "sok",
+"telallo": "−35 °C",
+"beporzo": false,
+"haziallat": "MÉRGEZŐ (levele) – macska, kutya",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "RHE"
+},
+{
+"id": "kat-263",
+"magyar": "Télálló rozmaring",
+"latin": "Rosmarinus officinalis 'Veitshöchheim'",
+"katkat": "fűszer, haszon",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#9fb3e0",
+"magassag": "60–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−15…−18 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ROS"
+},
+{
+"id": "kat-264",
+"magyar": "Kúszó rozmaring",
+"latin": "Rosmarinus officinalis 'Prostratus'",
+"katkat": "fűszer, haszon",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#9fb3e0",
+"magassag": "60–100 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−10…−15 °C; téli takarás",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ROS"
+},
+{
+"id": "kat-265",
+"magyar": "Tarkalevelű orvosi zsálya",
+"latin": "Salvia officinalis 'Tricolor'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#9b7fc4",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Növényfutár"
+],
+"elotag": "SAL"
+},
+{
+"id": "kat-266",
+"magyar": "Bordó levelű orvosi zsálya",
+"latin": "Salvia officinalis 'Purpurascens'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#9b7fc4",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "SAL"
+},
+{
+"id": "kat-267",
+"magyar": "Sárga tarka orvosi zsálya",
+"latin": "Salvia officinalis 'Icterina'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#9b7fc4",
+"magassag": "40–60 cm",
+"zona": "kozep",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "SAL"
+},
+{
+"id": "kat-268",
+"magyar": "Hegyi borsikafű",
+"latin": "Satureja montana",
+"katkat": "fűszer, haszon",
+"viragzas": "júl–szept",
+"honapok": [
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "20–40 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−20 °C (hegyi)",
+"beporzo": true,
+"haziallat": "nincs megbízható adat – ne rágcsálják",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "SAT"
+},
+{
+"id": "kat-269",
+"magyar": "Kerti kakukkfű",
+"latin": "Thymus vulgaris",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#e3c3d9",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Erdős Kertészet"
+],
+"elotag": "THY"
+},
+{
+"id": "kat-270",
+"magyar": "Citromillatú kakukkfű",
+"latin": "Thymus × citriodorus",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#e3c3d9",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum",
+"Növényfutár"
+],
+"elotag": "THY"
+},
+{
+"id": "kat-271",
+"magyar": "Sárga levelű kakukkfű",
+"latin": "Thymus × citriodorus 'Archer's Gold'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#e3c3d9",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Garden Centrum"
+],
+"elotag": "THY"
+},
+{
+"id": "kat-272",
+"magyar": "Mezei kakukkfű",
+"latin": "Thymus serpyllum",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–júl",
+"honapok": [
+5,
+6,
+7
+],
+"szin": "#c07a9a",
+"magassag": "5–10 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "kevés",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "THY"
+},
+{
+"id": "kat-273",
+"magyar": "Folytontermő eper",
+"latin": "Fragaria 'Albion'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "FRA"
+},
+{
+"id": "kat-274",
+"magyar": "Eper, szamóca",
+"latin": "Fragaria 'Senga Sengana'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#f4f1ea",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "FRA"
+},
+{
+"id": "kat-275",
+"magyar": "Díszeper",
+"latin": "Fragaria 'Lipstick'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–szept",
+"honapok": [
+5,
+6,
+7,
+8,
+9
+],
+"szin": "#e05a9a",
+"magassag": "15–25 cm",
+"zona": "alacsony",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Innoflora"
+],
+"elotag": "FRA"
+},
+{
+"id": "kat-276",
+"magyar": "Öntermékeny mini kivi",
+"latin": "Actinidia arguta 'Issai'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "3–6 m (futó)",
+"zona": "magas",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező – a macskákat vonzza",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ACT"
+},
+{
+"id": "kat-277",
+"magyar": "Bíbor mini kivi",
+"latin": "Actinidia arguta 'Ken's Red'",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "3–6 m (futó)",
+"zona": "magas",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező – a macskákat vonzza",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ACT"
+},
+{
+"id": "kat-278",
+"magyar": "Tarka levelű mandzsu kivi",
+"latin": "Actinidia kolomikta",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "3–6 m (futó)",
+"zona": "magas",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−25 °C",
+"beporzo": true,
+"haziallat": "nem mérgező – a macskákat vonzza",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "ACT"
+},
+{
+"id": "kat-279",
+"magyar": "Piros málna",
+"latin": "Rubus idaeus 'Cascade Delight'",
+"katkat": "fűszer, haszon",
+"viragzas": "jún–aug",
+"honapok": [
+6,
+7,
+8
+],
+"szin": "#f4f1ea",
+"magassag": "1–1,8 m",
+"zona": "magas",
+"feny": "napos",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "RUB"
+},
+{
+"id": "kat-280",
+"magyar": "Piros ribiszke",
+"latin": "Ribes rubrum 'Zitavia'",
+"katkat": "fűszer, haszon",
+"viragzas": "ápr–máj",
+"honapok": [
+4,
+5
+],
+"szin": "#d8e07a",
+"magassag": "1–1,5 m",
+"zona": "magas",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "nem mérgező (ASPCA)",
+"megjegyzes": null,
+"forras": [
+"Növényfutár"
+],
+"elotag": "RIB"
+},
+{
+"id": "kat-281",
+"magyar": "Fekete bodza",
+"latin": "Sambucus nigra",
+"katkat": "fűszer, haszon",
+"viragzas": "máj–jún",
+"honapok": [
+5,
+6
+],
+"szin": "#f4f1ea",
+"magassag": "2–4 m",
+"zona": "magas",
+"feny": "napos – félárnyék",
+"viz": "közepes",
+"telallo": "−30 °C",
+"beporzo": true,
+"haziallat": "éretlen bogyója, levele mérgező",
+"megjegyzes": null,
+"forras": [
+"Növényfutár",
+"Special Mix"
+],
+"elotag": "SAM"
+}
+]

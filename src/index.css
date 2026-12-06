@@ -201,3 +201,9 @@ svg.szerk-ultet{ cursor:copy; }
 .cimke.halvany{ background:var(--bg); color:var(--soft); }
 .blokk.megjegyzes p{ color:var(--soft); }
 .szerk .pipa{ flex-direction:row; align-items:center; gap:8px; }
+.tar-szuro{ display:flex; gap:14px; flex-wrap:wrap; font-size:13.5px; margin-top:8px; }
+.tar-szuro label{ display:flex; gap:6px; align-items:center; }
+.nevek small{ font-size:11px; color:var(--soft); opacity:.8; }
+.hely.kertben{ color:var(--acc); font-weight:700; white-space:nowrap; }
+.kertben-jel{ margin-top:16px; padding:10px 12px; border-radius:12px; background:var(--low); font-size:14px; text-align:center; }
+@media (max-width: 760px){ .menu button{ font-size:11px; padding:8px 2px; } .tar-fej select{ flex:1; min-width:0; } }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
 import Tervezo, { Kerdes } from './Tervezo.jsx';
+import Katalogus, { latinKulcs } from './Katalogus.jsx';
 import Belepes from './Belepes.jsx';
 import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
@@ -66,8 +67,9 @@ function Szerkeszto({ p, onMent, onMegse, agyasLista }) {
   );
 }
 
-function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista }) {
+function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista, onFelvesz, kertbenVan }) {
   const [szerk, setSzerk] = useState(false);
+  const [felvetel, setFelvetel] = useState(false);
   useEffect(() => setSzerk(false), [p?.id]);
   if (!p) return null;
   if (szerk) return (
@@ -77,7 +79,7 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista }) {
       <Szerkeszto p={p} agyasLista={agyasLista} onMent={async (uj) => { await onMent(uj); setSzerk(false); }} onMegse={() => setSzerk(false)} />
     </aside>
   );
-  const helye = p.agyas ? `${p.agyas} ágyás` : p.kategoria === 'balkon' ? 'Balkonládák, kaspók' : p.kategoria === 'szoba' ? 'Szobanövény' : 'Még nincs ágyáshoz rendelve';
+  const helye = p.katalogus ? 'Katalógus' : p.agyas ? `${p.agyas} ágyás` : p.kategoria === 'balkon' ? 'Balkonládák, kaspók' : p.kategoria === 'szoba' ? 'Szobanövény' : 'Még nincs ágyáshoz rendelve';
   return (
     <aside className="kartya" role="dialog" aria-label={p.magyar || p.latin}>
       <button className="bezar" onClick={onClose} aria-label="Bezárás">×</button>
@@ -86,7 +88,7 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista }) {
       {p.latin && <div className="la">{p.latin}</div>}
       {MERGEZO(p.haziallat) && <div className={'allat-figy' + (p.haziallat.startsWith('‼') ? ' eros' : '')}>🐾 {p.haziallat.replace(/^‼\s*/, '')}</div>}
       <div className="tenyek">
-        <div><span>Hely</span><b>{helye}</b></div>
+        {p.katalogus ? <div><span>Kategória</span><b>{p.katkat}</b></div> : <div><span>Hely</span><b>{helye}</b></div>}
         <div><span>Zóna</span><b>{ZONA[p.zona] || '–'}</b></div>
         {p.magassag && <div><span>Magasság</span><b>{p.magassag}</b></div>}
         {p.telallo && <div><span>Télállóság</span><b>{p.telallo}</b></div>}
@@ -111,7 +113,10 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista }) {
           <ul>{testverek.filter((t) => t.id !== p.id).map((t) => <li key={t.id}>{t.kod || t.id} – {t.magyar || t.latin}</li>)}</ul></div>
       )}
       {/nepeta/i.test(p.latin || '') && <div className="cimke"><Mancs s={12} /> Elza és Luna kedvence</div>}
-      {szerkeszthet && <button className="masod-gomb szerk-gomb" onClick={() => setSzerk(true)}>Szerkesztés</button>}
+      {p.katalogus && <div className="blokk"><b>Kapható</b><p>{p.forras.join(', ')}</p></div>}
+      {p.katalogus && (kertbenVan ? <div className="kertben-jel">✓ Ez a növény már a kertedben van</div>
+        : szerkeszthet && <button className="fo-gomb szerk-gomb" disabled={felvetel} onClick={async () => { setFelvetel(true); try { await onFelvesz(p); } finally { setFelvetel(false); } }}>{felvetel ? 'Felvétel…' : '+ Felveszem a kertbe'}</button>)}
+      {!p.katalogus && szerkeszthet && <button className="masod-gomb szerk-gomb" onClick={() => setSzerk(true)}>Szerkesztés</button>}
     </aside>
   );
 }
@@ -200,6 +205,16 @@ export default function App() {
     setNovenyek((l) => l.map((x) => (x.id === uj.id ? uj : x)));
     setKiv(uj);
   };
+  const felvesz = async (k) => {
+    const szam = Math.max(0, ...novenyek.filter((p) => (p.rovid || p.id.slice(0, 3)) === k.elotag).map((p) => +(p.id.split('-')[1] || 0))) + 1;
+    const id = `${k.elotag}-${String(szam).padStart(2, '0')}`;
+    const uj = { id, kod: id, rovid: k.elotag, magyar: k.magyar, latin: k.latin, viragzas: k.viragzas, honapok: k.honapok, szin: k.szin, magassag: k.magassag,
+      zona: k.zona, feny: k.feny, viz: k.viz, telallo: k.telallo, beporzo: k.beporzo, haziallat: k.haziallat, megjegyzes: k.megjegyzes,
+      kategoria: 'kert', agyas: null, katalogus: k.id, forras: k.forras, metszes: null, apolas: null };
+    await elemMent('noveny', uj);
+    setNovenyek((l) => [...l, uj]);
+    setKiv(uj);
+  };
   const frissit = async () => {
     setFrissul(true); setHiba(null);
     try { await adatFrissites(); await betolt(); } catch (e) { setHiba(e.message); } finally { setFrissul(false); }
@@ -218,7 +233,7 @@ export default function App() {
   const agyasLista = [...ALAP_AGYASOK, ...agyasokDb.map((b) => b.betu)];
   const terkepProps = { novenyek, honap, setHonap, reteg, setReteg, kivalasztott: kiv, agyas, setAgyas };
   const testverek = kiv ? novenyek.filter((p) => rovidKod(p) === rovidKod(kiv)) : null;
-  const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];
+  const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['katalogus', 'Katalógus'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];
 
   return (
     <div className="app">
@@ -253,6 +268,7 @@ export default function App() {
           </div>
         )}
         {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} />}
+        {lap === 'katalogus' && <Katalogus novenyek={novenyek} onValaszt={setKiv} />}
         {lap === 'tar' && <Novenytar novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} />}
         {lap === 'tervezo' && (szerkeszthet
           ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb}
@@ -265,7 +281,8 @@ export default function App() {
         onMent={() => { kilepesOr.current?.ment(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
         onElvet={() => { kilepesOr.current?.elvet(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
         onMegse={() => setKilepKerdes(null)} />}
-      <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} agyasLista={agyasLista} />
+      <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} agyasLista={agyasLista}
+        onFelvesz={felvesz} kertbenVan={kiv?.katalogus && novenyek.some((p) => latinKulcs(p.latin) === latinKulcs(kiv.latin))} />
     </div>
   );
 }
