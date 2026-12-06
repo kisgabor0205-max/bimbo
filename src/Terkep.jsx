@@ -92,7 +92,23 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     return [cx - (cx - x) * (nw / w), cy - (cy - y) * (nh / h), nw, nh];
   };
   const zoom = (k, c) => setVb((v) => zoomV(v, k, c));
-  const onWheel = (e) => { e.preventDefault?.(); zoom(e.deltaY > 0 ? 1.12 : 0.89, toLocal(e)); };
+  // trackpad: kétujjas húzás = mozgatás, csippentés (ctrl) = nagyítás; egérgörgő = nagyítás
+  const onWheel = (e) => {
+    const egerGorgo = e.deltaMode === 1 || (e.deltaX === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 50);
+    if (e.ctrlKey || e.metaKey || egerGorgo) {
+      const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+      zoom(Math.exp(Math.max(-0.5, Math.min(0.5, d * (e.ctrlKey && !egerGorgo ? 0.012 : 0.003)))), toLocal(e));
+    } else {
+      setVb((v) => { const u = upp(v); return [v[0] + e.deltaX * u, v[1] + e.deltaY * u, v[2], v[3]]; });
+    }
+  };
+  const wheelRef = useRef(null); wheelRef.current = onWheel;
+  useEffect(() => { // nem passzív figyelő, hogy a csippentés ne az egész oldalt nagyítsa
+    const el = svg.current; if (!el) return;
+    const h = (e) => { e.preventDefault(); wheelRef.current(e); };
+    el.addEventListener('wheel', h, { passive: false });
+    return () => el.removeEventListener('wheel', h);
+  }, []);
   const megszakit = () => { huz.current = null; rajz.current = null; drag.current = null; setHuzPoz(null); };
   const onDown = (e) => {
     pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
@@ -215,7 +231,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
 
       <div className="vaszon">
         <svg ref={svg} viewBox={vb.join(' ')} preserveAspectRatio="xMidYMid meet"
-          onWheel={onWheel} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
           onDragOver={(e) => szerk && e.preventDefault()} onDrop={onDrop} className={szerk ? 'szerk-' + szerk.eszkoz : ''}>
           <defs>
             <filter id="ceruza" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="0.07" /></filter>
