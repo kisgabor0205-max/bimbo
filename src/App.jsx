@@ -354,7 +354,7 @@ export default function App() {
     ment('tema', tema);
   }, [tema]);
 
-  const nev = NEVEK[0]; // egyetlen név: Bimbó – Timi Kertbirodalma
+  const nev = NEVEK[0]; // egyetlen név: Bimbó – Timi kertbirodalma
   const katalogus = useMemo(() => katalogusEpit(KATALOGUS, nyersKat, egyertelmuElotagok(novenyek)), [nyersKat, novenyek]);
   if (munkamenet === undefined) return <div className="betolt"><Logo meret={56} /></div>;
   if (!munkamenet) return <Belepes nev={nev} logo={<Logo meret={64} />} />;

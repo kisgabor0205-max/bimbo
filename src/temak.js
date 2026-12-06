@@ -17,5 +17,5 @@ export const TEMAK = {
 };
 
 export const NEVEK = [
-  { cim: 'Bimbó', al: 'Timi Kertbirodalma' },
+  { cim: 'Bimbó', al: 'Timi kertbirodalma' },
 ];
