@@ -134,3 +134,11 @@ create policy "fotok: torol" on storage.objects for delete to authenticated usin
 -- Az e-mail-címeket a beállításkor töltjük ki (lásd alább).
 
 insert into public.meghivottak (email, szerep, nev) values ('kis.gabor0205@gmail.com', 'admin', 'Gábor') on conflict (email) do update set szerep = excluded.szerep;
+
+-- 6) Táblajogok a Data API-hoz (az RLS szabályok ezen belül szűrnek)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.elemek to authenticated;
+grant select, update on public.profilok to authenticated;
+grant select, insert, update, delete on public.meghivottak to authenticated;
+grant select on public.valtozasok to authenticated;
+grant execute on function public.szerepem(), public.szerkeszthet(), public.admin_e() to authenticated;
