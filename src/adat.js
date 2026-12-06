@@ -125,3 +125,27 @@ export async function faPotlas(novenyek, tovekDb) {
   await sb.from('elemek').upsert({ id: FA_POTLAS, tipus: 'beallitas', adat: { mikor: new Date().toISOString() } });
   return { ujNov, ujTo };
 }
+
+// Második pótlás (2026-12-06): a két olajfa fajtája – A ágyás: Hojiblanca (nagy, vastag törzsű), előkert: Arbequina (tömör, többtörzsű)
+const OLAJ_POTLAS = 'beallitas-olajfak-2026-12';
+export async function olajfaPotlas(novenyek, tovekDb) {
+  const { data } = await sb.from('elemek').select('id').eq('id', OLAJ_POTLAS).maybeSingle();
+  if (data) return null;
+  const regi = novenyek.find((p) => p.latin === 'Olea europaea');
+  if (!regi) return null;
+  const ujNov = [], ujTo = [];
+  const hoji = { ...regi, magyar: 'Olajfa – Hojiblanca', latin: "Olea europaea 'Hojiblanca'", magassag: '3–5 m', megjegyzes: 'Az A ágyás nagy, vastag törzsű olajfája. Sandra’s Olive Trees (olivafa.com). A fajtát a fotó alapján azonosítottuk – ha a címkén más áll, javítsd.' };
+  await elemMent('noveny', hoji); ujNov.push(hoji);
+  const foglalt = await foglaltAzonositok('OLE');
+  let n = 1; while (foglalt.has(`OLE-${String(n).padStart(2, '0')}`)) n++;
+  const id = `OLE-${String(n).padStart(2, '0')}`;
+  const arb = { ...regi, id, kod: id, magyar: 'Olajfa – Arbequina', latin: "Olea europaea 'Arbequina'", magassag: '2–3 m (tömör, lassan nő)', megjegyzes: 'Az előkert (B) többtörzsű, tömör koronájú olajfája. Sandra’s Olive Trees (olivafa.com). A fajtát a fotó alapján azonosítottuk – ha a címkén más áll, javítsd.' };
+  await elemMent('noveny', arb); ujNov.push(arb);
+  for (const [fa, p] of [['olaj1', hoji], ['olaj2', arb]]) {
+    const tid = 'to-fa-' + fa; const o = tovekDb.find((t) => t.id === tid) || {};
+    const elem = { ...o, id: tid, alap: fa, fa: true, nev: p.magyar, latin: p.latin, noveny: p.id };
+    await elemMent('to', elem); ujTo.push(elem);
+  }
+  await sb.from('elemek').upsert({ id: OLAJ_POTLAS, tipus: 'beallitas', adat: { mikor: new Date().toISOString() } });
+  return { ujNov, ujTo };
+}

@@ -9,7 +9,7 @@ const HONAPBAN = ['januárban', 'februárban', 'márciusban', 'áprilisban', 'm�
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 
 function agyasKeret(id, sajat) {
-  const k = { A: [-0.4, 23.6, 8.6, 9.2], B: [12.2, 30.3, 8.2, 4.8], C: [0.9, 18.1, 8.6, 3.4] }[id];
+  const k = { A: [-0.2, 22.4, 9.8, 10.6], B: [12.2, 30.3, 8.2, 4.8], C: [0.9, 18.1, 8.6, 3.4] }[id];
   if (k) return k;
   const b = sajat.find((x) => x.betu === id); if (!b) return TELJES;
   const xs = b.pontok.map((p) => p[0]), ys = b.pontok.map((p) => p[1]);
