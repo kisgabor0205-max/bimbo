@@ -1,11 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import Terkep from './Terkep.jsx';
-import adatok from './novenyek.json';
+import Belepes from './Belepes.jsx';
+import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
 import { alapKod } from './kert.js';
 
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 const ZONA = { alacsony: 'alacsony (10–50 cm)', kozep: 'középmagas (50–120 cm)', magas: 'magas (120–250 cm)', fa: 'fás szárú' };
+const MON = { jan: 1, feb: 2, márc: 3, már: 3, ápr: 4, máj: 5, jún: 6, júl: 7, aug: 8, szept: 9, szep: 9, okt: 10, nov: 11, dec: 12 };
+function honapokBol(s) {
+  const p = (s || '').toLowerCase().split(/[-–]/).map((x) => x.trim());
+  if (p.length !== 2 || !MON[p[0]] || !MON[p[1]]) return [];
+  const a = MON[p[0]], b = MON[p[1]]; const out = [];
+  for (let m = a; ; m = (m % 12) + 1) { out.push(m); if (m === b) break; }
+  return out;
+}
 const mentett = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const ment = (k, v) => { try { localStorage.setItem(k, v); } catch { /* nincs tároló */ } };
 
@@ -25,8 +34,41 @@ function Mancs({ s = 16 }) {
   return (<svg width={s} height={s} viewBox="0 0 20 20" aria-hidden="true"><g fill="var(--acc)"><ellipse cx="10" cy="13" rx="5" ry="4" /><circle cx="4.5" cy="8" r="2" /><circle cx="8" cy="4.8" r="2" /><circle cx="12" cy="4.8" r="2" /><circle cx="15.5" cy="8" r="2" /></g></svg>);
 }
 
-function Kartya({ p, testverek, onClose }) {
+function Szerkeszto({ p, onMent, onMegse }) {
+  const [v, setV] = useState({ magyar: p.magyar || '', latin: p.latin || '', kod: p.kod || '', agyas: p.agyas || '', viragzas: p.viragzas || '', metszes: p.metszes || '', apolas: p.apolas || '' });
+  const [folyik, setFolyik] = useState(false); const [hiba, setHiba] = useState(null);
+  const m = (k) => (e) => setV({ ...v, [k]: e.target.value });
+  const ment = async (e) => {
+    e.preventDefault(); setFolyik(true); setHiba(null);
+    try { await onMent({ ...p, ...v, agyas: v.agyas || null, kod: v.kod || null, honapok: honapokBol(v.viragzas) }); }
+    catch (err) { setHiba(err.message); setFolyik(false); }
+  };
+  return (
+    <form className="szerk" onSubmit={ment}>
+      <label>Magyar név<input value={v.magyar} onChange={m('magyar')} /></label>
+      <label>Latin név<input value={v.latin} onChange={m('latin')} /></label>
+      <div className="ket"><label>Kód<input value={v.kod} onChange={m('kod')} /></label>
+        <label>Ágyás<select value={v.agyas} onChange={m('agyas')}><option value="">nincs</option><option>A</option><option>B</option><option>C</option></select></label></div>
+      <label>Virágzás (pl. jún-szept)<input value={v.viragzas} onChange={m('viragzas')} /></label>
+      <label>Metszés<textarea rows={3} value={v.metszes} onChange={m('metszes')} /></label>
+      <label>Ápolás<textarea rows={3} value={v.apolas} onChange={m('apolas')} /></label>
+      {hiba && <div className="uzenet hiba">{hiba}</div>}
+      <div className="ket"><button type="button" className="masod-gomb" onClick={onMegse}>Mégse</button><button className="fo-gomb" disabled={folyik}>{folyik ? 'Mentés…' : 'Mentés'}</button></div>
+    </form>
+  );
+}
+
+function Kartya({ p, testverek, onClose, szerkeszthet, onMent }) {
+  const [szerk, setSzerk] = useState(false);
+  useEffect(() => setSzerk(false), [p?.id]);
   if (!p) return null;
+  if (szerk) return (
+    <aside className="kartya" role="dialog" aria-label="Növény szerkesztése">
+      <button className="bezar" onClick={onClose} aria-label="Bezárás">×</button>
+      <div className="hu" style={{ marginBottom: 12 }}>Szerkesztés</div>
+      <Szerkeszto p={p} onMent={async (uj) => { await onMent(uj); setSzerk(false); }} onMegse={() => setSzerk(false)} />
+    </aside>
+  );
   const helye = p.agyas ? `${p.agyas} ágyás` : p.kategoria === 'balkon' ? 'Balkonládák, kaspók' : p.kategoria === 'szoba' ? 'Szobanövény' : 'Még nincs ágyáshoz rendelve';
   return (
     <aside className="kartya" role="dialog" aria-label={p.magyar || p.latin}>
@@ -49,6 +91,7 @@ function Kartya({ p, testverek, onClose }) {
           <ul>{testverek.map((t) => <li key={t.id}>{t.kod} – {t.magyar || t.latin}</li>)}</ul></div>
       )}
       {/nepeta/i.test(p.latin || '') && <div className="cimke"><Mancs s={12} /> Elza és Luna kedvence</div>}
+      {szerkeszthet && <button className="masod-gomb szerk-gomb" onClick={() => setSzerk(true)}>Szerkesztés</button>}
     </aside>
   );
 }
@@ -103,7 +146,30 @@ export default function App() {
   const [agyas, setAgyas] = useState(null);
   const [kiv, setKiv] = useState(null);
   const [beall, setBeall] = useState(false);
-  const novenyek = adatok;
+  const [munkamenet, setMunkamenet] = useState(undefined);
+  const [profil, setProfil] = useState(null);
+  const [novenyek, setNovenyek] = useState([]);
+  const [tolt, setTolt] = useState(false);
+  const [hiba, setHiba] = useState(null);
+
+  useEffect(() => {
+    sb.auth.getSession().then(({ data }) => setMunkamenet(data.session));
+    const { data: fig } = sb.auth.onAuthStateChange((_e, s) => setMunkamenet(s));
+    return () => fig.subscription.unsubscribe();
+  }, []);
+  const betolt = async () => {
+    setTolt(true); setHiba(null);
+    try { setProfil(await profilom()); setNovenyek(await elemekBetolt('noveny')); }
+    catch (e) { setHiba(e.message); } finally { setTolt(false); }
+  };
+  useEffect(() => { if (munkamenet) betolt(); else { setProfil(null); setNovenyek([]); } }, [munkamenet?.user?.id]);
+  const szerkeszthet = profil && (profil.szerep === 'admin' || profil.szerep === 'szerkeszto');
+  const novenyMent = async (uj) => {
+    await elemMent('noveny', uj);
+    setNovenyek((l) => l.map((x) => (x.id === uj.id ? uj : x)));
+    setKiv(uj);
+  };
+  const feltolt = async () => { setTolt(true); try { await kezdoAdatokFeltolt(); await betolt(); } catch (e) { setHiba(e.message); setTolt(false); } };
 
   useEffect(() => {
     const v = TEMAK[tema].v; for (const k in v) document.documentElement.style.setProperty(k, v[k]);
@@ -112,6 +178,8 @@ export default function App() {
   useEffect(() => ment('nev', nevIdx), [nevIdx]);
 
   const nev = NEVEK[nevIdx];
+  if (munkamenet === undefined) return <div className="betolt"><Logo meret={56} /></div>;
+  if (!munkamenet) return <Belepes nev={nev} logo={<Logo meret={64} />} />;
   const testverek = kiv?.kod ? novenyek.filter((p) => p.munkalap === kiv.munkalap && alapKod(p.kod) === alapKod(kiv.kod)) : null;
   const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];
 
@@ -120,7 +188,7 @@ export default function App() {
       <nav className="oldal">
         <div className="brand"><Logo /><div><div className="appnev">{nev.cim}</div>{nev.al && <div className="appal">{nev.al}</div>}</div></div>
         <div className="menu">{MENU.map(([k, n]) => <button key={k} className={lap === k ? 'akt' : ''} onClick={() => setLap(k)}>{n}</button>)}</div>
-        <div className="pista"><Mancs /><div><b>Pista üzeni:</b><br />Ez még az előnézet – nézz körül nyugodtan!</div></div>
+        <div className="pista"><Mancs /><div><b>Pista üzeni:</b><br />{tolt ? 'Hozom a növényeket…' : `Szia${profil?.nev ? ', ' + profil.nev : ''}! ${novenyek.length} növény vár rád.`}</div></div>
         <button className="beall-gomb" onClick={() => setBeall((b) => !b)}>Beállítások</button>
         {beall && (
           <div className="beall">
@@ -128,17 +196,28 @@ export default function App() {
             {Object.entries(TEMAK).map(([k, t]) => <label key={k}><input type="radio" name="tema" checked={tema === k} onChange={() => setTema(k)} /> {t.nev}</label>)}
             <div className="beall-cim">Név</div>
             {NEVEK.map((n, i) => <label key={i}><input type="radio" name="nev" checked={nevIdx === i} onChange={() => setNevIdx(i)} /> {n.cim}{n.al ? ` – ${n.al}` : ''}</label>)}
+            <div className="beall-cim">Fiók</div>
+            <div className="small">{profil?.nev || profil?.email} · {({ admin: 'admin', szerkeszto: 'szerkesztő', nezo: 'néző' })[profil?.szerep] || ''}</div>
+            <button className="masod-gomb" onClick={() => sb.auth.signOut()}>Kijelentkezés</button>
           </div>
         )}
       </nav>
       <main className="tartalom">
+        {hiba && <div className="uzenet hiba sav">Hiba: {hiba} <button className="masod-gomb" onClick={betolt}>Újra</button></div>}
+        {!tolt && !hiba && novenyek.length === 0 && (
+          <div className="ures">
+            <h2>Még üres a kert adatbázisa</h2>
+            {szerkeszthet ? (<><p>Betöltöm a meglévő növénylistát (Excel, 109 növény)?</p><button className="fo-gomb" onClick={feltolt}>Növénylista betöltése</button></>)
+              : <p>Hamarosan feltöltjük a növényeket.</p>}
+          </div>
+        )}
         {lap === 'terkep' && <Terkep novenyek={novenyek} honap={honap} setHonap={setHonap} reteg={reteg} setReteg={setReteg} kivalasztott={kiv} onNoveny={(p) => p && setKiv(p)} agyas={agyas} setAgyas={setAgyas} />}
         {lap === 'tar' && <Novenytar novenyek={novenyek} onNoveny={setKiv} />}
         {lap === 'tervezo' && <Hamarosan cim="Tervező" szoveg="Ágyás rajzolása ujjal vagy Pencillel, növények behúzása, A és B változat." />}
         {lap === 'teendok' && <Hamarosan cim="Teendők" szoveg="Metszés, tápanyag, téli védelem – a növényadatokból automatikusan." />}
         {lap === 'naplo' && <Hamarosan cim="Kertnapló" szoveg="Fotók dátummal, előtte–utána, madárnapló." />}
       </main>
-      <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} />
+      <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} />
     </div>
   );
 }
