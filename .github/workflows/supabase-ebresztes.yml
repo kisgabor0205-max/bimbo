@@ -1,0 +1,18 @@
+# A Supabase ingyenes projektje egy hét tétlenség után elalszik.
+# Ez a munkafolyamat hetente kétszer (hétfő és csütörtök reggel) lekérdezi az adatbázist, hogy ébren maradjon.
+name: Supabase ébresztés
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'
+  workflow_dispatch: {}
+jobs:
+  ebresztes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Adatbázis lekérdezése
+        run: |
+          KOD=$(curl -s -o valasz.txt -w '%{http_code}' \
+            'https://yoptmdiinhxjueacefis.supabase.co/rest/v1/elemek?select=id&limit=1' \
+            -H 'apikey: sb_publishable__UyeZhj7mcBrQxashMdixA_qFikPyaR')
+          echo "HTTP $KOD"; cat valasz.txt; echo
+          test "$KOD" = "200"
