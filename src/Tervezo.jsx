@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
-import { elemMent, elemTorol } from './adat.js';
+import { elemMent, elemTorol as dbTorol, sorban } from './adat.js';
 import { TIPUSOK, ANYAGOK, CSOPORTOK, MERETEK, SZELESSEGEK, DB_TIPUS, BEEPITETT_ELEMEK, kertelemLista, fajtaja, elemNev } from './kertelemek.js';
 import { AGYASOK, ALAP_AGYASOK, C_TOVEK, C_FAK, EGYEB_TOVEK, egyszerusit, toNovenyei, utbolPontok, agyasReszek, reszKulcs } from './kert.js';
 
@@ -12,6 +12,7 @@ const ESZKOZOK = [
 ];
 const BETUK = 'DEFGHIJKLMNOPQRSTUVWXYZ';
 let visszaTar = []; // a menüváltást is túléli
+export const visszaTorles = () => { visszaTar = []; };
 const uid = () => Math.random().toString(36).slice(2, 9);
 const BEEPITETT = Object.fromEntries([...C_TOVEK, ...C_FAK, ...EGYEB_TOVEK].map((t) => [t.id, t]));
 
@@ -44,7 +45,7 @@ function NovenyKereso({ novenyek, katalogus = [], ertek, alapSzoveg, onValaszt, 
   const kat = s.length >= 2 ? katalogus.filter((k) => illik(k) && !latinok.has(ekezet(k.latin))).slice(0, 8) : [];
   const akt = novenyek.find((p) => p.id === ertek);
   const valaszt = async (p, k) => {
-    if (k) { setDolgozik(true); try { const uj = await onFelvesz(k); onValaszt(uj.id); } finally { setDolgozik(false); } }
+    if (k) { setDolgozik(true); try { const uj = await onFelvesz(k); onValaszt(uj.id, uj); } finally { setDolgozik(false); } }
     else onValaszt(p?.id || null);
     setQ('');
   };
@@ -94,7 +95,7 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
     if (naplozza) setVissza((v) => [...v.slice(-30), lepesek]);
     setAllapot('ment');
     try {
-      for (const l of lepesek) { if (l.uj) await elemMent(l.tipus, l.uj); else await elemTorol(l.id); }
+      await sorban(async () => { for (const l of lepesek) { if (l.uj) await elemMent(l.tipus, l.uj); else await dbTorol(l.id); } });
       setAllapot('ok');
     } catch (e) { setAllapot('Nem sikerült menteni: ' + e.message); }
   };
@@ -125,12 +126,12 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
     const id = 'to-' + t.id; const elott = tovekDb.find((x) => x.id === id) || null;
     return { tipus: 'to', id, elott, uj: { ...(elott || {}), id, alap: t.id, agyas: t.agyas, ...(valtozas || { rejtett: true }) } };
   };
-  const novenyAgyasba = (pid, agyas) => {
-    const p = novenyek.find((x) => x.id === pid);
+  const novenyAgyasba = (pid, agyas, ujP) => {
+    const p = ujP?.id === pid ? ujP : novenyek.find((x) => x.id === pid);
     return p && !p.agyas && agyas ? [{ tipus: 'noveny', id: p.id, elott: p, uj: { ...p, agyas } }] : [];
   };
   const onToHuz = (t, x, y, agyas) => {
-    const lepes = toLepes(t, { x, y, ...(t.uj ? { agyas } : {}) });
+    const lepes = toLepes(t, { x, y, agyas: agyas || (t.uj ? null : t.agyas) });
     vegrehajt([lepes, ...(t.uj ? novenyAgyasba(t.noveny, agyas) : [])]);
     setKijelolt({ ...t, x, y });
   };
@@ -144,9 +145,9 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
     const o = tovekDb.find((x) => x.alap === t.id); const b = BEEPITETT[t.id] || t;
     return o ? { ...b, ...o, id: b.id, ref: b.ref, kod: b.kod } : b;
   }
-  const hozzarendel = (pid) => {
+  const hozzarendel = (pid, ujP) => {
     const t = aktualis(kijelolt);
-    vegrehajt([toLepes(kijelolt, { noveny: pid || null, ...(t.uj ? {} : { x: t.x, y: t.y }) }), ...novenyAgyasba(pid, t.agyas)]);
+    vegrehajt([toLepes(kijelolt, { noveny: pid || null, ...(t.uj ? {} : { x: t.x, y: t.y }) }), ...novenyAgyasba(pid, t.agyas, ujP)]);
   };
   const torol = () => { vegrehajt([toLepes(kijelolt, null)]); setKijelolt(null); };
 
@@ -176,7 +177,7 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
     vegrehajt([elemLepes(e, e.pontok ? { pontok: e.pontok.map(([x, y]) => [Math.round((x + dx) * 100) / 100, Math.round((y + dy) * 100) / 100]) } : { x: Math.round((e.x + dx) * 100) / 100, y: Math.round((e.y + dy) * 100) / 100 })]);
     setElemKij(e.id);
   };
-  const elemTorol = () => { vegrehajt([elemLepes(elemAkt, null)]); setElemKij(null); };
+  const kijeloltElemTorol = () => { vegrehajt([elemLepes(elemAkt, null)]); setElemKij(null); };
   const elemIgazitKezd = () => {
     const e = elemAkt; const nyitott = fajtaja(e) === 'vonal';
     setIgazit({ elem: e, kulcs: 'elem:' + e.id, nev: elemNev(e), pontok: e.pontok.map((p) => [...p]), sima: !!e.sima, nyitott, szel: nyitott ? e.szel ?? TIPUSOK[e.tipus].szel : null, kiv: null, elott: e });
@@ -194,8 +195,10 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
     if (!folyamatos) rajzTort.current.push(vazlat.length);
     setVazlat((v) => [...v, p]);
   };
+  const szabadBetu = () => [...BETUK].find((b) => !agyasBetuk.includes(b) && !tovekDb.some((t) => t.agyas === b) && !novenyek.some((p) => p.agyas === b));
   const rajzKesz = () => {
-    const kovetkezo = [...BETUK].find((b) => !agyasBetuk.includes(b)) || 'Z';
+    const kovetkezo = szabadBetu();
+    if (!kovetkezo) { window.alert('Elfogytak a szabad ágyásbetűk (D–Z).'); return; }
     setUjAgyas({ betu: kovetkezo, nev: '' });
   };
   const agyasMent = () => {
@@ -252,8 +255,8 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
   const mindentMent = () => {
     if (igazitPiszkos) igazitMent();
     if (eszkoz === 'elem' && rajzoltElem) elemRajzMent();
-    else if (rajzPiszkos && vazlat.length >= 3) {
-      const betu = ujAgyas?.betu || [...BETUK].find((b) => !agyasBetuk.includes(b)) || 'Z';
+    else if (eszkoz === 'rajz' && rajzPiszkos && vazlat.length >= 3) {
+      const betu = ujAgyas?.betu || szabadBetu(); if (!betu) return;
       const nev = ujAgyas?.nev?.trim() || `${betu} ágyás`;
       vegrehajt([{ tipus: 'agyas', id: 'agyas-' + betu, elott: null, uj: { id: 'agyas-' + betu, betu, nev, pontok: vazlat, sima } }]);
     }
@@ -290,7 +293,7 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
   const valt = (e) => ved(() => { setEszkoz(e); setKijelolt(null); setIgazit(null); rajzElvet(); setElemTipus(null); setElemKij(null); if (e !== 'ultet') setVaro(null); });
   const szerk = {
     eszkoz: igazit ? 'igazit' : eszkoz, kijelolt: kijelolt?.id, vazlat, sima, igazit, szabadkezi,
-    kijeloltElem: elemKij, elemRajz: eszkoz === 'elem' && rajzoltElem, vazlatNyitott: eszkoz === 'elem' && rajzoltElem && TIPUSOK[elemTipus].fajta === 'vonal', vazlatSzel: eszkoz === 'elem' && rajzoltElem ? TIPUSOK[elemTipus].szel : null,
+    elemTipus, kijeloltElem: elemKij, elemRajz: eszkoz === 'elem' && rajzoltElem, vazlatNyitott: eszkoz === 'elem' && rajzoltElem && TIPUSOK[elemTipus].fajta === 'vonal', vazlatSzel: eszkoz === 'elem' && rajzoltElem ? TIPUSOK[elemTipus].szel : null,
     onElemHuz, onElemValaszt: (e) => { setElemKij(e.id); setElemTipus(null); },
     sugo: igazit ? 'Húzd a pontokat a helyükre. Koppints egy pontra, hogy kijelöld (törléshez vagy utána új pont beszúrásához).' : ESZKOZOK.find((x) => x[0] === eszkoz)[2],
     onFogasHuz: fogasHuz,
@@ -342,7 +345,7 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
             )) : <div className="small">Ehhez a tőhöz még nincs növény rendelve.</div>}
             <div className="tv-mezo">Növény hozzárendelése
               <NovenyKereso key={kt.id} novenyek={novenyek} katalogus={katalogus} ertek={kt.noveny} alapSzoveg={kt.uj ? 'Még nincs kiválasztva.' : kt.kod ? `A rajz kódja szerint (${kt.kod})` : 'Még nincs kiválasztva.'}
-                onValaszt={(id) => hozzarendel(id)} onFelvesz={onFelvesz} />
+                onValaszt={(id, uj) => hozzarendel(id, uj)} onFelvesz={onFelvesz} />
             </div>
             <div className="small">Áthelyezéshez fogd meg és húzd a térképen.</div>
             <button className="masod-gomb torles" onClick={torol}>Tő törlése</button>
@@ -406,7 +409,7 @@ export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, t
             </>)}
             {elemAkt.pontok && <button className="masod-gomb" onClick={elemIgazitKezd}>Forma igazítása (pontonként)</button>}
             <div className="small">Áthelyezéshez fogd meg és húzd a térképen.</div>
-            <div className="tv-sor"><button className="masod-gomb" onClick={() => setElemKij(null)}>✕ Bezár</button><button className="masod-gomb torles" onClick={elemTorol}>Törlés</button></div>
+            <div className="tv-sor"><button className="masod-gomb" onClick={() => setElemKij(null)}>✕ Bezár</button><button className="masod-gomb torles" onClick={kijeloltElemTorol}>Törlés</button></div>
           </div>
         ) : (
           <div className="tv-blokk">

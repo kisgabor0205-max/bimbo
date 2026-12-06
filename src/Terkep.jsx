@@ -107,7 +107,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     el.addEventListener('wheel', h, { passive: false });
     return () => el.removeEventListener('wheel', h);
   }, []);
-  const megszakit = () => { huz.current = null; rajz.current = null; drag.current = null; setHuzPoz(null); };
+  const megszakit = () => { if (rajz.current?.moved) szerk?.onPont(null, false); huz.current = null; rajz.current = null; drag.current = null; setHuzPoz(null); };
   const onDown = (e) => {
     pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
     if (pointers.current.size > 1) { megszakit(); return; }
@@ -132,7 +132,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     huz.current = { t, dx: t.x - px, dy: t.y - py, x: e.clientX, y: e.clientY, moved: false, pos: null };
   };
   const elemLe = (el) => (e) => {
-    if (!elemMod) return;
+    if (!elemMod || szerk.elemTipus) return; // lerakás / rajzolás közben a térképre koppintunk, nem az elemre
     e.stopPropagation();
     pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
     if (pointers.current.size > 1) { megszakit(); return; }
@@ -245,7 +245,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
 
       <div className="vaszon">
         <svg ref={svg} viewBox={vb.join(' ')} preserveAspectRatio="xMidYMid meet"
-          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={(e) => { pointers.current.delete(e.pointerId); megszakit(); }}
           onDragOver={(e) => szerk && e.preventDefault()} onDrop={onDrop} className={szerk ? 'szerk-' + szerk.eszkoz : ''}>
           <defs>
             <filter id="ceruza" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="0.07" /></filter>
@@ -332,7 +332,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
                 {lomb && [0, 1, 2, 3, 4, 5].map((k) => (
                   <line key={k} x1={t.x} y1={t.y} x2={t.x + Math.cos(k * 1.047) * t.r * 0.7} y2={t.y + Math.sin(k * 1.047) * t.r * 0.7} stroke="var(--ink)" strokeOpacity=".35" strokeWidth=".035" pointerEvents="none" />
                 ))}
-                {onFa && <circle className="fa-torzs" cx={t.x} cy={t.y} r={Math.max(0.3, Math.min(t.r * 0.35, 0.6))} fill="var(--paper)" fillOpacity=".01" stroke="none" onClick={klikFa(() => onFa(t))} />}
+                {onFa && !szerk && <circle className="fa-torzs" cx={t.x} cy={t.y} r={Math.max(0.3, Math.min(t.r * 0.35, 0.6))} fill="var(--paper)" fillOpacity=".01" stroke="none" onClick={klikFa(() => onFa(t))} />}
                 {onFa && <circle cx={t.x} cy={t.y} r={0.12} fill={t.nev !== t0.nev ? 'var(--acc)' : 'var(--ink)'} fillOpacity=".55" pointerEvents="none" />}
               </g>
             ); })}

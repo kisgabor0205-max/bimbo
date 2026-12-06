@@ -128,7 +128,7 @@ button{ font:inherit; color:inherit; cursor:pointer; }
 .tervezo{ flex:1; display:flex; min-height:0; }
 .tervezo .terkep{ min-width:0; }
 .eszkoztar{ width:300px; flex:none; border-left:1px solid rgba(0,0,0,.07); padding:16px 14px; display:flex; flex-direction:column; gap:10px; overflow:auto; background:var(--bg); }
-.eszkozok{ display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--paper); padding:4px; border-radius:12px; }
+.eszkozok{ display:grid; grid-template-columns:repeat(2,1fr); gap:4px; background:var(--paper); padding:4px; border-radius:12px; }
 .eszkozok button{ border:0; background:none; border-radius:9px; padding:8px 4px; font-size:12.5px; line-height:1.15; }
 .eszkozok button.on{ background:var(--acc); color:#fff; font-weight:700; }
 .tv-sor{ display:flex; gap:8px; align-items:center; }
@@ -308,3 +308,4 @@ svg .kertelem{ cursor:grab; }
 .kereso input{ font-size:16px; }
 .kereso-lista{ display:flex; flex-direction:column; gap:4px; max-height:300px; overflow:auto; }
 .kereso-cim{ font-size:12px; opacity:.65; margin-top:4px; }
+@media screen and (max-width:700px){ .nyomtatas{ padding:8px; } .ny-lap{ padding:6mm 4mm; min-height:0; overflow-x:auto; } .ny-rajz{ height:72vw; } .ny-tabla{ font-size:10.5px; } }

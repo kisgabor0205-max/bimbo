@@ -2,28 +2,28 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
 import Tervezo, { Kerdes } from './Tervezo.jsx';
 import Katalogus, { latinKulcs, KATALOGUS } from './Katalogus.jsx';
-import { katalogusEpit } from './katalogusBovit.js';
+import { katalogusEpit, honapok as honapokBol, KATKOD } from './katalogusBovit.js';
+import { visszaTorles } from './Tervezo.jsx';
 import Teendok from './Teendok.jsx';
 import Ajanlo from './Ajanlo.jsx';
 import Nyomtatas from './Nyomtatas.jsx';
 import Belepes from './Belepes.jsx';
-import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
+import { sb, profilom, elemekBetolt, elemMent, foglaltAzonositok, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
 import { ALAP_AGYASOK, rovidKod, betuSzin } from './kert.js';
 
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 const MERGEZO = (h) => /^(MÉRGEZŐ|‼|mérgező|enyhén)/.test(h || '');
 const ZONA = { alacsony: 'alacsony (10–50 cm)', kozep: 'középmagas (50–120 cm)', magas: 'magas (120–250 cm)', fa: 'fás szárú' };
-const MON = { jan: 1, feb: 2, márc: 3, már: 3, ápr: 4, máj: 5, jún: 6, júl: 7, aug: 8, szept: 9, szep: 9, okt: 10, nov: 11, dec: 12 };
-function honapokBol(s) {
-  const p = (s || '').toLowerCase().split(/[-–]/).map((x) => x.trim());
-  if (p.length !== 2 || !MON[p[0]] || !MON[p[1]]) return [];
-  const a = MON[p[0]], b = MON[p[1]]; const out = [];
-  for (let m = a; ; m = (m % 12) + 1) { out.push(m); if (m === b) break; }
-  return out;
-}
 const mentett = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const ment = (k, v) => { try { localStorage.setItem(k, v); } catch { /* nincs tároló */ } };
+
+// nemzetség → 3 betűs kód, csak ha a kertben egyértelmű (pl. Salvia: SAL és ROS is van → kihagyjuk)
+function egyertelmuElotagok(novenyek) {
+  const m = {};
+  for (const p of novenyek) { if (!p.rovid || !p.latin) continue; const g = p.latin.split(' ')[0]; (m[g] ||= new Set()).add(p.rovid); }
+  return Object.fromEntries(Object.entries(m).filter(([, s]) => s.size === 1).map(([g, s]) => [g, [...s][0]]));
+}
 
 function Logo({ meret = 34 }) {
   return (
@@ -48,7 +48,7 @@ function Szerkeszto({ p, onMent, onMegse, agyasLista }) {
   const m = (k) => (e) => setV({ ...v, [k]: e.target.value });
   const ment = async (e) => {
     e.preventDefault(); setFolyik(true); setHiba(null);
-    try { await onMent({ ...p, ...v, agyas: v.agyas || null, kod: v.kod || null, honapok: honapokBol(v.viragzas) }); }
+    try { await onMent({ ...p, ...v, agyas: v.agyas || null, kod: v.kod || null, honapok: v.viragzas === (p.viragzas || '') ? p.honapok || [] : honapokBol(v.viragzas) }); }
     catch (err) { setHiba(err.message); setFolyik(false); }
   };
   return (
@@ -262,23 +262,32 @@ export default function App() {
     }
     catch (e) { setHiba(e.message); } finally { setTolt(false); }
   };
-  useEffect(() => { if (munkamenet) betolt(); else { setProfil(null); setNovenyek([]); setTovekDb([]); setAgyasokDb([]); } }, [munkamenet?.user?.id]);
+  useEffect(() => { visszaTorles(); if (munkamenet) betolt(); else { setProfil(null); setNovenyek([]); setTovekDb([]); setAgyasokDb([]); } }, [munkamenet?.user?.id]);
   const szerkeszthet = profil && (profil.szerep === 'admin' || profil.szerep === 'szerkeszto');
   // kertészeti terméklista átvétele (a böngészőből, #katalogus-import=… címmel) – csak szerkesztőnek
   useEffect(() => {
-    if (!szerkeszthet || !location.hash.startsWith('#katalogus-import=')) return;
-    (async () => {
+    if (!szerkeszthet) return;
+    const atvesz = async () => {
+      if (!location.hash.startsWith('#katalogus-import=')) return;
+      const nyers = location.hash.slice('#katalogus-import='.length);
+      history.replaceState(null, '', location.pathname);
       try {
-        const d = JSON.parse(decodeURIComponent(location.hash.slice('#katalogus-import='.length)));
-        if (!d.bolt || !Array.isArray(d.tetelek)) throw new Error('hibás adat');
+        const d = JSON.parse(decodeURIComponent(nyers));
+        if (typeof d.bolt !== 'string' || !d.bolt.trim() || d.bolt.length > 40 || !Array.isArray(d.tetelek)) throw new Error('hibás adat');
+        const tetelek = d.tetelek.filter((t) => Array.isArray(t) && typeof t[0] === 'string' && Object.hasOwn(KATKOD, t[0]) && typeof t[1] === 'string' && t[1].trim() && t[1].length <= 200)
+          .map((t) => [t[0], t[1].trim()]).slice(0, 6000);
+        if (!tetelek.length) throw new Error('nincs érvényes tétel');
+        if (!window.confirm(`Átveszem a(z) ${d.bolt} kínálatát (${tetelek.length} tétel) a katalógusba? Az ettől a kertészettől korábban átvett lista helyére kerül.`)) return;
         const id = 'katalogus-nyers-' + d.bolt.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-');
-        const elem = { id, bolt: d.bolt, tetelek: d.tetelek.filter((t) => Array.isArray(t) && typeof t[1] === 'string').slice(0, 6000), mikor: new Date().toISOString() };
+        const elem = { id, bolt: d.bolt.trim(), tetelek, mikor: new Date().toISOString() };
         await elemMent('beallitas', elem);
         setNyersKat((l) => [...l.filter((x) => x.id !== id), elem]);
-        setImportUzenet(`${d.bolt}: ${elem.tetelek.length} tétel bekerült a katalógusba.`);
+        setImportUzenet(`${elem.bolt}: ${tetelek.length} tétel bekerült a katalógusba.`);
       } catch (e) { setImportUzenet('A katalógus-átvétel nem sikerült: ' + e.message); }
-      history.replaceState(null, '', location.pathname);
-    })();
+    };
+    atvesz();
+    window.addEventListener('hashchange', atvesz);
+    return () => window.removeEventListener('hashchange', atvesz);
   }, [szerkeszthet]);
   const novenyMent = async (uj) => {
     await elemMent('noveny', uj);
@@ -286,7 +295,9 @@ export default function App() {
     setKiv(uj);
   };
   const felvesz = async (k, nyit = true) => {
-    const szam = Math.max(0, ...novenyek.filter((p) => (p.rovid || p.id.slice(0, 3)) === k.elotag).map((p) => +(p.id.split('-')[1] || 0))) + 1;
+    let foglalt = new Set(novenyek.map((p) => p.id));
+    try { foglalt = new Set([...foglalt, ...(await foglaltAzonositok(k.elotag))]); } catch { /* offline: a betöltött lista alapján */ }
+    let szam = 1; while (foglalt.has(`${k.elotag}-${String(szam).padStart(2, '0')}`)) szam++;
     const id = `${k.elotag}-${String(szam).padStart(2, '0')}`;
     const uj = { id, kod: id, rovid: k.elotag, magyar: k.magyar, latin: k.latin, viragzas: k.viragzas, honapok: k.honapok, szin: k.szin, magassag: k.magassag,
       zona: k.zona, feny: k.feny, viz: k.viz, telallo: k.telallo, beporzo: k.beporzo, haziallat: k.haziallat, megjegyzes: k.megjegyzes,
@@ -328,10 +339,10 @@ export default function App() {
   useEffect(() => ment('nev', nevIdx), [nevIdx]);
 
   const nev = NEVEK[nevIdx];
-  const katalogus = useMemo(() => katalogusEpit(KATALOGUS, nyersKat, Object.fromEntries(novenyek.filter((p) => p.rovid && p.latin).map((p) => [p.latin.split(' ')[0], p.rovid]))), [nyersKat, novenyek]);
+  const katalogus = useMemo(() => katalogusEpit(KATALOGUS, nyersKat, egyertelmuElotagok(novenyek)), [nyersKat, novenyek]);
   if (munkamenet === undefined) return <div className="betolt"><Logo meret={56} /></div>;
   if (!munkamenet) return <Belepes nev={nev} logo={<Logo meret={64} />} />;
-  const agyasLista = [...ALAP_AGYASOK, ...agyasokDb.map((b) => b.betu)];
+  const agyasLista = [...ALAP_AGYASOK, ...agyasokDb.filter((b) => !b.felulir).map((b) => b.betu)];
   const terkepProps = { kertelemekDb, novenyek, honap, setHonap, reteg, setReteg, kivalasztott: kiv, agyas, setAgyas, onFa: (t) => { setKiv(null); setFaKiv(t); } };
   const testverek = kiv ? novenyek.filter((p) => rovidKod(p) === rovidKod(kiv)) : null;
   const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];

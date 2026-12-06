@@ -6,7 +6,8 @@ const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'sz
 const KATEGORIAK = ['évelő', 'díszfű', 'cserje, fa', 'futó, kúszó', 'fűszer, haszon'];
 const BOLTOK = ['Erdős Kertészet', 'Tom-Kert', 'Növényfutár', 'Garden Centrum', 'Innoflora', 'Special Mix'];
 const MERGEZO = (h) => /^(MÉRGEZŐ|‼|mérgező|enyhén|nagy|éretlen|a magja)/.test(h || '');
-export const latinKulcs = (l) => (l || '').toLowerCase().replace(/[‘’'"×x()]/g, '').replace(/\s+/g, ' ').trim();
+export { latinKulcs } from './katalogusBovit.js';
+import { latinKulcs } from './katalogusBovit.js';
 export const KATALOGUS = katalogus;
 
 export default function Katalogus({ novenyek, onValaszt, q, setQ, fej, katalogus: lista0 = katalogus }) {

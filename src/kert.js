@@ -249,7 +249,7 @@ export function agyasLista(agyasId, tovekDb, novenyek) {
   const felul = Object.fromEntries(tovekDb.filter((t) => t.alap).map((t) => [t.alap, t]));
   const nov = Object.fromEntries(novenyek.map((p) => [p.id, p]));
   const beepitett = [...C_TOVEK, ...C_FAK, ...EGYEB_TOVEK].map((t) => {
-    const o = felul[t.id]; return o ? { ...t, rejtett: o.rejtett, noveny: o.noveny || null } : t;
+    const o = felul[t.id]; return o ? { ...t, rejtett: o.rejtett, noveny: o.noveny || null, agyas: o.agyas || t.agyas } : t;
   }).filter((t) => !t.rejtett && t.agyas === agyasId);
   const ujak = tovekDb.filter((t) => t.uj && !t.rejtett && t.agyas === agyasId);
   const sorok = new Map();

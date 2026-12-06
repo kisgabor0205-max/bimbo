@@ -21,6 +21,16 @@ export async function elemekBetolt(tipus) {
   return data.map((r) => ({ ...r.adat, id: r.id, frissitve: r.frissitve }));
 }
 
+// az írások sorrendben futnak (pl. ültetés, majd azonnali visszavonás)
+let sor = Promise.resolve();
+export const sorban = (fn) => { const p = sor.then(fn); sor = p.catch(() => {}); return p; };
+// van-e már ilyen azonosító (a törölt sorokat is nézi)
+export async function foglaltAzonositok(elotag) {
+  const { data, error } = await sb.from('elemek').select('id').like('id', elotag + '-%');
+  if (error) throw error;
+  return new Set(data.map((r) => r.id));
+}
+
 export async function elemMent(tipus, elem) {
   const { id, frissitve, ...adat } = elem;
   const { error } = await sb.from('elemek').upsert({ id, tipus, adat, torolve: false });

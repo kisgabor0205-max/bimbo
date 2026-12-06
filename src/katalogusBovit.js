@@ -3,17 +3,18 @@
 import { NEMZ, FAJ, ALIAS } from './nemzetsegek.js';
 
 const HO = { jan: 1, febr: 2, feb: 2, márc: 3, ápr: 4, máj: 5, jún: 6, júl: 7, aug: 8, szept: 9, okt: 10, nov: 11, dec: 12 };
-function honapok(s) {
+const own = (o, k) => (Object.hasOwn(o, k) ? o[k] : undefined);
+export function honapok(s) {
   const p = (s || '').toLowerCase().split(/[-–]/).map((x) => x.trim());
-  if (p.length === 1) return HO[p[0]] ? [HO[p[0]]] : [];
-  if (!HO[p[0]] || !HO[p[1]]) return [];
-  const out = []; for (let m = HO[p[0]]; ; m = (m % 12) + 1) { out.push(m); if (m === HO[p[1]]) break; }
+  const a = own(HO, p[0].replace(/\.$/, '')), b = own(HO, (p[1] || p[0]).replace(/\.$/, ''));
+  if (!a || !b || p.length > 2) return [];
+  const out = []; for (let m = a; ; m = (m % 12) + 1) { out.push(m); if (m === b) break; }
   return out;
 }
 export const latinKulcs = (l) => (l || '').toLowerCase().replace(/[‘’'"×®™()]/g, '').replace(/\bx\b/g, '').replace(/\s+/g, ' ').trim();
 
 // kertészeti kategóriakódok → katalógus-kategória (ha a nemzetség nem ismert)
-const KATKOD = { E: 'évelő', S: 'évelő', F: 'díszfű', C: 'cserje, fa', O: 'cserje, fa', Z: 'fűszer, haszon', B: 'fűszer, haszon', R: 'cserje, fa', U: 'futó, kúszó', K: 'futó, kúszó', M: 'díszfű' };
+export const KATKOD = { E: 'évelő', S: 'évelő', F: 'díszfű', C: 'cserje, fa', O: 'cserje, fa', Z: 'fűszer, haszon', B: 'fűszer, haszon', R: 'cserje, fa', U: 'futó, kúszó', K: 'futó, kúszó', M: 'díszfű' };
 const GYUMOLCS = { Eper: 'Fragaria × ananassa', Málna: 'Rubus idaeus', Ribizli: 'Ribes rubrum', Szeder: 'Rubus fruticosus', Szedermálna: 'Rubus', Köszméte: 'Ribes uva-crispa', Josta: 'Ribes × nidigrolaria' };
 
 const SZINEK = [
@@ -56,16 +57,16 @@ export function tetelbol(nyers, katKod, bolt) {
   let { lat, hu } = szetszed(nyers);
   let gen = lat.split(/[\s']/)[0].replace(/[^A-Za-zÀ-ű-]/g, '');
   const t2 = (lat.split(' ')[1] || '').replace(/[^A-Za-z]/g, '');
-  if (!NEMZ[ALIAS[gen] || gen] && !GYUMOLCS[gen] && NEMZ[t2]) { lat = `${t2} '${lat.replace(t2, '').replace(/\s+/g, ' ').trim()}'`; gen = t2; }
-  if (GYUMOLCS[gen]) { const fajta = lat.slice(gen.length).trim(); hu = `${gen}${fajta ? ' ' + fajta : ''}${hu ? ` (${hu})` : ''}`; lat = GYUMOLCS[gen] + (fajta ? ` '${fajta.replace(/'/g, '')}'` : ''); gen = lat.split(' ')[0]; }
+  if (!own(NEMZ, own(ALIAS, gen) || gen) && !own(GYUMOLCS, gen) && own(NEMZ, t2)) { lat = `${t2} '${lat.replace(t2, '').replace(/\s+/g, ' ').trim()}'`; gen = t2; }
+  if (own(GYUMOLCS, gen)) { const fajta = lat.slice(gen.length).trim(); hu = `${gen}${fajta ? ' ' + fajta : ''}${hu ? ` (${hu})` : ''}`; lat = own(GYUMOLCS, gen) + (fajta ? ` '${fajta.replace(/'/g, '')}'` : ''); gen = lat.split(' ')[0]; }
   else if (katKod === 'R' && gen !== 'Rosa') { const tor = /törzses/i.test(nyers); const nev = lat.replace(/\(.*?\)/g, '').replace(/\brózsa\b/gi, '').trim(); lat = `Rosa '${nev}'`; hu = /rózsa/i.test(hu) ? hu : (hu ? hu + ' – ' : '') + (tor ? 'törzses rózsa' : 'rózsa'); gen = 'Rosa'; }
-  gen = ALIAS[gen] || gen;
-  lat = latinRendez(lat.replace(/^\S+/, (w) => ALIAS[w.replace(/[^A-Za-z-]/g, '')] || w));
+  gen = own(ALIAS, gen) || gen;
+  lat = latinRendez(lat.replace(/^\S+/, (w) => own(ALIAS, w.replace(/[^A-Za-z-]/g, '')) || w));
   const faj = lat.split(' ').slice(0, 2).join(' ').replace(/'.*$/, '').trim();
-  const n = FAJ[faj] || NEMZ[gen];
+  const n = own(FAJ, faj) || own(NEMZ, gen);
   const fajta = (lat.match(/'([^']*)'/) || [])[1] || '';
   const szin = szinBol(`${fajta} ${hu.replace(/\brózsa\b/gi, '')}`) || null;
-  const kat = n?.kat || KATKOD[katKod] || 'évelő';
+  const kat = n?.kat || own(KATKOD, katKod) || 'évelő';
   const magNum = n?.mag ? (() => { const m = n.mag.replace(',', '.').match(/([\d.]+)\s*(?:–\s*([\d.]+))?\s*(m|cm)/); if (!m) return null; const v = +(m[2] || m[1]); return m[3] === 'm' ? v * 100 : v; })() : null;
   const zona = kat === 'cserje, fa' || kat === 'futó, kúszó' ? 'fa' : magNum == null ? null : magNum <= 50 ? 'alacsony' : magNum <= 120 ? 'kozep' : 'magas';
   return {
@@ -88,13 +89,12 @@ export function katalogusEpit(alap, nyersSorok, foglaltElotagok = {}) {
     const e = jel.find((x) => x.length === 3 && !foglalt.has(x)) || G.slice(0, 3);
     elotag[g] = e; foglalt.add(e); return e;
   };
-  let i = 0;
-  for (const sor of nyersSorok) {
+  for (const sor of [...nyersSorok].sort((a, b) => a.id.localeCompare(b.id))) {
     for (const [kod, nev] of sor.tetelek || []) {
       const t = tetelbol(nev, kod, sor.bolt); const kl = latinKulcs(t.latin);
       if (!kl) continue;
       if (m.has(kl)) { const v = m.get(kl); if (!v.forras.includes(sor.bolt)) v.forras.push(sor.bolt); continue; }
-      m.set(kl, { ...t, id: `kb-${(i++).toString(36)}`, elotag: eloKell(t.nemzetseg) });
+      m.set(kl, { ...t, id: 'kb-' + kl.replace(/[^a-z0-9]+/g, '-'), elotag: eloKell(t.nemzetseg) });
     }
   }
   return [...m.values()].sort((a, b) => (a.magyar || '').localeCompare(b.magyar || '', 'hu'));
