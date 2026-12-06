@@ -40,13 +40,17 @@ const C = (x, y) => [cX(x), cY(y)];
 
 // Járda (kb. 1 m széles): a kocsibeállótól az A ágyás ház felőli oldala mentén, átlósan a bejárati lépcsőig,
 // onnan a ház sarka mentén előre, a Bajcsy-Zsilinszky utcai kapuig. (Ceruzás terv + helyszínrajz)
-export const JARDA = { szel: 1.0, ut: 'M8.65 13.0 L8.65 9.6 L9.6 7.7 L11.95 7.7 L11.95 0' };
+// Járda (kb. 1 m): a terasz elől indul, a ház fala mentén a bejárati lépcsőig, onnan előre az utcai kapuig.
+// Ház, terasz, garázs: a földszinti alaprajz (m=1:50) alapján. Ház 11,62 × 8,10 m (hosszanti oldala merőleges az utcára),
+// terasz 3,90 × 3,20 m a ház közút felőli oldalán, a garázs mellett; garázs 3,30 × 10,40 m, a közút felé nyúlik a kocsibeálló végéig.
+export const JARDA = { szel: 1.0, ut: 'M10.4 12.29 L10.4 8.9 L11.0 8.0 L11.35 7.4 L11.35 0' };
+export const LEPCSO = [[11.25, 7.45], [11.9, 7.45], [11.9, 8.65], [11.25, 8.65]];
 
 export const ELEMEK = {
-  kavics: poly([[0, 16.45], [0, 19.7], [8.1, 19.7], [11.4, 22.7], [14.7, 22.7], [14.7, 16.45]]),
-  terasz: poly([[9.2, 12.2], [12.2, 12.2], [12.2, 16.45], [9.2, 16.45]]),
-  haz: poly([[12.2, 4.55], [20, 4.55], [20, 16.45], [12.2, 16.45]]),
-  garazs: poly([[14.7, 16.45], [20, 16.45], [20, 22.7], [14.7, 22.7]]), // a kocsibeálló végéig
+  kavics: poly([[0, 16.45], [0, 19.7], [8.1, 19.7], [11.4, 22.7], [14.7, 22.7], [14.7, 19.47], [9.6, 19.47], [9.6, 16.45]]),
+  terasz: poly([[8.7, 12.29], [11.9, 12.29], [11.9, 16.17], [8.7, 16.17]]),
+  haz: poly([[11.9, 4.55], [20, 4.55], [20, 16.17], [11.9, 16.17]]),
+  garazs: poly([[9.6, 16.17], [20, 16.17], [20, 19.47], [9.6, 19.47]]), // 10,40 m: a közút felé, a kocsibeálló végéig
 };
 
 export const kor = (x, y, r) => `M${f(x - r)} ${f(y)} a${r} ${r} 0 1 0 ${f(2 * r)} 0 a${r} ${r} 0 1 0 ${f(-2 * r)} 0 Z`;
@@ -239,3 +243,22 @@ export const betuSzin = (hex) => {
   const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
   return 0.299 * r + 0.587 * g + 0.114 * b < 120 ? '#fff' : undefined;
 };
+
+// Egy ágyás tövei (felülírásokkal) → növénylista darabszámmal, nyomtatáshoz
+export function agyasLista(agyasId, tovekDb, novenyek) {
+  const felul = Object.fromEntries(tovekDb.filter((t) => t.alap).map((t) => [t.alap, t]));
+  const nov = Object.fromEntries(novenyek.map((p) => [p.id, p]));
+  const beepitett = [...C_TOVEK, ...C_FAK, ...EGYEB_TOVEK].map((t) => {
+    const o = felul[t.id]; return o ? { ...t, rejtett: o.rejtett, noveny: o.noveny || null } : t;
+  }).filter((t) => !t.rejtett && t.agyas === agyasId);
+  const ujak = tovekDb.filter((t) => t.uj && !t.rejtett && t.agyas === agyasId);
+  const sorok = new Map();
+  for (const t of [...beepitett, ...ujak]) {
+    const ids = t.noveny ? [t.noveny] : t.nov || [];
+    const pl = ids.map((id) => nov[id]).filter(Boolean);
+    const k = pl.length ? pl.map((p) => p.id).join('+') : 'jel:' + (t.kod || '?');
+    if (!sorok.has(k)) sorok.set(k, { kulcs: k, novenyek: pl, jel: pl.length ? null : t.kod || '–', db: 0 });
+    sorok.get(k).db++;
+  }
+  return [...sorok.values()].sort((a, b) => (a.jel ? 1 : 0) - (b.jel ? 1 : 0) || (a.novenyek[0]?.kod || a.jel || '').localeCompare(b.novenyek[0]?.kod || b.jel || ''));
+}

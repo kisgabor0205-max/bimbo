@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { TELEK, ELEMEK, JARDA, AGYASOK, FAK, CSOBOGO, TER_B, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, EGYEB_TOVEK, LEPOKOVEK, PAD_A, zonaKod, toNovenyei, rovidKod, sajatUt, kozeppont, pontBent, simaZart, agyasReszek, reszKulcs } from './kert.js';
+import { TELEK, ELEMEK, JARDA, AGYASOK, FAK, CSOBOGO, TER_B, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, EGYEB_TOVEK, LEPOKOVEK, PAD_A, LEPCSO, zonaKod, toNovenyei, rovidKod, sajatUt, kozeppont, pontBent, simaZart, agyasReszek, reszKulcs } from './kert.js';
 
 const H = TELEK.mely;
 const ty = (y) => H - y; // szöveg-koordináta a megfordított térképhez
@@ -18,8 +18,8 @@ function agyasKeret(id, sajat) {
 }
 const zonaSzin = (z) => (z === 'magas' || z === 'fa' ? 'var(--high)' : z === 'kozep' ? 'var(--mid)' : 'var(--low)');
 
-export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas, tovekDb = [], agyasokDb = [], szerk = null, onAjanlo, onFa }) {
-  const [vb, setVb] = useState(TELJES);
+export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas, tovekDb = [], agyasokDb = [], szerk = null, onAjanlo, onFa, onNyomtat, nyomtat = false }) {
+  const [vb, setVb] = useState(() => (nyomtat && agyas ? agyasKeret(agyas, agyasokDb) : TELJES));
   const [lomb, setLomb] = useState(() => { try { return localStorage.getItem('lomb') !== '0'; } catch { return true; } });
   const lombValt = () => setLomb((v) => { try { localStorage.setItem('lomb', v ? '0' : '1'); } catch { /* */ } return !v; });
   const svg = useRef(null);
@@ -209,7 +209,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
   const fs = (x) => ({ fontSize: x * k });
 
   return (
-    <div className="terkep">
+    <div className={"terkep" + (nyomtat ? " nyomtat" : "")}>
       <div className="terkep-fej">
         <div>
           <div className="h">{szerk ? 'Tervező' : agyas ? `${agyas} – ${minden.find((a) => a.id === agyas)?.nev || ''}` : 'A teljes kert'}</div>
@@ -220,6 +220,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <button key={k} className={reteg === k ? 'on' : ''} onClick={() => setReteg(k)} disabled={k === 'nap'} title={k === 'nap' ? 'Hamarosan' : ''}>{n}</button>
           ))}
           <button className={lomb ? 'on' : ''} onClick={lombValt} aria-pressed={lomb}>Lombkorona</button>
+          {agyas && !szerk && onNyomtat && <button className="ajanlo-gomb" onClick={() => onNyomtat(agyas, minden.find((a) => a.id === agyas)?.nev)}>🖨 Nyomtatás</button>}
           {agyas && !szerk && onAjanlo && <button className="ajanlo-gomb" onClick={() => onAjanlo(agyas, minden.find((a) => a.id === agyas)?.nev)}>💡 Ajánló ehhez az ágyáshoz</button>}
         </div>
       </div>
@@ -250,6 +251,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <path d={ELEMEK.terasz} fill="var(--side)" stroke="var(--soft)" strokeWidth={sw(.04)} filter="url(#ceruza)" />
             <path d={ELEMEK.haz} fill="var(--mid)" fillOpacity=".55" filter="url(#akvarell)" />
             <path d={ELEMEK.haz} fill="none" stroke="var(--ink)" strokeWidth={sw(.09)} filter="url(#ceruza)" />
+            <path d={'M' + LEPCSO.map((q) => q.join(' ')).join(' L') + ' Z'} fill="var(--side)" stroke="var(--ink)" strokeWidth={sw(.04)} />
             <path d={ELEMEK.garazs} fill="var(--mid)" fillOpacity=".35" stroke="var(--ink)" strokeWidth={sw(.06)} filter="url(#ceruza)" />
 
             <path d={KAVICS_B} fill="var(--side)" /><path d={KAVICS_B} fill="url(#kavicsm)" />
@@ -372,11 +374,12 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           {/* feliratok (nem tükrözve) */}
           <text x="-1.7" y={ty(17.5)} className="t-ut" style={fs(.9)} transform={`rotate(-90 -1.7 ${ty(17.5)})`}>közút</text>
           <text x="10" y={ty(-1.9)} className="t-ut" style={fs(.9)}>Bajcsy-Zsilinszky utca</text>
-          <text x="16.1" y={ty(10.3)} className="t-nagy" style={fs(1.4)}>HÁZ</text>
-          <text x="17.35" y={ty(19.8)} className="t-kicsi" style={fs(.75)}>garázs</text>
-          <text x="10.7" y={ty(14.4)} className="t-kicsi" style={fs(.75)}>terasz</text>
+          <text x="15.95" y={ty(10.3)} className="t-nagy" style={fs(1.4)}>HÁZ</text>
+          <text x="14.8" y={ty(17.6)} className="t-kicsi" style={fs(.75)}>garázs</text>
+          <text x="10.3" y={ty(14.4)} className="t-kicsi" style={fs(.75)}>terasz</text>
           <text x="4.2" y={ty(18.2)} className="t-kicsi" style={fs(.75)}>kocsibeálló</text>
-          <text x="7.3" y={ty(12.5)} className="t-kicsi" style={fs(.6)} transform={`rotate(-90 7.3 ${ty(12.5)})`}>járda</text>
+          <text x="10.4" y={ty(10.6)} className="t-kicsi" style={fs(.6)} transform={`rotate(-90 10.4 ${ty(10.6)})`}>járda</text>
+          {reszlet && <text x="11.58" y={ty(8.05)} className="t-kicsi" style={fs(.45)} transform={`rotate(-90 11.58 ${ty(8.05)})`}>bejárat</text>}
           {!reszlet && <text x="10" y={ty(30.5)} className="t-kicsi" style={fs(.75)}>hátsó kert</text>}
           {sajatok.filter((b) => b.betu !== agyas).map((b) => { const [cx, cy] = kozeppont(b.pontok); return (
             <text key={b.id} style={fs(1.8)} x={cx} y={ty(cy) + 0.5} className="t-agyas" onClick={klik(() => megy(b.betu))} pointerEvents={szerk ? 'none' : undefined}>{b.betu}</text>); })}

@@ -265,3 +265,33 @@ svg.szerk-ultet{ cursor:copy; }
 @media (max-width: 760px){ .ajanlo{ left:8px; right:8px; top:auto; bottom:62px; width:auto; max-height:72vh; } .chips{ flex-wrap:wrap; } }
 .ajanlo-nev{ display:block; } .forras-cimke{ display:inline-block; }
 .fa-torzs{ cursor:pointer; } .t-fanev{ font-family:var(--hand); fill:var(--ink); }
+/* nyomtatás */
+.nyomtatas{ position:fixed; inset:0; z-index:40; background:#e9e4df; overflow:auto; padding:16px; }
+.ny-gombok{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; max-width:210mm; margin:0 auto 12px; }
+.ny-lap{ background:#fff; width:210mm; max-width:100%; min-height:297mm; margin:0 auto; padding:14mm 12mm; box-shadow:0 4px 20px rgba(0,0,0,.12); color:#2d2a26; }
+.ny-fej{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1.5px solid var(--acc); padding-bottom:6px; margin-bottom:8px; }
+.ny-cim{ font-family:var(--head); font-size:24px; font-weight:600; }
+.ny-al{ font-family:var(--hand); color:#7d7368; font-size:15px; }
+.ny-datum{ font-size:12px; color:#7d7368; }
+.ny-rajz{ height:120mm; display:flex; }
+.ny-rajz .terkep{ padding:0; flex:1; }
+.terkep.nyomtat .terkep-fej, .terkep.nyomtat .zoomgomb, .terkep.nyomtat .honapok, .terkep.nyomtat .jelmag{ display:none; }
+.terkep.nyomtat .vaszon{ margin-top:0; border:1px solid #ddd5cc; }
+.ny-tabla{ width:100%; border-collapse:collapse; margin-top:10px; font-size:11.5px; }
+.ny-tabla th{ text-align:left; font-weight:700; border-bottom:1.5px solid #2d2a26; padding:4px 5px; }
+.ny-tabla td{ border-bottom:1px solid #e6dfd6; padding:4px 5px; vertical-align:top; }
+.ny-tabla .sz{ text-align:center; width:34px; }
+.ny-tabla tfoot td{ border-bottom:0; border-top:1.5px solid #2d2a26; font-weight:700; }
+.ny-kod{ display:inline-block; min-width:34px; text-align:center; font-family:var(--hand); border:1px solid #2d2a26; border-radius:10px; padding:0 5px; }
+.ny-kod.jel{ background:#f3efe9; color:#7d7368; }
+.ny-kis{ font-size:10px; color:#7d7368; }
+@media print {
+  @page { size: A4; margin: 0; }
+  body * { visibility: hidden; }
+  .nyomtatas, .nyomtatas * { visibility: visible; }
+  .nyomtatas{ position:absolute; inset:auto; left:0; top:0; padding:0; background:#fff; overflow:visible; }
+  .ny-gombok{ display:none; }
+  .ny-lap{ box-shadow:none; margin:0; width:210mm; min-height:auto; }
+  .ny-tabla tr{ break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

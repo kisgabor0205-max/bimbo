@@ -4,6 +4,7 @@ import Tervezo, { Kerdes } from './Tervezo.jsx';
 import Katalogus, { latinKulcs, KATALOGUS } from './Katalogus.jsx';
 import Teendok from './Teendok.jsx';
 import Ajanlo from './Ajanlo.jsx';
+import Nyomtatas from './Nyomtatas.jsx';
 import Belepes from './Belepes.jsx';
 import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
@@ -227,6 +228,7 @@ export default function App() {
   const [kiv, setKiv] = useState(null);
   const [ajanloCel, setAjanloCel] = useState(null);
   const [faKiv, setFaKiv] = useState(null);
+  const [nyomtatCel, setNyomtatCel] = useState(null);
   const [beall, setBeall] = useState(false);
   const [munkamenet, setMunkamenet] = useState(undefined);
   const [profil, setProfil] = useState(null);
@@ -342,7 +344,7 @@ export default function App() {
               : <p>Hamarosan feltöltjük a növényeket.</p>}
           </div>
         )}
-        {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} onAjanlo={(id, nev) => setAjanloCel({ tipus: 'agyas', id, nev })} />}
+        {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} onAjanlo={(id, nev) => setAjanloCel({ tipus: 'agyas', id, nev })} onNyomtat={(id, nev) => setNyomtatCel({ id, nev })} />}
         {lap === 'tar' && <NovenytarOldal novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} />}
         {lap === 'tervezo' && (szerkeszthet
           ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb}
@@ -355,6 +357,8 @@ export default function App() {
         onMent={() => { kilepesOr.current?.ment(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
         onElvet={() => { kilepesOr.current?.elvet(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
         onMegse={() => setKilepKerdes(null)} />}
+      {nyomtatCel && <Nyomtatas agyas={nyomtatCel.id} agyasNev={nyomtatCel.nev} terkepProps={{ ...terkepProps, onFa: undefined }} tovekDb={tovekDb} agyasokDb={agyasokDb}
+        novenyek={novenyek} appNev={nev.cim} onClose={() => setNyomtatCel(null)} />}
       {faKiv && !kiv && <FaKartya fa={faKiv} novenyek={novenyek} szerkeszthet={szerkeszthet} onMent={faMent} onNoveny={(p) => { setFaKiv(null); setKiv(p); }} onClose={() => setFaKiv(null)} />}
       {ajanloCel && <Ajanlo cel={ajanloCel} novenyek={novenyek} tovekDb={tovekDb} onNoveny={setKiv} onClose={() => setAjanloCel(null)} />}
       <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} agyasLista={agyasLista}
