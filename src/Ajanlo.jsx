@@ -3,7 +3,7 @@ import { ajanl, alapAgyasbol } from './ajanlo.js';
 import { KATALOGUS, latinKulcs } from './Katalogus.jsx';
 import { rovidKod, betuSzin } from './kert.js';
 
-export default function Ajanlo({ cel, novenyek, tovekDb, onNoveny, onClose }) {
+export default function Ajanlo({ cel, novenyek, tovekDb, onNoveny, onClose, katalogus = KATALOGUS }) {
   const [allatbarat, setAllatbarat] = useState(true);
   const [forras, setForras] = useState('mind'); // mind | kert | katalogus
   const kertLatin = useMemo(() => new Set(novenyek.map((p) => latinKulcs(p.latin))), [novenyek]);
@@ -14,11 +14,11 @@ export default function Ajanlo({ cel, novenyek, tovekDb, onNoveny, onClose }) {
   }, [cel, novenyek, tovekDb]);
   const lista = useMemo(() => {
     const kert = novenyek.filter((p) => p.kategoria === 'kert');
-    const kat = KATALOGUS.filter((k) => !kertLatin.has(latinKulcs(k.latin))).map((k) => ({ ...k, katalogus: true }));
+    const kat = katalogus.filter((k) => !kertLatin.has(latinKulcs(k.latin))).map((k) => ({ ...k, katalogus: true }));
     const jeloltek = forras === 'kert' ? kert : forras === 'katalogus' ? kat : [...kert, ...kat];
     const alap = cel.tipus === 'agyas' ? alapAgyasbol(agyasNovenyei) : cel.p;
     return ajanl(alap, jeloltek, { csakAllatbarat: allatbarat, db: 15 });
-  }, [cel, novenyek, forras, allatbarat, agyasNovenyei, kertLatin]);
+  }, [cel, novenyek, forras, allatbarat, agyasNovenyei, kertLatin, katalogus]);
   const cim = cel.tipus === 'agyas' ? `${cel.id} – ${cel.nev}` : cel.p.magyar || cel.p.latin;
   return (
     <aside className="ajanlo" role="dialog" aria-label="Növényajánló">

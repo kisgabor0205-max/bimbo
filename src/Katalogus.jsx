@@ -1,14 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import katalogus from './katalogus.json';
 import { betuSzin } from './kert.js';
 
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
-const KATEGORIAK = ['évelő', 'díszfű', 'cserje, fa', 'fűszer, haszon'];
+const KATEGORIAK = ['évelő', 'díszfű', 'cserje, fa', 'futó, kúszó', 'fűszer, haszon'];
+const BOLTOK = ['Erdős Kertészet', 'Tom-Kert', 'Növényfutár', 'Garden Centrum', 'Innoflora', 'Special Mix'];
 const MERGEZO = (h) => /^(MÉRGEZŐ|‼|mérgező|enyhén|nagy|éretlen|a magja)/.test(h || '');
 export const latinKulcs = (l) => (l || '').toLowerCase().replace(/[‘’'"×x()]/g, '').replace(/\s+/g, ' ').trim();
 export const KATALOGUS = katalogus;
 
-export default function Katalogus({ novenyek, onValaszt, q, setQ, fej }) {
+export default function Katalogus({ novenyek, onValaszt, q, setQ, fej, katalogus: lista0 = katalogus }) {
+  const [bolt, setBolt] = useState('');
+  const [db, setDb] = useState(120);
   const [kat, setKat] = useState('');
   const [ho, setHo] = useState(0);
   const [feny, setFeny] = useState('');
@@ -17,11 +20,12 @@ export default function Katalogus({ novenyek, onValaszt, q, setQ, fej }) {
   const kertben = useMemo(() => new Set(novenyek.map((p) => latinKulcs(p.latin))), [novenyek]);
   const lista = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return katalogus.filter((p) =>
+    return lista0.filter((p) =>
       (!s || p.magyar.toLowerCase().includes(s) || p.latin.toLowerCase().includes(s)) &&
-      (!kat || p.katkat === kat) && (!ho || p.honapok.includes(ho)) &&
+      (!kat || p.katkat === kat) && (!bolt || p.forras.includes(bolt)) && (!ho || p.honapok.includes(ho)) &&
       (!feny || (p.feny || '').includes(feny)) && (!bep || p.beporzo) && (!allatbarat || !MERGEZO(p.haziallat)));
-  }, [q, kat, ho, feny, bep, allatbarat]);
+  }, [lista0, q, kat, ho, feny, bep, allatbarat, bolt]);
+  useEffect(() => setDb(120), [q, kat, ho, feny, bep, allatbarat, bolt]);
   return (
     <div className="tar">
       {fej}
@@ -33,6 +37,9 @@ export default function Katalogus({ novenyek, onValaszt, q, setQ, fej }) {
         <select value={ho} onChange={(e) => setHo(+e.target.value)} aria-label="Virágzik">
           <option value={0}>Bármikor virágzik</option>{HONAP.map((h, i) => <option key={h} value={i + 1}>Virágzik: {h}</option>)}
         </select>
+        <select value={bolt} onChange={(e) => setBolt(e.target.value)} aria-label="Kertészet">
+          <option value="">Minden kertészet</option>{BOLTOK.map((b) => <option key={b}>{b}</option>)}
+        </select>
         <select value={feny} onChange={(e) => setFeny(e.target.value)} aria-label="Fény">
           <option value="">Bármilyen fény</option><option value="napos">Napos</option><option value="félárnyék">Félárnyék</option><option value="árnyék">Árnyék</option>
         </select>
@@ -43,13 +50,14 @@ export default function Katalogus({ novenyek, onValaszt, q, setQ, fej }) {
       </div>
       <div className="tar-szam">{lista.length} növény a kertészetek kínálatából</div>
       <div className="tar-lista">
-        {lista.map((p) => (
+        {lista.slice(0, db).map((p) => (
           <button key={p.id} className="tar-elem" onClick={() => onValaszt({ ...p, katalogus: true })}>
             <span className="pont" style={{ background: p.szin || 'var(--low)', color: betuSzin(p.szin) }}>{p.elotag}</span>
             <span className="nevek"><b>{p.magyar}</b><i>{p.latin}</i><small>{p.forras.join(' · ')}</small></span>
             {kertben.has(latinKulcs(p.latin)) && <span className="hely kertben">✓ kertben</span>}
           </button>
         ))}
+        {lista.length > db && <button className="masod-gomb tovabbiak" onClick={() => setDb(db + 240)}>Továbbiak ({lista.length - db})</button>}
       </div>
     </div>
   );

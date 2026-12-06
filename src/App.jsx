@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
 import Tervezo, { Kerdes } from './Tervezo.jsx';
 import Katalogus, { latinKulcs, KATALOGUS } from './Katalogus.jsx';
+import { katalogusEpit } from './katalogusBovit.js';
 import Teendok from './Teendok.jsx';
 import Ajanlo from './Ajanlo.jsx';
 import Nyomtatas from './Nyomtatas.jsx';
@@ -196,19 +197,19 @@ function FaKartya({ fa, novenyek, szerkeszthet, onMent, onNoveny, onClose }) {
   );
 }
 
-function NovenytarOldal({ novenyek, onNoveny, agyasLista }) {
+function NovenytarOldal({ novenyek, onNoveny, agyasLista, katalogus }) {
   const [nezet, setNezet] = useState(() => mentett('tar-nezet', 'kert'));
   const [q, setQ] = useState('');
   const valt = (n) => { setNezet(n); ment('tar-nezet', n); };
   const fej = (
     <div className="tar-valto">
       <button className={nezet === 'kert' ? 'on' : ''} onClick={() => valt('kert')}>🌷 A kertem <small>{novenyek.length}</small></button>
-      <button className={nezet === 'katalogus' ? 'on' : ''} onClick={() => valt('katalogus')}>📖 Katalógus <small>{KATALOGUS.length}</small></button>
+      <button className={nezet === 'katalogus' ? 'on' : ''} onClick={() => valt('katalogus')}>📖 Katalógus <small>{katalogus.length}</small></button>
     </div>
   );
   return nezet === 'kert'
     ? <Novenytar novenyek={novenyek} onNoveny={onNoveny} agyasLista={agyasLista} q={q} setQ={setQ} fej={fej} />
-    : <Katalogus novenyek={novenyek} onValaszt={onNoveny} q={q} setQ={setQ} fej={fej} />;
+    : <Katalogus novenyek={novenyek} onValaszt={onNoveny} q={q} setQ={setQ} fej={fej} katalogus={katalogus} />;
 }
 
 function Hamarosan({ cim, szoveg }) {
@@ -236,6 +237,8 @@ export default function App() {
   const [tovekDb, setTovekDb] = useState([]);
   const [agyasokDb, setAgyasokDb] = useState([]);
   const [teendoDb, setTeendoDb] = useState([]);
+  const [nyersKat, setNyersKat] = useState([]);
+  const [importUzenet, setImportUzenet] = useState(null);
   const [tolt, setTolt] = useState(false);
   const [hiba, setHiba] = useState(null);
   const [verzio, setVerzio] = useState(ADATVERZIO);
@@ -249,7 +252,8 @@ export default function App() {
   const betolt = async () => {
     setTolt(true); setHiba(null);
     try {
-      const [pr, nv, tv, ag, ve, te] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas'), adatverzio(), elemekBetolt('teendo')]);
+      const [pr, nv, tv, ag, ve, te, be] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas'), adatverzio(), elemekBetolt('teendo'), elemekBetolt('beallitas')]);
+      setNyersKat(be.filter((b) => b.id.startsWith('katalogus-nyers-')));
       setTeendoDb(te);
       setVerzio(ve);
       setProfil(pr); setNovenyek(nv); setTovekDb(tv); setAgyasokDb(ag.sort((a, b) => a.betu.localeCompare(b.betu)));
@@ -258,6 +262,22 @@ export default function App() {
   };
   useEffect(() => { if (munkamenet) betolt(); else { setProfil(null); setNovenyek([]); setTovekDb([]); setAgyasokDb([]); } }, [munkamenet?.user?.id]);
   const szerkeszthet = profil && (profil.szerep === 'admin' || profil.szerep === 'szerkeszto');
+  // kertészeti terméklista átvétele (a böngészőből, #katalogus-import=… címmel) – csak szerkesztőnek
+  useEffect(() => {
+    if (!szerkeszthet || !location.hash.startsWith('#katalogus-import=')) return;
+    (async () => {
+      try {
+        const d = JSON.parse(decodeURIComponent(location.hash.slice('#katalogus-import='.length)));
+        if (!d.bolt || !Array.isArray(d.tetelek)) throw new Error('hibás adat');
+        const id = 'katalogus-nyers-' + d.bolt.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-');
+        const elem = { id, bolt: d.bolt, tetelek: d.tetelek.filter((t) => Array.isArray(t) && typeof t[1] === 'string').slice(0, 6000), mikor: new Date().toISOString() };
+        await elemMent('beallitas', elem);
+        setNyersKat((l) => [...l.filter((x) => x.id !== id), elem]);
+        setImportUzenet(`${d.bolt}: ${elem.tetelek.length} tétel bekerült a katalógusba.`);
+      } catch (e) { setImportUzenet('A katalógus-átvétel nem sikerült: ' + e.message); }
+      history.replaceState(null, '', location.pathname);
+    })();
+  }, [szerkeszthet]);
   const novenyMent = async (uj) => {
     await elemMent('noveny', uj);
     setNovenyek((l) => l.map((x) => (x.id === uj.id ? uj : x)));
@@ -268,7 +288,7 @@ export default function App() {
     const id = `${k.elotag}-${String(szam).padStart(2, '0')}`;
     const uj = { id, kod: id, rovid: k.elotag, magyar: k.magyar, latin: k.latin, viragzas: k.viragzas, honapok: k.honapok, szin: k.szin, magassag: k.magassag,
       zona: k.zona, feny: k.feny, viz: k.viz, telallo: k.telallo, beporzo: k.beporzo, haziallat: k.haziallat, megjegyzes: k.megjegyzes,
-      kategoria: 'kert', agyas: null, katalogus: k.id, forras: k.forras, metszes: null, apolas: null };
+      kategoria: 'kert', agyas: null, katalogusId: k.id, forras: k.forras, metszes: null, apolas: null };
     await elemMent('noveny', uj);
     setNovenyek((l) => [...l, uj]);
     setKiv(uj);
@@ -305,6 +325,7 @@ export default function App() {
   useEffect(() => ment('nev', nevIdx), [nevIdx]);
 
   const nev = NEVEK[nevIdx];
+  const katalogus = useMemo(() => katalogusEpit(KATALOGUS, nyersKat, Object.fromEntries(novenyek.filter((p) => p.rovid && p.latin).map((p) => [p.latin.split(' ')[0], p.rovid]))), [nyersKat, novenyek]);
   if (munkamenet === undefined) return <div className="betolt"><Logo meret={56} /></div>;
   if (!munkamenet) return <Belepes nev={nev} logo={<Logo meret={64} />} />;
   const agyasLista = [...ALAP_AGYASOK, ...agyasokDb.map((b) => b.betu)];
@@ -336,6 +357,7 @@ export default function App() {
           <div className="uzenet ok sav">Elkészültek a bővített növényadatok és az egységes kódok (pl. ECH-01).
             <button className="fo-gomb" disabled={frissul} onClick={frissit}>{frissul ? 'Betöltés…' : 'Betöltés'}</button></div>
         )}
+        {importUzenet && <div className="uzenet ok sav">{importUzenet} <button className="masod-gomb" onClick={() => setImportUzenet(null)}>OK</button></div>}
         {hiba && <div className="uzenet hiba sav">Hiba: {hiba} <button className="masod-gomb" onClick={betolt}>Újra</button></div>}
         {!tolt && !hiba && novenyek.length === 0 && (
           <div className="ures">
@@ -345,7 +367,7 @@ export default function App() {
           </div>
         )}
         {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} onAjanlo={(id, nev) => setAjanloCel({ tipus: 'agyas', id, nev })} onNyomtat={(id, nev) => setNyomtatCel({ id, nev })} />}
-        {lap === 'tar' && <NovenytarOldal novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} />}
+        {lap === 'tar' && <NovenytarOldal novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} katalogus={katalogus} />}
         {lap === 'tervezo' && (szerkeszthet
           ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb}
               terkepProps={terkepProps} onNoveny={(p) => p && setKiv(p)} kilepesOr={kilepesOr} />
@@ -360,7 +382,7 @@ export default function App() {
       {nyomtatCel && <Nyomtatas agyas={nyomtatCel.id} agyasNev={nyomtatCel.nev} terkepProps={{ ...terkepProps, onFa: undefined }} tovekDb={tovekDb} agyasokDb={agyasokDb}
         novenyek={novenyek} appNev={nev.cim} onClose={() => setNyomtatCel(null)} />}
       {faKiv && !kiv && <FaKartya fa={faKiv} novenyek={novenyek} szerkeszthet={szerkeszthet} onMent={faMent} onNoveny={(p) => { setFaKiv(null); setKiv(p); }} onClose={() => setFaKiv(null)} />}
-      {ajanloCel && <Ajanlo cel={ajanloCel} novenyek={novenyek} tovekDb={tovekDb} onNoveny={setKiv} onClose={() => setAjanloCel(null)} />}
+      {ajanloCel && <Ajanlo katalogus={katalogus} cel={ajanloCel} novenyek={novenyek} tovekDb={tovekDb} onNoveny={setKiv} onClose={() => setAjanloCel(null)} />}
       <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} agyasLista={agyasLista}
         onFelvesz={felvesz} onAjanlo={(p) => { setAjanloCel({ tipus: 'noveny', p }); setKiv(null); }} kertbenVan={kiv?.katalogus && novenyek.some((p) => latinKulcs(p.latin) === latinKulcs(kiv.latin))} />
     </div>
