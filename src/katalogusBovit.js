@@ -15,7 +15,7 @@ export const latinKulcs = (l) => (l || '').toLowerCase().replace(/[‘’'"×®�
 
 // kertészeti kategóriakódok → katalógus-kategória (ha a nemzetség nem ismert)
 export const KATKOD = { E: 'évelő', S: 'évelő', F: 'díszfű', C: 'cserje, fa', O: 'cserje, fa', Z: 'fűszer, haszon', B: 'fűszer, haszon', R: 'cserje, fa', U: 'futó, kúszó', K: 'futó, kúszó', M: 'díszfű' };
-const GYUMOLCS = { Eper: 'Fragaria × ananassa', Málna: 'Rubus idaeus', Ribizli: 'Ribes rubrum', Szeder: 'Rubus fruticosus', Szedermálna: 'Rubus', Köszméte: 'Ribes uva-crispa', Josta: 'Ribes × nidigrolaria' };
+const GYUMOLCS = { Tulipánhagyma: 'Tulipa', Eper: 'Fragaria × ananassa', Málna: 'Rubus idaeus', Ribizli: 'Ribes rubrum', Szeder: 'Rubus fruticosus', Szedermálna: 'Rubus', Köszméte: 'Ribes uva-crispa', Josta: 'Ribes × nidigrolaria' };
 
 const SZINEK = [
   [/\b(fehér|white|alba|albus|album|snow|hó|ivory|cream|krém|blanc|weiss|pearl|perl|bianca|vanilla)/i, '#f4f1ea'],
@@ -31,7 +31,14 @@ const szinBol = (szoveg) => { for (const [re, hex] of SZINEK) if (re.test(szoveg
 
 function szetszed(nyers) {
   let s = nyers.replace(/[’‘´`]/g, "'").replace(/\s+/g, ' ').trim();
-  s = s.replace(/\b(CS|C|K|P|MT|T)\s?\d+([,.]\d+)?\b/g, '').replace(/\bSZGY\b|\bszabadgyökerű\b/gi, '').replace(/\b\d+\s?[-–]\s?\d+\s?cm\b/gi, '').replace(/\s+/g, ' ').trim();
+  s = s
+    .replace(/\b\d+([,.]\d+)?\s*\/\s*\d+([,.]\d+)?(\s*cm)?/gi, '') // méret: 150/170, 6/8
+    .replace(/\b\d+([,.]\d+)?\s?[-–]\s?\d+([,.]\d+)?\s?(cm|m|l|db)\b/gi, '').replace(/\b\d+([,.]\d+)?\s?(cm|l|db)\b/gi, '')
+    .replace(/\b(CS|C|K|P|MT|TM|T)\s?\d+([,.]\d+)?\b/g, '').replace(/\bTM\b/g, '')
+    .replace(/\bSZGY\b|\bszabadgyökerű\b/gi, '')
+    .replace(/\b\d+([,.]\d+)?\s?[-–]\s?\d+([,.]\d+)?\s?(cm|m|l|db)\b/gi, '').replace(/\b\d+([,.]\d+)?\s?(cm|l|db)\b/gi, '')
+    .replace(/\s*,\s*(?=[-–/]|$)/g, ' ').replace(/,\s*,/g, ',')
+    .replace(/\s+/g, ' ').trim();
   let lat = s, hu = '';
   const m = s.match(/^(.*?)\s*\/\s*(.*)$/) || s.match(/^(.*?[^\s])\s*[-–]\s+(.*)$/) || s.match(/^(.*?)\s+[-–]\s*(.*)$/);
   if (m) { lat = m[1].trim(); hu = m[2].trim(); }
@@ -43,6 +50,8 @@ function szetszed(nyers) {
   return { lat, hu };
 }
 function latinRendez(lat) {
+  lat = lat.replace(/(\w)'(\w)/g, '$1’$2'); // Wim's Red – a szón belüli aposztróf nem idézőjel
+  { const t = lat.split(' '); if (t.length === 2 && /^[A-Z][a-z]+$/.test(t[1]) && /(ata|osa|ensis|oides|iana|ifolia|iflora|ii|ae|us|um|ana|ina|ica)$/.test(t[1]) && !/'/.test(lat)) lat = t[0] + ' ' + t[1].toLowerCase(); }
   // nemzetség + kisbetűs fajnév/jelzők, a többi a fajta – idézőjelbe tesszük, ha nincs
   lat = lat.replace(/\bx\b/g, '×').replace(/\s+/g, ' ').trim();
   if (/'/.test(lat)) return lat.replace(/'\s+/g, "'").replace(/\s+'/g, " '").replace(/' ([^']*)'/, " '$1'");
@@ -51,6 +60,24 @@ function latinRendez(lat) {
   while (i < t.length && (/^[a-zé][a-zé.-]*$/.test(t[i]) || t[i] === '×' || /^(ssp|subsp|var|f)\.?$/.test(t[i]))) i++;
   const fajta = t.slice(i).join(' ').trim();
   return fajta ? `${t.slice(0, i).join(' ')} '${fajta}'` : t.slice(0, i).join(' ');
+}
+
+// virágszín-csoport a hex színkódból (a szín-szűrőhöz)
+export const SZINCSOPORTOK = [['feher', 'Fehér, krém', '#f4f1ea'], ['sarga', 'Sárga', '#f2cf4a'], ['narancs', 'Narancs', '#f0a04b'], ['piros', 'Piros', '#d9534f'], ['rozsaszin', 'Rózsaszín', '#f0b7c6'], ['bordo', 'Bordó', '#8e2f45'], ['lila', 'Lila', '#9b7fc4'], ['kek', 'Kék', '#7b9fd6'], ['zold', 'Zöld', '#8fb07a']];
+export function szinCsoport(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return null;
+  const n = parseInt(m[1], 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  if (l > 0.85 || sat < 0.18) return l > 0.6 ? 'feher' : 'bordo';
+  let h = d === 0 ? 0 : mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+  if (h < 15 || h >= 335) return l < 0.4 ? 'bordo' : l > 0.62 ? 'rozsaszin' : 'piros';
+  if (h < 40) return 'narancs';
+  if (h < 70) return 'sarga';
+  if (h < 170) return 'zold';
+  if (h < 250) return 'kek';
+  if (h < 300) return 'lila';
+  return l > 0.65 ? 'rozsaszin' : l < 0.4 ? 'bordo' : 'lila';
 }
 
 export function tetelbol(nyers, katKod, bolt) {

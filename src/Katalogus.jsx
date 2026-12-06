@@ -7,7 +7,7 @@ const KATEGORIAK = ['évelő', 'díszfű', 'cserje, fa', 'futó, kúszó', 'fűs
 const BOLTOK = ['Erdős Kertészet', 'Tom-Kert', 'Növényfutár', 'Garden Centrum', 'Innoflora', 'Special Mix', 'Olivafa.com'];
 const MERGEZO = (h) => /^(MÉRGEZŐ|‼|mérgező|enyhén|nagy|éretlen|a magja)/.test(h || '');
 export { latinKulcs } from './katalogusBovit.js';
-import { latinKulcs } from './katalogusBovit.js';
+import { latinKulcs, SZINCSOPORTOK, szinCsoport } from './katalogusBovit.js';
 export const KATALOGUS = katalogus;
 
 export default function Katalogus({ novenyek, onValaszt, q, setQ, fej, katalogus: lista0 = katalogus }) {
@@ -16,6 +16,7 @@ export default function Katalogus({ novenyek, onValaszt, q, setQ, fej, katalogus
   const [kat, setKat] = useState('');
   const [ho, setHo] = useState(0);
   const [feny, setFeny] = useState('');
+  const [szin, setSzin] = useState('');
   const [bep, setBep] = useState(false);
   const [allatbarat, setAllatbarat] = useState(false);
   const kertben = useMemo(() => new Set(novenyek.map((p) => latinKulcs(p.latin))), [novenyek]);
@@ -24,9 +25,9 @@ export default function Katalogus({ novenyek, onValaszt, q, setQ, fej, katalogus
     return lista0.filter((p) =>
       (!s || p.magyar.toLowerCase().includes(s) || p.latin.toLowerCase().includes(s)) &&
       (!kat || p.katkat === kat) && (!bolt || p.forras.includes(bolt)) && (!ho || p.honapok.includes(ho)) &&
-      (!feny || (p.feny || '').includes(feny)) && (!bep || p.beporzo) && (!allatbarat || !MERGEZO(p.haziallat)));
-  }, [lista0, q, kat, ho, feny, bep, allatbarat, bolt]);
-  useEffect(() => setDb(120), [q, kat, ho, feny, bep, allatbarat, bolt]);
+      (!feny || (p.feny || '').includes(feny)) && (!szin || szinCsoport(p.szin) === szin) && (!bep || p.beporzo) && (!allatbarat || !MERGEZO(p.haziallat)));
+  }, [lista0, q, kat, ho, feny, szin, bep, allatbarat, bolt]);
+  useEffect(() => setDb(120), [q, kat, ho, feny, szin, bep, allatbarat, bolt]);
   return (
     <div className="tar">
       {fej}
@@ -40,6 +41,9 @@ export default function Katalogus({ novenyek, onValaszt, q, setQ, fej, katalogus
         </select>
         <select value={bolt} onChange={(e) => setBolt(e.target.value)} aria-label="Kertészet">
           <option value="">Minden kertészet</option>{BOLTOK.map((b) => <option key={b}>{b}</option>)}
+        </select>
+        <select value={szin} onChange={(e) => setSzin(e.target.value)} aria-label="Virágszín">
+          <option value="">Bármilyen szín</option>{SZINCSOPORTOK.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
         </select>
         <select value={feny} onChange={(e) => setFeny(e.target.value)} aria-label="Fény">
           <option value="">Bármilyen fény</option><option value="napos">Napos</option><option value="félárnyék">Félárnyék</option><option value="árnyék">Árnyék</option>

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
 import Tervezo, { Kerdes } from './Tervezo.jsx';
 import Katalogus, { latinKulcs, KATALOGUS } from './Katalogus.jsx';
-import { katalogusEpit, honapok as honapokBol, KATKOD } from './katalogusBovit.js';
+import { katalogusEpit, honapok as honapokBol, KATKOD, SZINCSOPORTOK, szinCsoport } from './katalogusBovit.js';
 import { visszaTorles } from './Tervezo.jsx';
 import Teendok from './Teendok.jsx';
 import Ajanlo from './Ajanlo.jsx';
@@ -129,13 +129,14 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista, onFel
 function Novenytar({ novenyek, onNoveny, agyasLista, q, setQ, fej }) {
   const [hol, setHol] = useState('mind');
   const [ho, setHo] = useState(0);
+  const [szin, setSzin] = useState('');
   const lista = useMemo(() => {
     const s = q.trim().toLowerCase();
     return novenyek.filter((p) =>
       (!s || (p.magyar || '').toLowerCase().includes(s) || (p.latin || '').toLowerCase().includes(s)) &&
       (hol === 'mind' || (hol.startsWith('agyas:') && p.agyas === hol.slice(6)) || (hol === 'nincs' && !p.agyas && p.kategoria === 'kert') || (hol === p.kategoria && hol !== 'kert')) &&
-      (!ho || p.honapok?.includes(ho)));
-  }, [novenyek, q, hol, ho]);
+      (!ho || p.honapok?.includes(ho)) && (!szin || szinCsoport(p.szin) === szin));
+  }, [novenyek, q, hol, ho, szin]);
   return (
     <div className="tar">
       {fej}
@@ -147,6 +148,9 @@ function Novenytar({ novenyek, onNoveny, agyasLista, q, setQ, fej }) {
         </select>
         <select value={ho} onChange={(e) => setHo(+e.target.value)} aria-label="Virágzik">
           <option value={0}>Bármikor virágzik</option>{HONAP.map((h, i) => <option key={h} value={i + 1}>Virágzik: {h}</option>)}
+        </select>
+        <select value={szin} onChange={(e) => setSzin(e.target.value)} aria-label="Virágszín">
+          <option value="">Bármilyen szín</option>{SZINCSOPORTOK.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
         </select>
       </div>
       <div className="tar-szam">{lista.length} növény</div>
