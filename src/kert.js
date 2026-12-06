@@ -233,3 +233,9 @@ export function agyasReszek(a) {
   ].map((r) => ({ ...r, nev: RESZNEVEK[a.id]?.[r.kulcs] || r.kulcs }));
 }
 export const reszKulcs = (b) => `${b.betu}:${b.resz ?? '0'}`;
+// olvasható betűszín a színes kód-körökhöz
+export const betuSzin = (hex) => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return undefined;
+  const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  return 0.299 * r + 0.587 * g + 0.114 * b < 120 ? '#fff' : undefined;
+};

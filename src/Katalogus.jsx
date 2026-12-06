@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import katalogus from './katalogus.json';
+import { betuSzin } from './kert.js';
 
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 const KATEGORIAK = ['évelő', 'díszfű', 'cserje, fa', 'fűszer, haszon'];
@@ -44,7 +45,7 @@ export default function Katalogus({ novenyek, onValaszt }) {
       <div className="tar-lista">
         {lista.map((p) => (
           <button key={p.id} className="tar-elem" onClick={() => onValaszt({ ...p, katalogus: true })}>
-            <span className="pont" style={{ background: p.szin || 'var(--low)' }}>{p.elotag}</span>
+            <span className="pont" style={{ background: p.szin || 'var(--low)', color: betuSzin(p.szin) }}>{p.elotag}</span>
             <span className="nevek"><b>{p.magyar}</b><i>{p.latin}</i><small>{p.forras.join(' · ')}</small></span>
             {kertben.has(latinKulcs(p.latin)) && <span className="hely kertben">✓ kertben</span>}
           </button>

@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
 import Tervezo, { Kerdes } from './Tervezo.jsx';
 import Katalogus, { latinKulcs } from './Katalogus.jsx';
+import Teendok from './Teendok.jsx';
 import Belepes from './Belepes.jsx';
 import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
-import { ALAP_AGYASOK, rovidKod } from './kert.js';
+import { ALAP_AGYASOK, rovidKod, betuSzin } from './kert.js';
 
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 const MERGEZO = (h) => /^(MÉRGEZŐ|‼|mérgező|enyhén)/.test(h || '');
@@ -148,7 +149,7 @@ function Novenytar({ novenyek, onNoveny, agyasLista }) {
       <div className="tar-lista">
         {lista.map((p) => (
           <button key={p.id} className="tar-elem" onClick={() => onNoveny(p)}>
-            <span className="pont" style={{ background: p.szin || (p.zona === 'magas' ? 'var(--high)' : p.zona === 'kozep' ? 'var(--mid)' : 'var(--low)') }}>{rovidKod(p)}</span>
+            <span className="pont" style={{ background: p.szin || (p.zona === 'magas' ? 'var(--high)' : p.zona === 'kozep' ? 'var(--mid)' : 'var(--low)'), color: betuSzin(p.szin) }}>{rovidKod(p)}</span>
             <span className="nevek"><b>{p.magyar || p.latin}</b><i>{p.magyar ? p.latin : ''}</i></span>
             <span className="hely">{p.agyas ? p.agyas : p.kategoria === 'kert' ? '–' : p.kategoria}</span>
           </button>
@@ -179,6 +180,7 @@ export default function App() {
   const [novenyek, setNovenyek] = useState([]);
   const [tovekDb, setTovekDb] = useState([]);
   const [agyasokDb, setAgyasokDb] = useState([]);
+  const [teendoDb, setTeendoDb] = useState([]);
   const [tolt, setTolt] = useState(false);
   const [hiba, setHiba] = useState(null);
   const [verzio, setVerzio] = useState(ADATVERZIO);
@@ -192,7 +194,8 @@ export default function App() {
   const betolt = async () => {
     setTolt(true); setHiba(null);
     try {
-      const [pr, nv, tv, ag, ve] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas'), adatverzio()]);
+      const [pr, nv, tv, ag, ve, te] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas'), adatverzio(), elemekBetolt('teendo')]);
+      setTeendoDb(te);
       setVerzio(ve);
       setProfil(pr); setNovenyek(nv); setTovekDb(tv); setAgyasokDb(ag.sort((a, b) => a.betu.localeCompare(b.betu)));
     }
@@ -274,7 +277,7 @@ export default function App() {
           ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb}
               terkepProps={terkepProps} onNoveny={(p) => p && setKiv(p)} kilepesOr={kilepesOr} />
           : <Hamarosan cim="Tervező" szoveg="A tervezéshez szerkesztői jog kell – szólj Gábornak." />)}
-        {lap === 'teendok' && <Hamarosan cim="Teendők" szoveg="Metszés, tápanyag, téli védelem – a növényadatokból automatikusan." />}
+        {lap === 'teendok' && <Teendok novenyek={novenyek} teendoDb={teendoDb} setTeendoDb={setTeendoDb} szerkeszthet={szerkeszthet} onNoveny={(p) => p && setKiv(p)} />}
         {lap === 'naplo' && <Hamarosan cim="Kertnapló" szoveg="Fotók dátummal, előtte–utána, madárnapló." />}
       </main>
       {kilepKerdes && <Kerdes cim="Nem mentett változás" szoveg="A Tervezőben van mentetlen munkád. Mented, mielőtt kilépsz?"

@@ -207,3 +207,30 @@ svg.szerk-ultet{ cursor:copy; }
 .hely.kertben{ color:var(--acc); font-weight:700; white-space:nowrap; }
 .kertben-jel{ margin-top:16px; padding:10px 12px; border-radius:12px; background:var(--low); font-size:14px; text-align:center; }
 @media (max-width: 760px){ .menu button{ font-size:11px; padding:8px 2px; } .tar-fej select{ flex:1; min-width:0; } }
+
+/* teendők */
+.teendok{ padding:18px 20px; display:flex; flex-direction:column; min-height:0; flex:1; overflow:auto; }
+.teendok-fej{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+.teendok-fej .h{ font-family:var(--head); font-size:28px; font-weight:600; }
+.teendok-fej .hs{ font-size:13px; color:var(--soft); }
+.haladas{ width:180px; height:8px; border-radius:4px; background:var(--bg); overflow:hidden; }
+.haladas i{ display:block; height:100%; background:var(--acc); transition:width .3s; }
+.honap-valaszto{ border-top:0; margin:10px 0 6px; padding-top:0; }
+.honap-valaszto button.ma{ text-decoration:underline; text-underline-offset:3px; }
+.teendo-lista{ display:flex; flex-direction:column; gap:8px; }
+.teendo{ display:flex; gap:12px; background:var(--bg); border-radius:14px; padding:12px 14px; align-items:flex-start; }
+.teendo.kesz{ opacity:.55; }
+.teendo.kesz .teendo-cim{ text-decoration:line-through; }
+.pipa-gomb{ flex:none; width:28px; height:28px; border-radius:50%; border:1.5px solid var(--acc); background:var(--paper); color:#fff; font-weight:700; }
+.teendo.kesz .pipa-gomb{ background:var(--acc); }
+.teendo-test{ flex:1; min-width:0; }
+.teendo-cim{ font-weight:700; font-size:15px; display:flex; align-items:center; gap:6px; }
+.teendo-cim .ikon{ font-size:15px; }
+.torol-x{ margin-left:auto; border:0; background:none; font-size:20px; color:var(--soft); }
+.teendo-leiras{ font-size:13.5px; color:var(--soft); margin-top:2px; line-height:1.4; }
+.teendo-novenyek{ display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+.noveny-chip{ display:inline-flex; align-items:center; gap:5px; border:1px solid rgba(0,0,0,.08); background:var(--paper); border-radius:14px; padding:3px 9px 3px 3px; font-size:12.5px; }
+.chip-kod{ font-family:var(--hand); font-size:11px; border-radius:10px; padding:1px 6px; border:1px solid var(--ink); }
+.sajat-teendo{ display:flex; gap:8px; margin-top:14px; }
+.sajat-teendo input{ flex:1; font:inherit; font-size:15px; padding:9px 12px; border-radius:10px; border:1px solid rgba(0,0,0,.12); background:var(--bg); color:var(--ink); min-width:0; }
+@media (max-width: 760px){ .teendok{ padding:12px 10px; } .haladas{ width:90px; } }
