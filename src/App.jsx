@@ -155,7 +155,7 @@ function Novenytar({ novenyek, onNoveny, agyasLista, q, setQ, fej }) {
           <button key={p.id} className="tar-elem" onClick={() => onNoveny(p)}>
             <span className="pont" style={{ background: p.szin || (p.zona === 'magas' ? 'var(--high)' : p.zona === 'kozep' ? 'var(--mid)' : 'var(--low)'), color: betuSzin(p.szin) }}>{rovidKod(p)}</span>
             <span className="nevek"><b>{p.magyar || p.latin}</b><i>{p.magyar ? p.latin : ''}</i></span>
-            <span className="hely">{p.agyas ? p.agyas : p.kategoria === 'kert' ? '–' : p.kategoria}</span>
+            <span className="hely">{p.agyas ? `${p.agyas} ágyás` : p.kategoria === 'kert' ? '' : p.kategoria}</span>
           </button>
         ))}
       </div>
