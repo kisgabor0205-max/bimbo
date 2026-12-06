@@ -172,3 +172,39 @@ export const EGYEB_TOVEK = [
 ];
 
 export const alapKod = (k) => (k ? String(k).split(/[-/ ]/)[0].replace(/\.$/, '') : null);
+
+// ---- Tervező segédfüggvények ----------------------------------------------------
+export const ALAP_AGYASOK = ['A', 'B', 'C'];
+// saját (rajzolt) ágyás SVG útvonala
+export const sajatUt = (b) => (b.sima ? simaZart(b.pontok, 0.5) : poly(b.pontok));
+export const kozeppont = (pts) => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+export function pontBent([x, y], pts) {
+  let bent = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) bent = !bent;
+  }
+  return bent;
+}
+// szabadkézi vonal egyszerűsítése (Ramer–Douglas–Peucker)
+export function egyszerusit(pts, eps = 0.08) {
+  if (pts.length < 3) return pts;
+  const [a, b] = [pts[0], pts[pts.length - 1]];
+  let max = 0, idx = 0;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x, y] = pts[i];
+    const d = Math.abs((b[1] - a[1]) * x - (b[0] - a[0]) * y + b[0] * a[1] - b[1] * a[0]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1);
+    if (d > max) { max = d; idx = i; }
+  }
+  if (max <= eps) return [a, b];
+  return [...egyszerusit(pts.slice(0, idx + 1), eps).slice(0, -1), ...egyszerusit(pts.slice(idx), eps)];
+}
+// egy tőhöz tartozó növény(ek): saját hozzárendelés, különben a rajz kódja
+export function toNovenyei(t, novenyek) {
+  if (t.noveny) { const p = novenyek.find((x) => x.id === t.noveny); return p ? [p] : null; }
+  const ref = t.ref || t.kod;
+  if (t.agyas !== 'C' || !ref) return null;
+  if (ref.startsWith('nev:')) { const n = ref.slice(4).toLowerCase(); const p = novenyek.find((x) => (x.magyar || '').toLowerCase() === n); return p ? [p] : null; }
+  const l = novenyek.filter((p) => p.agyas === 'C' && p.kod && alapKod(p.kod) === ref);
+  return l.length ? l : null;
+}

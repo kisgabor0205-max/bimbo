@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import Terkep from './Terkep.jsx';
+import Tervezo from './Tervezo.jsx';
 import Belepes from './Belepes.jsx';
 import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
-import { alapKod } from './kert.js';
+import { alapKod, ALAP_AGYASOK } from './kert.js';
 
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 const ZONA = { alacsony: 'alacsony (10–50 cm)', kozep: 'középmagas (50–120 cm)', magas: 'magas (120–250 cm)', fa: 'fás szárú' };
@@ -34,7 +35,7 @@ function Mancs({ s = 16 }) {
   return (<svg width={s} height={s} viewBox="0 0 20 20" aria-hidden="true"><g fill="var(--acc)"><ellipse cx="10" cy="13" rx="5" ry="4" /><circle cx="4.5" cy="8" r="2" /><circle cx="8" cy="4.8" r="2" /><circle cx="12" cy="4.8" r="2" /><circle cx="15.5" cy="8" r="2" /></g></svg>);
 }
 
-function Szerkeszto({ p, onMent, onMegse }) {
+function Szerkeszto({ p, onMent, onMegse, agyasLista }) {
   const [v, setV] = useState({ magyar: p.magyar || '', latin: p.latin || '', kod: p.kod || '', agyas: p.agyas || '', viragzas: p.viragzas || '', metszes: p.metszes || '', apolas: p.apolas || '' });
   const [folyik, setFolyik] = useState(false); const [hiba, setHiba] = useState(null);
   const m = (k) => (e) => setV({ ...v, [k]: e.target.value });
@@ -48,7 +49,7 @@ function Szerkeszto({ p, onMent, onMegse }) {
       <label>Magyar név<input value={v.magyar} onChange={m('magyar')} /></label>
       <label>Latin név<input value={v.latin} onChange={m('latin')} /></label>
       <div className="ket"><label>Kód<input value={v.kod} onChange={m('kod')} /></label>
-        <label>Ágyás<select value={v.agyas} onChange={m('agyas')}><option value="">nincs</option><option>A</option><option>B</option><option>C</option></select></label></div>
+        <label>Ágyás<select value={v.agyas} onChange={m('agyas')}><option value="">nincs</option>{agyasLista.map((b) => <option key={b}>{b}</option>)}</select></label></div>
       <label>Virágzás (pl. jún-szept)<input value={v.viragzas} onChange={m('viragzas')} /></label>
       <label>Metszés<textarea rows={3} value={v.metszes} onChange={m('metszes')} /></label>
       <label>Ápolás<textarea rows={3} value={v.apolas} onChange={m('apolas')} /></label>
@@ -58,7 +59,7 @@ function Szerkeszto({ p, onMent, onMegse }) {
   );
 }
 
-function Kartya({ p, testverek, onClose, szerkeszthet, onMent }) {
+function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista }) {
   const [szerk, setSzerk] = useState(false);
   useEffect(() => setSzerk(false), [p?.id]);
   if (!p) return null;
@@ -66,7 +67,7 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent }) {
     <aside className="kartya" role="dialog" aria-label="Növény szerkesztése">
       <button className="bezar" onClick={onClose} aria-label="Bezárás">×</button>
       <div className="hu" style={{ marginBottom: 12 }}>Szerkesztés</div>
-      <Szerkeszto p={p} onMent={async (uj) => { await onMent(uj); setSzerk(false); }} onMegse={() => setSzerk(false)} />
+      <Szerkeszto p={p} agyasLista={agyasLista} onMent={async (uj) => { await onMent(uj); setSzerk(false); }} onMegse={() => setSzerk(false)} />
     </aside>
   );
   const helye = p.agyas ? `${p.agyas} ágyás` : p.kategoria === 'balkon' ? 'Balkonládák, kaspók' : p.kategoria === 'szoba' ? 'Szobanövény' : 'Még nincs ágyáshoz rendelve';
@@ -96,7 +97,7 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent }) {
   );
 }
 
-function Novenytar({ novenyek, onNoveny }) {
+function Novenytar({ novenyek, onNoveny, agyasLista }) {
   const [q, setQ] = useState('');
   const [hol, setHol] = useState('mind');
   const [ho, setHo] = useState(0);
@@ -104,7 +105,7 @@ function Novenytar({ novenyek, onNoveny }) {
     const s = q.trim().toLowerCase();
     return novenyek.filter((p) =>
       (!s || (p.magyar || '').toLowerCase().includes(s) || (p.latin || '').toLowerCase().includes(s)) &&
-      (hol === 'mind' || (hol === 'C' && p.agyas === 'C') || (hol === 'nincs' && !p.agyas && p.kategoria === 'kert') || (hol === p.kategoria && hol !== 'kert')) &&
+      (hol === 'mind' || (hol.startsWith('agyas:') && p.agyas === hol.slice(6)) || (hol === 'nincs' && !p.agyas && p.kategoria === 'kert') || (hol === p.kategoria && hol !== 'kert')) &&
       (!ho || p.honapok?.includes(ho)));
   }, [novenyek, q, hol, ho]);
   return (
@@ -112,7 +113,7 @@ function Novenytar({ novenyek, onNoveny }) {
       <div className="tar-fej">
         <input type="search" placeholder="Keresés magyar vagy latin névvel…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select value={hol} onChange={(e) => setHol(e.target.value)} aria-label="Hely">
-          <option value="mind">Minden hely</option><option value="C">C ágyás</option><option value="nincs">Még nincs ágyáshoz rendelve</option>
+          <option value="mind">Minden hely</option>{agyasLista.map((b) => <option key={b} value={'agyas:' + b}>{b} ágyás</option>)}<option value="nincs">Még nincs ágyáshoz rendelve</option>
           <option value="balkon">Balkonládák, kaspók</option><option value="szoba">Szobanövények</option>
         </select>
         <select value={ho} onChange={(e) => setHo(+e.target.value)} aria-label="Virágzik">
@@ -149,6 +150,8 @@ export default function App() {
   const [munkamenet, setMunkamenet] = useState(undefined);
   const [profil, setProfil] = useState(null);
   const [novenyek, setNovenyek] = useState([]);
+  const [tovekDb, setTovekDb] = useState([]);
+  const [agyasokDb, setAgyasokDb] = useState([]);
   const [tolt, setTolt] = useState(false);
   const [hiba, setHiba] = useState(null);
 
@@ -159,10 +162,13 @@ export default function App() {
   }, []);
   const betolt = async () => {
     setTolt(true); setHiba(null);
-    try { setProfil(await profilom()); setNovenyek(await elemekBetolt('noveny')); }
+    try {
+      const [pr, nv, tv, ag] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas')]);
+      setProfil(pr); setNovenyek(nv); setTovekDb(tv); setAgyasokDb(ag.sort((a, b) => a.betu.localeCompare(b.betu)));
+    }
     catch (e) { setHiba(e.message); } finally { setTolt(false); }
   };
-  useEffect(() => { if (munkamenet) betolt(); else { setProfil(null); setNovenyek([]); } }, [munkamenet?.user?.id]);
+  useEffect(() => { if (munkamenet) betolt(); else { setProfil(null); setNovenyek([]); setTovekDb([]); setAgyasokDb([]); } }, [munkamenet?.user?.id]);
   const szerkeszthet = profil && (profil.szerep === 'admin' || profil.szerep === 'szerkeszto');
   const novenyMent = async (uj) => {
     await elemMent('noveny', uj);
@@ -180,6 +186,8 @@ export default function App() {
   const nev = NEVEK[nevIdx];
   if (munkamenet === undefined) return <div className="betolt"><Logo meret={56} /></div>;
   if (!munkamenet) return <Belepes nev={nev} logo={<Logo meret={64} />} />;
+  const agyasLista = [...ALAP_AGYASOK, ...agyasokDb.map((b) => b.betu)];
+  const terkepProps = { novenyek, honap, setHonap, reteg, setReteg, kivalasztott: kiv, agyas, setAgyas };
   const testverek = kiv?.kod ? novenyek.filter((p) => p.munkalap === kiv.munkalap && alapKod(p.kod) === alapKod(kiv.kod)) : null;
   const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];
 
@@ -211,13 +219,16 @@ export default function App() {
               : <p>Hamarosan feltöltjük a növényeket.</p>}
           </div>
         )}
-        {lap === 'terkep' && <Terkep novenyek={novenyek} honap={honap} setHonap={setHonap} reteg={reteg} setReteg={setReteg} kivalasztott={kiv} onNoveny={(p) => p && setKiv(p)} agyas={agyas} setAgyas={setAgyas} />}
-        {lap === 'tar' && <Novenytar novenyek={novenyek} onNoveny={setKiv} />}
-        {lap === 'tervezo' && <Hamarosan cim="Tervező" szoveg="Ágyás rajzolása ujjal vagy Pencillel, növények behúzása, A és B változat." />}
+        {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} />}
+        {lap === 'tar' && <Novenytar novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} />}
+        {lap === 'tervezo' && (szerkeszthet
+          ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb}
+              terkepProps={terkepProps} onNoveny={(p) => p && setKiv(p)} />
+          : <Hamarosan cim="Tervező" szoveg="A tervezéshez szerkesztői jog kell – szólj Gábornak." />)}
         {lap === 'teendok' && <Hamarosan cim="Teendők" szoveg="Metszés, tápanyag, téli védelem – a növényadatokból automatikusan." />}
         {lap === 'naplo' && <Hamarosan cim="Kertnapló" szoveg="Fotók dátummal, előtte–utána, madárnapló." />}
       </main>
-      <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} />
+      <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} agyasLista={agyasLista} />
     </div>
   );
 }

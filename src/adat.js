@@ -23,7 +23,7 @@ export async function elemekBetolt(tipus) {
 
 export async function elemMent(tipus, elem) {
   const { id, frissitve, ...adat } = elem;
-  const { error } = await sb.from('elemek').upsert({ id, tipus, adat });
+  const { error } = await sb.from('elemek').upsert({ id, tipus, adat, torolve: false });
   if (error) throw error;
 }
 

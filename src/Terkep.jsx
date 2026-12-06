@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { TELEK, ELEMEK, JARDA, AGYASOK, FAK, CSOBOGO, TER_B, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, EGYEB_TOVEK, LEPOKOVEK, PAD_A, alapKod, zonaKod } from './kert.js';
+import { TELEK, ELEMEK, JARDA, AGYASOK, FAK, CSOBOGO, TER_B, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, EGYEB_TOVEK, LEPOKOVEK, PAD_A, alapKod, zonaKod, sajatUt, kozeppont, pontBent, simaZart } from './kert.js';
 
 const H = TELEK.mely;
 const ty = (y) => H - y; // szöveg-koordináta a megfordított térképhez
@@ -7,17 +7,53 @@ const TELJES = [-3.2, -2.2, 26.4, 39.6];
 const HONAPBAN = ['januárban', 'februárban', 'márciusban', 'áprilisban', 'májusban', 'júniusban', 'júliusban', 'augusztusban', 'szeptemberben', 'októberben', 'novemberben', 'decemberben'];
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 
-function agyasKeret(id) {
-  return { A: [-0.4, 23.6, 8.6, 9.2], B: [12.2, 30.3, 8.2, 4.8], C: [0.9, 18.1, 8.6, 3.4] }[id];
+function agyasKeret(id, sajat) {
+  const k = { A: [-0.4, 23.6, 8.6, 9.2], B: [12.2, 30.3, 8.2, 4.8], C: [0.9, 18.1, 8.6, 3.4] }[id];
+  if (k) return k;
+  const b = sajat.find((x) => x.betu === id); if (!b) return TELJES;
+  const xs = b.pontok.map((p) => p[0]), ys = b.pontok.map((p) => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const w = Math.max(x1 - x0, 3) + 2, h = Math.max(y1 - y0, 2) + 2;
+  return [(x0 + x1) / 2 - w / 2, H - (y0 + y1) / 2 - h / 2, w, h];
 }
+const zonaSzin = (z) => (z === 'magas' || z === 'fa' ? 'var(--high)' : z === 'kozep' ? 'var(--mid)' : 'var(--low)');
+const rovid = (p) => (p ? (p.kod ? alapKod(p.kod) : (p.magyar || p.latin || '').slice(0, 3)) : '?');
 
-export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas }) {
+export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas, tovekDb = [], agyasokDb = [], szerk = null }) {
   const [vb, setVb] = useState(TELJES);
   const [lomb, setLomb] = useState(() => { try { return localStorage.getItem('lomb') !== '0'; } catch { return true; } });
   const lombValt = () => setLomb((v) => { try { localStorage.setItem('lomb', v ? '0' : '1'); } catch { /* */ } return !v; });
   const svg = useRef(null);
   const drag = useRef(null);
   const pointers = useRef(new Map());
+  const huz = useRef(null); // tő húzása (szerkesztő mód)
+  const rajz = useRef(null); // ágyás rajzolása
+  const [huzPoz, setHuzPoz] = useState(null);
+  const utak = useRef(new Map());
+  const novById = useMemo(() => Object.fromEntries(novenyek.map((p) => [p.id, p])), [novenyek]);
+
+  // a tervezőben módosított / új tövek
+  const felul = useMemo(() => Object.fromEntries(tovekDb.filter((t) => t.alap).map((t) => [t.alap, t])), [tovekDb]);
+  const hely = (t) => {
+    const o = felul[t.id];
+    const v = o ? { ...t, x: o.x ?? t.x, y: o.y ?? t.y, rejtett: o.rejtett, noveny: o.noveny || null } : t;
+    return huzPoz?.id === t.id ? { ...v, x: huzPoz.x, y: huzPoz.y } : v;
+  };
+  const cTovek = C_TOVEK.map(hely).filter((t) => !t.rejtett);
+  const cFak = C_FAK.map(hely).filter((t) => !t.rejtett);
+  const egyeb = EGYEB_TOVEK.map(hely).filter((t) => !t.rejtett);
+  const ujTovek = tovekDb.filter((t) => !t.alap && !t.rejtett).map((t) => (huzPoz?.id === t.id ? { ...t, x: huzPoz.x, y: huzPoz.y } : t));
+  const minden = [...AGYASOK.map((a) => ({ id: a.id, nev: a.nev, leiras: a.leiras })), ...agyasokDb.map((b) => ({ id: b.betu, nev: b.nev, leiras: b.leiras || 'Saját rajzolású ágyás a Tervezőből.' }))];
+
+  const telek = (e) => { const [lx, ly] = toLocal(e); return [lx, H - ly]; };
+  const agyasNal = (x, y) => {
+    for (const b of agyasokDb) if (pontBent([x, y], b.pontok)) return b.betu;
+    for (const [k, el] of utak.current) {
+      try { if (el.isPointInFill(new DOMPoint(x, y))) return k.split(':')[0]; } catch { /* régi böngésző */ }
+    }
+    return null;
+  };
+  const kerek = (v) => Math.round(v * 100) / 100;
 
   const zona = useMemo(() => {
     const m = {};
@@ -30,22 +66,35 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     if (ref.startsWith('nev:')) { const n = ref.slice(4).toLowerCase(); const p = novenyek.find((x) => (x.magyar || '').toLowerCase() === n); return p ? [p] : null; }
     return zona[ref] || null;
   };
-  const megy = (id) => { setAgyas(id); setVb(id ? agyasKeret(id) : TELJES); };
+  const megy = (id) => { setAgyas(id); setVb(id ? agyasKeret(id, agyasokDb) : TELJES); };
 
   const toLocal = (e) => {
     const r = svg.current.getBoundingClientRect();
     return [vb[0] + ((e.clientX - r.left) / r.width) * vb[2], vb[1] + ((e.clientY - r.top) / r.height) * vb[3]];
   };
-  const zoom = (k, c) => {
-    const [x, y, w, h] = vb; const cx = c ? c[0] : x + w / 2, cy = c ? c[1] : y + h / 2;
+  const zoomV = ([x, y, w, h], k, c) => {
+    const cx = c ? c[0] : x + w / 2, cy = c ? c[1] : y + h / 2;
     const nw = Math.min(Math.max(w * k, 2.5), 40), nh = nw * (h / w);
-    setVb([cx - (cx - x) * (nw / w), cy - (cy - y) * (nh / h), nw, nh]);
+    return [cx - (cx - x) * (nw / w), cy - (cy - y) * (nh / h), nw, nh];
   };
+  const zoom = (k, c) => setVb((v) => zoomV(v, k, c));
   const onWheel = (e) => { e.preventDefault?.(); zoom(e.deltaY > 0 ? 1.12 : 0.89, toLocal(e)); };
+  const megszakit = () => { huz.current = null; rajz.current = null; drag.current = null; setHuzPoz(null); };
   const onDown = (e) => {
     pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pointers.current.size === 1) drag.current = { x: e.clientX, y: e.clientY, vb };
-    else drag.current = null;
+    if (pointers.current.size > 1) { megszakit(); return; }
+    try { svg.current.setPointerCapture(e.pointerId); } catch { /* */ }
+    if (szerk?.eszkoz === 'rajz') { const p = telek(e); rajz.current = { start: p, last: null, x: e.clientX, y: e.clientY }; return; }
+    drag.current = { x: e.clientX, y: e.clientY, vb };
+  };
+  const toLe = (t) => (e) => {
+    if (!szerk || szerk.eszkoz !== 'valaszt') return;
+    e.stopPropagation();
+    pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pointers.current.size > 1) { megszakit(); return; }
+    try { svg.current.setPointerCapture(e.pointerId); } catch { /* */ }
+    const [px, py] = telek(e);
+    huz.current = { t, dx: t.x - px, dy: t.y - py, x: e.clientX, y: e.clientY, moved: false, pos: null };
   };
   const onMove = (e) => {
     if (!pointers.current.has(e.pointerId)) return;
@@ -55,7 +104,30 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
       const now = [...pointers.current.values()];
       const d0 = Math.hypot(prev[0][0] - prev[1][0], prev[0][1] - prev[1][1]);
       const d1 = Math.hypot(now[0][0] - now[1][0], now[0][1] - now[1][1]);
-      if (d0 > 0) zoom(d0 / d1, toLocal({ clientX: (now[0][0] + now[1][0]) / 2, clientY: (now[0][1] + now[1][1]) / 2 }));
+      const r = svg.current.getBoundingClientRect();
+      const m0 = [(prev[0][0] + prev[1][0]) / 2, (prev[0][1] + prev[1][1]) / 2], m1 = [(now[0][0] + now[1][0]) / 2, (now[0][1] + now[1][1]) / 2];
+      const c = toLocal({ clientX: m1[0], clientY: m1[1] });
+      setVb((v) => {
+        const z = d0 > 0 && d1 > 0 ? zoomV(v, d0 / d1, c) : v;
+        return [z[0] - ((m1[0] - m0[0]) / r.width) * z[2], z[1] - ((m1[1] - m0[1]) / r.height) * z[3], z[2], z[3]];
+      });
+      return;
+    }
+    if (huz.current) {
+      const h = huz.current;
+      if (!h.moved && Math.hypot(e.clientX - h.x, e.clientY - h.y) < 5) return;
+      h.moved = true;
+      const [px, py] = telek(e);
+      h.pos = { id: h.t.id, x: kerek(px + h.dx), y: kerek(py + h.dy) };
+      setHuzPoz(h.pos);
+      return;
+    }
+    if (rajz.current) {
+      const R = rajz.current;
+      if (!R.moved && Math.hypot(e.clientX - R.x, e.clientY - R.y) < 6) return;
+      if (!R.moved) { R.moved = true; szerk.onPont([kerek(R.start[0]), kerek(R.start[1])], true); R.last = R.start; }
+      const p = telek(e);
+      if (Math.hypot(p[0] - R.last[0], p[1] - R.last[1]) > 0.2) { szerk.onPont([kerek(p[0]), kerek(p[1])], true); R.last = p; }
       return;
     }
     if (!drag.current) return;
@@ -63,15 +135,40 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     const dx = ((e.clientX - drag.current.x) / r.width) * vb[2], dy = ((e.clientY - drag.current.y) / r.height) * vb[3];
     if (Math.abs(dx) + Math.abs(dy) > 0.02) { drag.current.moved = true; const o = drag.current.vb; setVb([o[0] - dx, o[1] - dy, o[2], o[3]]); }
   };
-  const onUp = (e) => { pointers.current.delete(e.pointerId); };
+  const onUp = (e) => {
+    const egy = pointers.current.size === 1;
+    pointers.current.delete(e.pointerId);
+    if (!egy) return;
+    if (huz.current) {
+      const h = huz.current; huz.current = null;
+      if (h.moved && h.pos) { szerk.onToHuz(h.t, h.pos.x, h.pos.y, agyasNal(h.pos.x, h.pos.y)); setHuzPoz(null); }
+      else szerk.onToValaszt(h.t);
+      return;
+    }
+    if (rajz.current) {
+      const R = rajz.current; rajz.current = null;
+      if (!R.moved) szerk.onPont([kerek(R.start[0]), kerek(R.start[1])], false);
+      else szerk.onPont(null, false); // vonás vége
+      return;
+    }
+    if (szerk && drag.current && !drag.current.moved && e.type === 'pointerup') {
+      const [x, y] = telek(e); szerk.onKoppint(kerek(x), kerek(y), agyasNal(x, y));
+    }
+    drag.current = null;
+  };
+  const onDrop = (e) => {
+    if (!szerk) return; e.preventDefault();
+    const id = e.dataTransfer.getData('text/plain'); if (!id) return;
+    const [x, y] = telek(e); szerk.onLerak(kerek(x), kerek(y), id, agyasNal(x, y));
+  };
 
   const viragzik = (lista) => lista?.some((p) => p.honapok?.includes(honap));
   const szinFor = (ref, z) => {
     const zs = z === 'magas' ? 'var(--high)' : z === 'kozep' ? 'var(--mid)' : 'var(--low)';
     if (reteg === 'magassag') return zs;
-    const l = keres(ref); return l?.find((p) => p.szin)?.szin || zs;
+    const l = Array.isArray(ref) ? ref : keres(ref); return l?.find((p) => p.szin)?.szin || zs;
   };
-  const klik = (fn) => (e) => { if (drag.current?.moved) return; e.stopPropagation(); fn(); };
+  const klik = (fn) => (szerk ? undefined : (e) => { if (drag.current?.moved) return; e.stopPropagation(); fn(); });
   const reszlet = vb[2] < 16;
   const k = Math.max(vb[2] / TELJES[2], 0.3);
   const sw = (x) => x * k;
@@ -81,8 +178,8 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     <div className="terkep">
       <div className="terkep-fej">
         <div>
-          <div className="h">{agyas ? `${agyas} – ${AGYASOK.find((a) => a.id === agyas).nev}` : 'A teljes kert'}</div>
-          <div className="hs">{agyas ? AGYASOK.find((a) => a.id === agyas).leiras : 'Környe, Bajcsy-Zsilinszky u. 18. · 20 × 35 m · koppints egy ágyásra'}</div>
+          <div className="h">{szerk ? 'Tervező' : agyas ? `${agyas} – ${minden.find((a) => a.id === agyas)?.nev || ''}` : 'A teljes kert'}</div>
+          <div className="hs">{szerk ? szerk.sugo : agyas ? minden.find((a) => a.id === agyas)?.leiras : 'Környe, Bajcsy-Zsilinszky u. 18. · 20 × 35 m · koppints egy ágyásra'}</div>
         </div>
         <div className="chips">
           {[['virag', 'Virágszín'], ['magassag', 'Magasság'], ['nap', 'Nap/árnyék']].map(([k, n]) => (
@@ -94,8 +191,8 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
 
       <div className="vaszon">
         <svg ref={svg} viewBox={vb.join(' ')} preserveAspectRatio="xMidYMid meet"
-          onWheel={onWheel} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onUp}
->
+          onWheel={onWheel} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+          onDragOver={(e) => szerk && e.preventDefault()} onDrop={onDrop} className={szerk ? 'szerk-' + szerk.eszkoz : ''}>
           <defs>
             <filter id="ceruza" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="0.07" /></filter>
             <filter id="akvarell" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="3" seed="9" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="0.32" result="d" /><feGaussianBlur in="d" stdDeviation="0.035" /></filter>
@@ -126,7 +223,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
               <g key={a.id} className={'agyas' + (agyas === a.id ? ' akt' : '')} onClick={klik(() => megy(a.id))}>
                 {[a.ut, ...(a.fulek || [])].map((d, i) => (
                   <g key={i}>
-                    <path d={d} fill="var(--acc2)" fillOpacity={agyas === a.id ? 0.3 : 0.45} filter="url(#akvarell)" />
+                    <path ref={(el) => { if (el) utak.current.set(a.id + ':' + i, el); }} d={d} fill="var(--acc2)" fillOpacity={agyas === a.id ? 0.3 : 0.45} filter="url(#akvarell)" />
                     <path d={d} fill="none" stroke="var(--ink)" strokeWidth={sw(.07)} filter="url(#ceruza)" />
                   </g>
                 ))}
@@ -136,6 +233,13 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
                     <path d={d} fill="none" stroke="var(--ink)" strokeWidth={sw(.11)} filter="url(#ceruza)" />
                   </g>
                 ))}
+              </g>
+            ))}
+
+            {agyasokDb.map((b) => (
+              <g key={b.id} className={'agyas' + (agyas === b.betu ? ' akt' : '')} onClick={klik(() => megy(b.betu))}>
+                <path d={sajatUt(b)} fill="var(--acc2)" fillOpacity={agyas === b.betu ? 0.3 : 0.45} filter="url(#akvarell)" />
+                <path d={sajatUt(b)} fill="none" stroke="var(--ink)" strokeWidth={sw(.07)} filter="url(#ceruza)" />
               </g>
             ))}
 
@@ -157,9 +261,9 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <g transform={`translate(${MADARETETO.x} ${MADARETETO.y})`}><path d="M-.22 -.2 L.22 -.2 L0 .22 Z" fill="var(--high)" stroke="var(--ink)" strokeWidth=".03" /></g>
 
             {/* A és B ágyás rajzról átvett tövei */}
-            {EGYEB_TOVEK.map((t) => (
-              <g key={t.id} opacity={agyas && agyas !== t.agyas ? 0.6 : 1}>
-                <circle cx={t.x} cy={t.y} r={t.r + 0.02} fill={t.agyas === 'B' ? (/lev|T|Ar/.test(t.kod) ? 'var(--mid)' : 'var(--low)') : t.nagy ? 'var(--high)' : /^P/.test(t.kod) ? 'var(--high)' : /^K/.test(t.kod) ? 'var(--mid)' : 'var(--low)'} filter="url(#akvarell)" />
+            {egyeb.map((t) => (
+              <g key={t.id} className={szerk || t.noveny ? 'to' : ''} opacity={agyas && agyas !== t.agyas ? 0.6 : 1} onPointerDown={toLe(t)} onClick={t.noveny ? klik(() => onNoveny(novById[t.noveny])) : undefined}>
+                <circle cx={t.x} cy={t.y} r={t.r + 0.02} fill={t.noveny ? szinFor([novById[t.noveny]].filter(Boolean), novById[t.noveny]?.zona) : t.agyas === 'B' ? (/lev|T|Ar/.test(t.kod) ? 'var(--mid)' : 'var(--low)') : t.nagy ? 'var(--high)' : /^P/.test(t.kod) ? 'var(--high)' : /^K/.test(t.kod) ? 'var(--mid)' : 'var(--low)'} filter="url(#akvarell)" />
                 <circle cx={t.x} cy={t.y} r={t.r} fill="none" stroke="var(--ink)" strokeWidth={t.nagy ? sw(.04) : 0.022} />
               </g>
             ))}
@@ -167,23 +271,51 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <path d={PAD_A} fill="none" stroke="var(--soft)" strokeWidth=".03" strokeDasharray=".1 .06" />
 
             {/* C ágyás tövei */}
-            {C_FAK.map((t) => (
-              <g key={t.id} className="to" onClick={klik(() => onNoveny(keres(t.kod)?.[0]))}>
+            {cFak.map((t) => (
+              <g key={t.id} className="to" onPointerDown={toLe(t)} onClick={klik(() => onNoveny(t.noveny ? novById[t.noveny] : keres(t.kod)?.[0]))}>
                 <circle cx={t.x} cy={t.y} r={t.r} fill="var(--acc2)" fillOpacity=".45" filter="url(#akvarell)" />
                 <circle cx={t.x} cy={t.y} r={t.r} fill="none" stroke="var(--ink)" strokeWidth=".035" strokeDasharray=".08 .06" />
               </g>
             ))}
-            {C_TOVEK.map((t) => {
-              const l = keres(t.ref); const z = zonaKod(t.kod); const r = z === 'magas' ? 0.12 : z === 'kozep' ? 0.1 : 0.09;
+            {cTovek.map((t) => {
+              const l = t.noveny ? [novById[t.noveny]].filter(Boolean) : keres(t.ref); const z = zonaKod(t.kod); const r = z === 'magas' ? 0.12 : z === 'kozep' ? 0.1 : 0.09;
               const ki = kivalasztott && l?.some((p) => p.id === kivalasztott.id);
               const halvany = reteg === 'virag' && !viragzik(l);
               return (
-                <g key={t.id} className="to" onClick={klik(() => onNoveny(l?.[0]))} opacity={halvany ? 0.35 : 1}>
-                  <circle cx={t.x} cy={t.y} r={r + 0.03} fill={szinFor(t.ref, z)} filter="url(#akvarell)" />
+                <g key={t.id} className="to" onPointerDown={toLe(t)} onClick={klik(() => onNoveny(l?.[0]))} opacity={halvany ? 0.35 : 1}>
+                  <circle cx={t.x} cy={t.y} r={r + 0.03} fill={szinFor(l || t.ref, z)} filter="url(#akvarell)" />
                   <circle cx={t.x} cy={t.y} r={r} fill="none" stroke="var(--ink)" strokeWidth={ki ? 0.06 : 0.028} />
                 </g>
               );
             })}
+
+            {/* a Tervezőben ültetett tövek */}
+            {ujTovek.map((t) => {
+              const p = novById[t.noveny]; const z = p?.zona; const r = z === 'magas' || z === 'fa' ? 0.14 : z === 'kozep' ? 0.11 : 0.09;
+              const ki = kivalasztott && p && p.id === kivalasztott.id;
+              const halvany = reteg === 'virag' && p && !p.honapok?.includes(honap);
+              return (
+                <g key={t.id} className="to" onPointerDown={toLe(t)} onClick={klik(() => p && onNoveny(p))} opacity={halvany ? 0.35 : 1}>
+                  <circle cx={t.x} cy={t.y} r={r + 0.03} fill={reteg === 'magassag' ? zonaSzin(z) : p?.szin || zonaSzin(z)} filter="url(#akvarell)" />
+                  <circle cx={t.x} cy={t.y} r={r} fill="none" stroke="var(--ink)" strokeWidth={ki ? 0.06 : 0.028} />
+                </g>
+              );
+            })}
+
+            {/* kijelölt tő */}
+            {szerk?.kijelolt && (() => {
+              const t = [...cTovek, ...cFak, ...egyeb, ...ujTovek].find((x) => x.id === szerk.kijelolt); if (!t) return null;
+              return <circle cx={t.x} cy={t.y} r={(t.r || 0.12) + 0.12} fill="none" stroke="var(--acc)" strokeWidth={sw(.06)} strokeDasharray={`${sw(.12)} ${sw(.07)}`} pointerEvents="none" />;
+            })()}
+
+            {/* rajzolás alatt álló ágyás */}
+            {szerk?.vazlat?.length > 0 && (
+              <g pointerEvents="none">
+                {szerk.vazlat.length >= 3 && <path d={szerk.sima ? simaZart(szerk.vazlat, 0.5) : 'M' + szerk.vazlat.map((p) => p.join(' ')).join(' L') + ' Z'} fill="var(--acc2)" fillOpacity=".3" stroke="var(--acc)" strokeWidth={sw(.06)} strokeDasharray={`${sw(.2)} ${sw(.1)}`} />}
+                <polyline points={szerk.vazlat.map((p) => p.join(',')).join(' ')} fill="none" stroke="var(--ink)" strokeWidth={sw(.04)} />
+                {szerk.vazlat.length < 40 && szerk.vazlat.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={sw(.1)} fill={i === 0 ? 'var(--acc)' : 'var(--paper)'} stroke="var(--ink)" strokeWidth={sw(.03)} />)}
+              </g>
+            )}
           </g>
 
           {/* feliratok (nem tükrözve) */}
@@ -195,12 +327,15 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           <text x="4.2" y={ty(18.2)} className="t-kicsi" style={fs(.75)}>kocsibeálló</text>
           <text x="7.3" y={ty(12.5)} className="t-kicsi" style={fs(.6)} transform={`rotate(-90 7.3 ${ty(12.5)})`}>járda</text>
           {!reszlet && <text x="10" y={ty(30.5)} className="t-kicsi" style={fs(.75)}>hátsó kert</text>}
+          {agyasokDb.filter((b) => b.betu !== agyas).map((b) => { const [cx, cy] = kozeppont(b.pontok); return (
+            <text key={b.id} style={fs(1.8)} x={cx} y={ty(cy) + 0.5} className="t-agyas" onClick={klik(() => megy(b.betu))} pointerEvents={szerk ? 'none' : undefined}>{b.betu}</text>); })}
           {AGYASOK.filter((a) => a.id !== agyas).map((a) => (
-            <text key={a.id} style={fs(1.8)} x={a.cimke[0]} y={ty(a.cimke[1])} className="t-agyas" onClick={klik(() => megy(a.id))}>{a.id}</text>
+            <text key={a.id} style={fs(1.8)} x={a.cimke[0]} y={ty(a.cimke[1])} className="t-agyas" onClick={klik(() => megy(a.id))} pointerEvents={szerk ? 'none' : undefined}>{a.id}</text>
           ))}
-          {reszlet && C_TOVEK.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.05} className="t-kod" pointerEvents="none">{t.kod}</text>)}
-          {reszlet && EGYEB_TOVEK.filter((t) => t.kod).map((t) => <text key={t.id} x={t.x} y={ty(t.y) + (t.nagy ? 0.06 : 0.04)} className="t-kod" style={t.nagy || t.agyas === 'B' ? { fontSize: Math.min(t.r * 0.55, 0.2) } : { fontSize: 0.09 }} pointerEvents="none">{t.kod}</text>)}
-          {reszlet && C_FAK.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.1} className="t-kod t-fa" pointerEvents="none">{t.kod}</text>)}
+          {reszlet && cTovek.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.05} className="t-kod" pointerEvents="none">{t.kod}</text>)}
+          {reszlet && ujTovek.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.05} className="t-kod" pointerEvents="none">{rovid(novById[t.noveny])}</text>)}
+          {reszlet && egyeb.filter((t) => t.kod).map((t) => <text key={t.id} x={t.x} y={ty(t.y) + (t.nagy ? 0.06 : 0.04)} className="t-kod" style={t.nagy || t.agyas === 'B' ? { fontSize: Math.min(t.r * 0.55, 0.2) } : { fontSize: 0.09 }} pointerEvents="none">{t.kod}</text>)}
+          {reszlet && cFak.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.1} className="t-kod t-fa" pointerEvents="none">{t.kod}</text>)}
           {reszlet && <text x={19.1} y={ty(1.6) + 0.1} className="t-kicsi" style={fs(.5)}>vízóra</text>}
           {reszlet && <text x={CSOBOGO.x} y={ty(CSOBOGO.y) - 0.6} className="t-kicsi" style={fs(.75)}>csobogó</text>}
           {reszlet && <text x={MADARETETO.x} y={ty(MADARETETO.y) + 0.5} className="t-kicsi" style={fs(.6)}>madáretető</text>}
@@ -215,6 +350,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           <button onClick={() => zoom(0.8)} aria-label="Nagyítás">+</button>
           <button onClick={() => zoom(1.25)} aria-label="Kicsinyítés">−</button>
           {agyas || vb !== TELJES ? <button className="vissza" onClick={() => megy(null)}>Teljes kert</button> : null}
+          {szerk && minden.map((a) => <button key={a.id} className="vissza ugro" onClick={() => megy(a.id)}>{a.id}</button>)}
         </div>
       </div>
 
