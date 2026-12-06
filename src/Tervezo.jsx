@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
 import { elemMent, elemTorol } from './adat.js';
-import { ALAP_AGYASOK, C_TOVEK, C_FAK, EGYEB_TOVEK, alapKod, egyszerusit, toNovenyei } from './kert.js';
+import { AGYASOK, ALAP_AGYASOK, C_TOVEK, C_FAK, EGYEB_TOVEK, alapKod, egyszerusit, toNovenyei, utbolPontok } from './kert.js';
 
 const ESZKOZOK = [
   ['valaszt', 'Kijelölés, húzás', 'Koppints egy tőre a kijelöléshez, vagy húzd át máshová. Két ujjal nagyíts és mozgasd a térképet.'],
   ['ultet', 'Ültetés', 'Válassz növényt a listából, majd koppints a térképre, ahová kerüljön. Gépen a listából egérrel is ráhúzhatod.'],
-  ['rajz', 'Új ágyás', 'Koppints a sarokpontokra, vagy húzd végig ujjal / Pencillel a körvonalat. Két ujjal közben is mozgathatod a térképet.'],
+  ['rajz', 'Ágyások', 'Új ágyás: koppints a sarokpontokra, vagy húzd végig ujjal / Pencillel a körvonalat. Lent bármelyik ágyás formáját pontonként igazíthatod.'],
 ];
 const BETUK = 'DEFGHIJKLMNOPQRSTUVWXYZ';
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -20,6 +20,7 @@ export default function Tervezo({ novenyek, setNovenyek, tovekDb, setTovekDb, ag
   const vonas = useRef(null); // folyamatban lévő szabadkézi vonás kezdőindexe
   const [sima, setSima] = useState(true);
   const [ujAgyas, setUjAgyas] = useState(null); // { nev } a mentés előtt
+  const [igazit, setIgazit] = useState(null); // { betu, pontok, sima, kiv, elott }
   const [q, setQ] = useState('');
   const [csakHelyNelkul, setCsakHelyNelkul] = useState(true);
   const [vissza, setVissza] = useState([]);
@@ -56,7 +57,7 @@ export default function Tervezo({ novenyek, setNovenyek, tovekDb, setTovekDb, ag
       .filter((p) => !s || (p.magyar || '').toLowerCase().includes(s) || (p.latin || '').toLowerCase().includes(s))
       .sort((a, b) => (a.magyar || a.latin || '').localeCompare(b.magyar || b.latin || '', 'hu'));
   }, [novenyek, q, csakHelyNelkul, helyNelkul, varo]);
-  const agyasBetuk = [...ALAP_AGYASOK, ...agyasokDb.map((b) => b.betu)];
+  const agyasBetuk = [...ALAP_AGYASOK, ...agyasokDb.filter((b) => !b.felulir).map((b) => b.betu)];
 
   // --- tövek ---------------------------------------------------------------------
   const toLepes = (t0, valtozas) => {
@@ -115,14 +116,42 @@ export default function Tervezo({ novenyek, setNovenyek, tovekDb, setTovekDb, ag
   };
   const agyasAtnevez = (b, nev) => vegrehajt([{ tipus: 'agyas', id: b.id, elott: b, uj: { ...b, nev } }]);
 
-  const valt = (e) => { setEszkoz(e); setKijelolt(null); if (e !== 'ultet') setVaro(null); };
+  // --- ágyás formájának igazítása ---------------------------------------------
+  const igazitKezd = (betu) => {
+    const b = agyasokDb.find((x) => x.betu === betu);
+    if (b) { setIgazit({ betu, pontok: b.pontok.map((p) => [...p]), sima: b.sima, kiv: null, elott: b }); return; }
+    const a = AGYASOK.find((x) => x.id === betu);
+    setIgazit({ betu, pontok: utbolPontok(a.ut), sima: false, kiv: null, elott: null, alap: true });
+  };
+  const fogasHuz = (i, x, y) => setIgazit((g) => ({ ...g, kiv: i, pontok: g.pontok.map((p, j) => (j === i ? [x, y] : p)) }));
+  const pontBeszur = () => setIgazit((g) => {
+    const i = g.kiv ?? g.pontok.length - 1; const a = g.pontok[i], b = g.pontok[(i + 1) % g.pontok.length];
+    const uj = [Math.round(((a[0] + b[0]) / 2) * 100) / 100, Math.round(((a[1] + b[1]) / 2) * 100) / 100];
+    return { ...g, pontok: [...g.pontok.slice(0, i + 1), uj, ...g.pontok.slice(i + 1)], kiv: i + 1 };
+  });
+  const pontTorol = () => setIgazit((g) => (g.kiv == null || g.pontok.length <= 3 ? g : { ...g, pontok: g.pontok.filter((_, j) => j !== g.kiv), kiv: null }));
+  const igazitMent = () => {
+    const e = igazit.elott;
+    const uj = e ? { ...e, pontok: igazit.pontok, sima: igazit.sima }
+      : { id: 'agyas-' + igazit.betu, betu: igazit.betu, nev: AGYASOK.find((x) => x.id === igazit.betu).nev, pontok: igazit.pontok, sima: igazit.sima, felulir: true };
+    vegrehajt([{ tipus: 'agyas', id: uj.id, elott: e, uj }]);
+    setIgazit(null);
+  };
+  const eredetiVissza = (b) => {
+    if (!window.confirm(`Visszaállítod a(z) ${b.betu} ágyás eredeti, rajz szerinti formáját?`)) return;
+    vegrehajt([{ tipus: 'agyas', id: b.id, elott: b, uj: null }]);
+  };
+
+  const valt = (e) => { setEszkoz(e); setKijelolt(null); setIgazit(null); if (e !== 'ultet') setVaro(null); };
   const szerk = {
-    eszkoz, kijelolt: kijelolt?.id, vazlat, sima,
-    sugo: ESZKOZOK.find((x) => x[0] === eszkoz)[2],
+    eszkoz: igazit ? 'igazit' : eszkoz, kijelolt: kijelolt?.id, vazlat, sima, igazit,
+    sugo: igazit ? 'Húzd a pontokat a helyükre. Koppints egy pontra, hogy kijelöld (törléshez vagy utána új pont beszúrásához).' : ESZKOZOK.find((x) => x[0] === eszkoz)[2],
+    onFogasHuz: fogasHuz,
+    onFogasValaszt: (i) => setIgazit((g) => ({ ...g, kiv: g.kiv === i ? null : i })),
     onToValaszt: (t) => setKijelolt(t),
     onToHuz,
     onPont,
-    onKoppint: (x, y, agyas) => { if (eszkoz === 'ultet' && varo) ultet(varo, x, y, agyas); else setKijelolt(null); },
+    onKoppint: (x, y, agyas) => { if (igazit) setIgazit((g) => ({ ...g, kiv: null })); else if (eszkoz === 'ultet' && varo) ultet(varo, x, y, agyas); else setKijelolt(null); },
     onLerak: (x, y, pid, agyas) => ultet(pid, x, y, agyas),
   };
   const varoNoveny = novenyek.find((p) => p.id === varo);
@@ -179,8 +208,22 @@ export default function Tervezo({ novenyek, setNovenyek, tovekDb, setTovekDb, ag
           </div>
         )}
 
-        {eszkoz === 'rajz' && (
+        {eszkoz === 'rajz' && igazit && (
           <div className="tv-blokk">
+            <div className="tv-cim">{igazit.betu} ágyás formája · {igazit.pontok.length} pont</div>
+            <label className="tv-pipa"><input type="checkbox" checked={igazit.sima} onChange={(e) => setIgazit({ ...igazit, sima: e.target.checked })} /> lekerekített, ívelt forma</label>
+            <div className="tv-sor">
+              <button className="masod-gomb" onClick={pontBeszur}>+ Pont</button>
+              <button className="masod-gomb" disabled={igazit.kiv == null || igazit.pontok.length <= 3} onClick={pontTorol}>− Kijelölt pont</button>
+            </div>
+            <div className="small">Az új pont a kijelölt után kerül be (ha nincs kijelölt, a végére).</div>
+            <div className="tv-sor"><button className="masod-gomb" onClick={() => setIgazit(null)}>Mégse</button><button className="fo-gomb" onClick={igazitMent}>Forma mentése</button></div>
+          </div>
+        )}
+
+        {eszkoz === 'rajz' && !igazit && (
+          <div className="tv-blokk">
+            <div className="tv-cim">Új ágyás</div>
             {!ujAgyas ? (<>
               <div className="small">{vazlat.length ? `${vazlat.length} pont` : 'Kezdd el a körvonalat a térképen.'}</div>
               <label className="tv-pipa"><input type="checkbox" checked={sima} onChange={(e) => setSima(e.target.checked)} /> lekerekített, ívelt forma</label>
@@ -194,18 +237,23 @@ export default function Tervezo({ novenyek, setNovenyek, tovekDb, setTovekDb, ag
               <label className="tv-mezo">Neve<input autoFocus value={ujAgyas.nev} placeholder="pl. Pillangós ágyás" onChange={(e) => setUjAgyas({ ...ujAgyas, nev: e.target.value })} /></label>
               <div className="tv-sor"><button className="masod-gomb" onClick={() => setUjAgyas(null)}>Vissza</button><button className="fo-gomb" onClick={agyasMent}>Ágyás mentése</button></div>
             </>)}
-            {agyasokDb.length > 0 && (
-              <div className="tv-agyasok">
-                <div className="tv-cim">Saját ágyások</div>
-                {agyasokDb.map((b) => (
-                  <div key={b.id} className="tv-agyas">
-                    <b>{b.betu}</b>
-                    <input defaultValue={b.nev} onBlur={(e) => e.target.value.trim() && e.target.value !== b.nev && agyasAtnevez(b, e.target.value.trim())} />
-                    <button className="masod-gomb" onClick={() => agyasTorol(b)} aria-label="Törlés">×</button>
-                  </div>
-                ))}
-              </div>
-            )}
+            <div className="tv-agyasok">
+              <div className="tv-cim">Ágyások formája</div>
+              {AGYASOK.map((a) => { const o = agyasokDb.find((b) => b.felulir && b.betu === a.id); return (
+                <div key={a.id} className="tv-agyas">
+                  <b>{a.id}</b><span className="tv-agyas-nev">{a.nev}{o ? ' · módosítva' : ''}</span>
+                  <button className="masod-gomb" onClick={() => igazitKezd(a.id)}>Forma</button>
+                  {o && <button className="masod-gomb" onClick={() => eredetiVissza(o)} aria-label="Eredeti forma vissza" title="Eredeti forma vissza">↺</button>}
+                </div>); })}
+              {agyasokDb.filter((b) => !b.felulir).map((b) => (
+                <div key={b.id} className="tv-agyas">
+                  <b>{b.betu}</b>
+                  <input defaultValue={b.nev} onBlur={(e) => e.target.value.trim() && e.target.value !== b.nev && agyasAtnevez(b, e.target.value.trim())} />
+                  <button className="masod-gomb" onClick={() => igazitKezd(b.betu)}>Forma</button>
+                  <button className="masod-gomb" onClick={() => agyasTorol(b)} aria-label="Törlés">×</button>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </aside>

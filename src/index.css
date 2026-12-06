@@ -165,3 +165,5 @@ svg.szerk-ultet{ cursor:copy; }
   .eszkoztar{ width:auto; border-left:0; border-top:1px solid rgba(0,0,0,.07); max-height:44vh; padding:10px; }
   .zoomgomb .ugro{ display:none; }
 }
+.tv-agyas-nev{ flex:1; font-size:13px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fogas{ cursor:grab; }

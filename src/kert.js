@@ -208,3 +208,14 @@ export function toNovenyei(t, novenyek) {
   const l = novenyek.filter((p) => p.agyas === 'C' && p.kod && alapKod(p.kod) === ref);
   return l.length ? l : null;
 }
+// egy (beépített) ágyás SVG útvonalából szerkeszthető pontsor
+export function utbolPontok(d, lepes = 0.25) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(NS, 'svg'); s.setAttribute('style', 'position:absolute;width:0;height:0;visibility:hidden');
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); s.appendChild(p); document.body.appendChild(s);
+  const L = p.getTotalLength(); const n = Math.max(12, Math.round(L / lepes)); const out = [];
+  for (let i = 0; i < n; i++) { const q = p.getPointAtLength((i / n) * L); out.push([Math.round(q.x * 100) / 100, Math.round(q.y * 100) / 100]); }
+  s.remove();
+  const m = Math.floor(out.length / 2); // zárt görbe: két félben egyszerűsítünk
+  return [...egyszerusit(out.slice(0, m + 1), 0.07).slice(0, -1), ...egyszerusit([...out.slice(m), out[0]], 0.07).slice(0, -1)];
+}
