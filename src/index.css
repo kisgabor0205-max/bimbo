@@ -178,3 +178,14 @@ svg.szerk-ultet{ cursor:copy; }
 .kerdes p{ font-size:14px; color:var(--soft); margin:6px 0 14px; }
 .kerdes-gombok{ display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
 @media (max-width: 760px){ .tv-mod{ top:-10px; margin:-10px -10px 0; } }
+.vaszon, .zoomgomb, button{ -webkit-user-select:none; user-select:none; }
+@media (max-width: 760px){
+  .tervezo .terkep{ flex:1.6; padding-bottom:4px; }
+  .tervezo .terkep-fej .h{ display:none; }
+  .tervezo .terkep-fej .hs{ font-size:12px; }
+  .tervezo .chips{ display:none; }
+  .eszkoztar{ max-height:36vh; gap:8px; }
+  .tv-mod{ flex-direction:row; align-items:center; padding:8px 10px; }
+  .tv-mod-cim{ flex:1; font-size:13px; }
+  .tv-mod-gombok button{ flex:none; padding:8px 12px; }
+}
