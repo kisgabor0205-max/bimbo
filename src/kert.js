@@ -38,9 +38,12 @@ const cX = (x) => 0.2 + (x - 240) / 195;
 const cY = (y) => 16.4 - (y - 225) / 195;
 const C = (x, y) => [cX(x), cY(y)];
 
+// Járda (kb. 1 m széles): a kocsibeállótól az A ágyás ház felőli oldala mentén, átlósan a bejárati lépcsőig,
+// onnan a ház sarka mentén előre, a Bajcsy-Zsilinszky utcai kapuig. (Ceruzás terv + helyszínrajz)
+export const JARDA = { szel: 1.0, ut: 'M7.3 16.45 L7.3 9.9 L9.4 7.7 L11.95 7.7 L11.95 0' };
+
 export const ELEMEK = {
   kavics: poly([[0, 16.45], [0, 19.7], [8.1, 19.7], [11.4, 22.7], [14.7, 22.7], [14.7, 16.45]]),
-  jardak: [poly([[11.5, 0], [12.4, 0], [12.4, 4.55], [11.5, 4.55]]), poly([[11.5, 4.55], [12.2, 4.55], [12.2, 7.8], [11.5, 7.8]])],
   terasz: poly([[9.2, 12.2], [12.2, 12.2], [12.2, 16.45], [9.2, 16.45]]),
   haz: poly([[12.2, 4.55], [20, 4.55], [20, 16.45], [12.2, 16.45]]),
   garazs: poly([[14.7, 16.45], [20, 16.45], [20, 19.7], [14.7, 19.7]]),

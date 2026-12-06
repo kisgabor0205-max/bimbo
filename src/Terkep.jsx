@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { TELEK, ELEMEK, AGYASOK, FAK, CSOBOGO, TER_B, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, EGYEB_TOVEK, LEPOKOVEK, PAD_A, alapKod, zonaKod } from './kert.js';
+import { TELEK, ELEMEK, JARDA, AGYASOK, FAK, CSOBOGO, TER_B, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, EGYEB_TOVEK, LEPOKOVEK, PAD_A, alapKod, zonaKod } from './kert.js';
 
 const H = TELEK.mely;
 const ty = (y) => H - y; // szöveg-koordináta a megfordított térképhez
@@ -110,7 +110,8 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <rect x="0" y="0" width="20" height="35" fill="var(--low)" fillOpacity=".22" filter="url(#akvarell)" />
             <rect x="0" y="0" width="20" height="35" fill="none" stroke="var(--acc)" strokeWidth={sw(.09)} strokeDasharray={`${sw(.5)} ${sw(.25)}`} filter="url(#ceruza)" />
             <path d={ELEMEK.kavics} fill="var(--side)" /><path d={ELEMEK.kavics} fill="url(#kavicsm)" />
-            {ELEMEK.jardak.map((d, i) => <path key={i} d={d} fill="var(--side)" stroke="var(--soft)" strokeWidth=".03" />)}
+            <path d={JARDA.ut} fill="none" stroke="var(--soft)" strokeWidth={JARDA.szel + 0.08} strokeLinejoin="round" filter="url(#ceruza)" />
+            <path d={JARDA.ut} fill="none" stroke="var(--side)" strokeWidth={JARDA.szel} strokeLinejoin="round" />
             <path d={ELEMEK.terasz} fill="var(--side)" stroke="var(--soft)" strokeWidth={sw(.04)} filter="url(#ceruza)" />
             <path d={ELEMEK.haz} fill="var(--mid)" fillOpacity=".55" filter="url(#akvarell)" />
             <path d={ELEMEK.haz} fill="none" stroke="var(--ink)" strokeWidth={sw(.09)} filter="url(#ceruza)" />
@@ -187,6 +188,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           <text x="17.35" y={ty(18.3)} className="t-kicsi" style={fs(.75)}>garázs</text>
           <text x="10.7" y={ty(14.4)} className="t-kicsi" style={fs(.75)}>terasz</text>
           <text x="4.2" y={ty(18.2)} className="t-kicsi" style={fs(.75)}>kocsibeálló</text>
+          <text x="7.3" y={ty(12.5)} className="t-kicsi" style={fs(.6)} transform={`rotate(-90 7.3 ${ty(12.5)})`}>járda</text>
           {!reszlet && <text x="10" y={ty(30.5)} className="t-kicsi" style={fs(.75)}>hátsó kert</text>}
           {AGYASOK.filter((a) => a.id !== agyas).map((a) => (
             <text key={a.id} style={fs(1.8)} x={a.cimke[0]} y={ty(a.cimke[1])} className="t-agyas" onClick={klik(() => megy(a.id))}>{a.id}</text>
