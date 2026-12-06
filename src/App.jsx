@@ -285,7 +285,7 @@ export default function App() {
     setNovenyek((l) => l.map((x) => (x.id === uj.id ? uj : x)));
     setKiv(uj);
   };
-  const felvesz = async (k) => {
+  const felvesz = async (k, nyit = true) => {
     const szam = Math.max(0, ...novenyek.filter((p) => (p.rovid || p.id.slice(0, 3)) === k.elotag).map((p) => +(p.id.split('-')[1] || 0))) + 1;
     const id = `${k.elotag}-${String(szam).padStart(2, '0')}`;
     const uj = { id, kod: id, rovid: k.elotag, magyar: k.magyar, latin: k.latin, viragzas: k.viragzas, honapok: k.honapok, szin: k.szin, magassag: k.magassag,
@@ -293,7 +293,8 @@ export default function App() {
       kategoria: 'kert', agyas: null, katalogusId: k.id, forras: k.forras, metszes: null, apolas: null };
     await elemMent('noveny', uj);
     setNovenyek((l) => [...l, uj]);
-    setKiv(uj);
+    if (nyit) setKiv(uj);
+    return uj;
   };
   const faMent = async (fa, v) => {
     let noveny = v.noveny || null;
@@ -371,7 +372,7 @@ export default function App() {
         {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} onAjanlo={(id, nev) => setAjanloCel({ tipus: 'agyas', id, nev })} onNyomtat={(id, nev) => setNyomtatCel({ id, nev })} />}
         {lap === 'tar' && <NovenytarOldal novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} katalogus={katalogus} />}
         {lap === 'tervezo' && (szerkeszthet
-          ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb} kertelemekDb={kertelemekDb} setKertelemekDb={setKertelemekDb}
+          ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb} kertelemekDb={kertelemekDb} setKertelemekDb={setKertelemekDb} katalogus={katalogus} onFelvesz={(k) => felvesz(k, false)}
               terkepProps={terkepProps} onNoveny={(p) => p && setKiv(p)} kilepesOr={kilepesOr} />
           : <Hamarosan cim="Tervező" szoveg="A tervezéshez szerkesztői jog kell – szólj Gábornak." />)}
         {lap === 'teendok' && <Teendok novenyek={novenyek} teendoDb={teendoDb} setTeendoDb={setTeendoDb} szerkeszthet={szerkeszthet} onNoveny={(p) => p && setKiv(p)} />}

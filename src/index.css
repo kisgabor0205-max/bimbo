@@ -302,3 +302,9 @@ svg.szerk-ultet{ cursor:copy; }
 .elem-gomb span{ font-size:16px; width:20px; text-align:center; }
 .elem-gomb.on{ border-color:var(--acc); background:color-mix(in srgb, var(--acc) 14%, transparent); }
 svg .kertelem{ cursor:grab; }
+.kereso{ display:flex; flex-direction:column; gap:6px; margin-top:4px; }
+.kereso-akt{ display:flex; align-items:center; gap:8px; justify-content:space-between; padding:6px 10px; border-radius:10px; background:color-mix(in srgb, var(--acc2) 18%, transparent); }
+.kereso-akt i{ opacity:.6; font-size:12px; margin-left:4px; }
+.kereso input{ font-size:16px; }
+.kereso-lista{ display:flex; flex-direction:column; gap:4px; max-height:300px; overflow:auto; }
+.kereso-cim{ font-size:12px; opacity:.65; margin-top:4px; }

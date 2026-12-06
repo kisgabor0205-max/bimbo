@@ -32,7 +32,41 @@ export function Kerdes({ cim, szoveg, onMent, onElvet, onMegse }) {
   );
 }
 
-export default function Tervezo({ novenyek, setNovenyek, tovekDb, setTovekDb, agyasokDb, setAgyasokDb, kertelemekDb = [], setKertelemekDb, terkepProps, onNoveny, kilepesOr }) {
+const ekezet = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// növény kiválasztása gépeléssel: előbb a saját növények, utána a katalógus (abból választva a kertbe is felveszi)
+function NovenyKereso({ novenyek, katalogus = [], ertek, alapSzoveg, onValaszt, onFelvesz }) {
+  const [q, setQ] = useState('');
+  const [dolgozik, setDolgozik] = useState(false);
+  const s = ekezet(q.trim());
+  const illik = (p) => [p.magyar, p.latin, p.kod, p.id].some((x) => ekezet(x).includes(s));
+  const sajat = s ? novenyek.filter((p) => p.kategoria === 'kert' && illik(p)).slice(0, 8) : [];
+  const latinok = new Set(novenyek.map((p) => ekezet(p.latin)));
+  const kat = s.length >= 2 ? katalogus.filter((k) => illik(k) && !latinok.has(ekezet(k.latin))).slice(0, 8) : [];
+  const akt = novenyek.find((p) => p.id === ertek);
+  const valaszt = async (p, k) => {
+    if (k) { setDolgozik(true); try { const uj = await onFelvesz(k); onValaszt(uj.id); } finally { setDolgozik(false); } }
+    else onValaszt(p?.id || null);
+    setQ('');
+  };
+  return (
+    <div className="kereso">
+      <div className="kereso-akt">{akt ? <><b>{akt.magyar || akt.latin}</b> <i>{akt.kod || akt.id}</i></> : <span className="small">{alapSzoveg}</span>}
+        {akt && <button className="masod-gomb" onClick={() => valaszt(null)}>✕</button>}</div>
+      <input type="search" value={q} placeholder="Kezdd el írni a nevét… (pl. levendula)" onChange={(e) => setQ(e.target.value)} autoComplete="off" />
+      {dolgozik && <div className="small">Felveszem a kertbe…</div>}
+      {s && (
+        <div className="kereso-lista">
+          {sajat.length > 0 && <div className="kereso-cim">A kertem</div>}
+          {sajat.map((p) => <button key={p.id} className="tv-noveny" onClick={() => valaszt(p)}><b>{p.magyar || p.latin}</b><i>{p.latin} · {p.kod || p.id}</i></button>)}
+          {kat.length > 0 && <div className="kereso-cim">Katalógusból – a kertbe is felveszi</div>}
+          {kat.map((k) => <button key={k.id} className="tv-noveny" disabled={dolgozik} onClick={() => valaszt(null, k)}><b>{k.magyar}</b><i>{k.latin}</i></button>)}
+          {!sajat.length && !kat.length && <div className="small">Nincs találat. Próbáld latin névvel vagy rövidebben.</div>}
+        </div>)}
+    </div>
+  );
+}
+
+export default function Tervezo({ katalogus, onFelvesz, novenyek, setNovenyek, tovekDb, setTovekDb, agyasokDb, setAgyasokDb, kertelemekDb = [], setKertelemekDb, terkepProps, onNoveny, kilepesOr }) {
   const [eszkoz, setEszkoz] = useState('valaszt');
   const [kijelolt, setKijelolt] = useState(null); // tő
   const [varo, setVaro] = useState(null); // ültetésre váró növény id
@@ -306,13 +340,10 @@ export default function Tervezo({ novenyek, setNovenyek, tovekDb, setTovekDb, ag
             {kijeloltNovenyei ? kijeloltNovenyei.map((p) => (
               <button key={p.id} className="tv-noveny" onClick={() => onNoveny(p)}><b>{p.magyar || p.latin}</b><i>{p.magyar ? p.latin : ''}</i></button>
             )) : <div className="small">Ehhez a tőhöz még nincs növény rendelve.</div>}
-            <label className="tv-mezo">Növény hozzárendelése
-              <select value={kt.noveny || ''} onChange={(e) => hozzarendel(e.target.value)}>
-                <option value="">{kt.uj ? '– válassz –' : 'a rajz kódja szerint'}</option>
-                {novenyek.filter((p) => p.kategoria === 'kert').sort((a, b) => (a.magyar || a.latin || '').localeCompare(b.magyar || b.latin || '', 'hu'))
-                  .map((p) => <option key={p.id} value={p.id}>{p.magyar || p.latin}{` (${p.kod || p.id})`}</option>)}
-              </select>
-            </label>
+            <div className="tv-mezo">Növény hozzárendelése
+              <NovenyKereso key={kt.id} novenyek={novenyek} katalogus={katalogus} ertek={kt.noveny} alapSzoveg={kt.uj ? 'Még nincs kiválasztva.' : kt.kod ? `A rajz kódja szerint (${kt.kod})` : 'Még nincs kiválasztva.'}
+                onValaszt={(id) => hozzarendel(id)} onFelvesz={onFelvesz} />
+            </div>
             <div className="small">Áthelyezéshez fogd meg és húzd a térképen.</div>
             <button className="masod-gomb torles" onClick={torol}>Tő törlése</button>
           </div>
