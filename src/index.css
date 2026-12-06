@@ -1,0 +1,102 @@
+*{ box-sizing:border-box; }
+html,body,#root{ margin:0; height:100%; }
+body{ font-family:'Nunito',sans-serif; color:var(--ink); background:var(--bg); -webkit-tap-highlight-color:transparent; }
+button{ font:inherit; color:inherit; cursor:pointer; }
+.hand{ font-family:var(--hand); }
+
+.app{ display:flex; height:100%; }
+.oldal{ width:220px; flex:none; background:var(--side); padding:18px 14px; display:flex; flex-direction:column; gap:6px; position:relative; }
+.brand{ display:flex; gap:8px; align-items:center; margin-bottom:18px; }
+.brand svg{ flex:none; }
+.appnev{ font-family:var(--head); font-size:21px; font-weight:600; line-height:1.05; }
+.appal{ font-family:var(--hand); font-size:16px; color:var(--soft); line-height:1.1; }
+.menu{ display:flex; flex-direction:column; gap:4px; }
+.menu button{ text-align:left; background:none; border:0; padding:9px 12px; border-radius:10px; font-size:15px; }
+.menu button.akt{ background:var(--paper); font-weight:700; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+.pista{ margin-top:auto; display:flex; gap:8px; font-size:12.5px; background:var(--paper); padding:10px; border-radius:10px; line-height:1.35; }
+.pista svg{ flex:none; }
+.beall-gomb{ background:none; border:1px solid rgba(0,0,0,.1); border-radius:10px; padding:7px; font-size:13px; }
+.beall{ position:absolute; left:12px; right:12px; bottom:56px; background:var(--paper); border-radius:12px; padding:12px; box-shadow:0 6px 24px rgba(0,0,0,.15); font-size:13.5px; display:flex; flex-direction:column; gap:6px; z-index:5; }
+.beall-cim{ font-weight:700; margin-top:4px; }
+
+.tartalom{ flex:1; min-width:0; min-height:0; overflow:hidden; background:var(--paper); display:flex; flex-direction:column; }
+
+.terkep{ flex:1; display:flex; flex-direction:column; padding:16px 20px 12px; min-height:0; }
+.terkep-fej{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+.terkep-fej .h{ font-family:var(--head); font-size:24px; font-weight:600; }
+.terkep-fej .hs{ font-size:13px; color:var(--soft); max-width:520px; }
+.chips{ display:flex; gap:6px; }
+.chips button{ font-size:12.5px; padding:5px 11px; border-radius:14px; border:1px solid rgba(0,0,0,.12); background:none; white-space:nowrap; }
+.chips button.on{ background:var(--acc); border-color:var(--acc); color:#fff; }
+.chips button:disabled{ opacity:.45; cursor:default; }
+.vaszon{ position:relative; flex:1; min-height:300px; margin-top:8px; border-radius:14px; overflow:hidden; border:1px solid rgba(0,0,0,.06); }
+.vaszon svg{ width:100%; height:100%; display:block; touch-action:none; user-select:none; }
+.agyas{ cursor:pointer; }
+.agyas:hover path:first-child{ fill-opacity:.6; }
+.to{ cursor:pointer; }
+.t-ut{ font-family:'Nunito'; font-size:.9px; fill:var(--soft); text-anchor:middle; }
+.t-nagy{ font-family:var(--head); font-size:1.4px; fill:var(--ink); text-anchor:middle; font-weight:600; }
+.t-kicsi{ font-family:var(--hand); font-size:.75px; fill:var(--soft); text-anchor:middle; }
+.t-agyas{ font-family:var(--hand); font-size:1.8px; fill:var(--ink); text-anchor:middle; cursor:pointer; font-weight:700; }
+.t-kod{ font-family:var(--hand); font-size:.27px; fill:var(--ink); text-anchor:middle; }
+.t-fa{ font-family:var(--head); font-size:.32px; font-weight:700; }
+.zoomgomb{ position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:6px; align-items:flex-end; }
+.zoomgomb button{ width:38px; height:38px; border-radius:50%; border:1px solid rgba(0,0,0,.1); background:var(--paper); font-size:20px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.zoomgomb .vissza{ width:auto; height:auto; border-radius:14px; padding:6px 12px; font-size:13px; }
+.honapok{ display:flex; justify-content:space-between; border-top:1px solid rgba(0,0,0,.08); padding-top:8px; margin-top:8px; gap:2px; }
+.honapok button{ background:none; border:0; font-size:12.5px; color:var(--soft); padding:3px 6px; border-radius:8px; }
+.honapok button.on{ background:var(--acc); color:#fff; font-weight:700; }
+.jelmag{ display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--soft); margin-top:6px; min-height:20px; }
+.jelmag i{ display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+.jelmag .hand{ font-size:16px; }
+
+.kartya{ position:fixed; right:16px; top:16px; bottom:16px; width:340px; max-width:calc(100vw - 32px); background:var(--paper); border-radius:18px; box-shadow:0 10px 40px rgba(0,0,0,.18); padding:22px 20px; overflow:auto; z-index:10; }
+.bezar{ position:absolute; right:12px; top:10px; border:0; background:none; font-size:26px; color:var(--soft); }
+.kartya .kod{ width:42px; height:42px; border-radius:50%; background:var(--low); border:1.5px solid var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--hand); font-size:22px; margin-bottom:10px; }
+.kartya .hu{ font-family:var(--head); font-size:26px; font-weight:600; line-height:1.1; }
+.kartya .la{ font-style:italic; color:var(--soft); margin:2px 0 12px; }
+.tenyek{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:12px; }
+.tenyek div{ background:var(--bg); border-radius:10px; padding:7px 9px; font-size:13px; }
+.tenyek span{ display:block; color:var(--soft); font-size:11px; }
+.virsav{ display:grid; grid-template-columns:repeat(12,1fr); gap:2px; margin-bottom:6px; }
+.virsav div{ height:30px; background:var(--bg); border-radius:5px; display:flex; align-items:flex-end; justify-content:center; }
+.virsav div.on{ background:var(--mid); }
+.virsav span{ font-size:8.5px; color:var(--soft); padding-bottom:2px; }
+.hianyzik{ font-size:12px; color:var(--soft); }
+.blokk{ margin-top:12px; font-size:14px; line-height:1.45; }
+.blokk p{ margin:3px 0 0; white-space:pre-line; }
+.blokk ul{ margin:4px 0 0; padding-left:18px; }
+.cimke{ display:inline-flex; gap:6px; align-items:center; background:var(--mid); border-radius:12px; padding:4px 10px; font-size:12.5px; margin-top:12px; }
+
+.tar{ padding:18px 20px; display:flex; flex-direction:column; min-height:0; flex:1; }
+.tar-fej{ display:flex; gap:8px; flex-wrap:wrap; }
+.tar-fej input,.tar-fej select{ font:inherit; font-size:14px; padding:9px 12px; border-radius:10px; border:1px solid rgba(0,0,0,.12); background:var(--bg); color:var(--ink); }
+.tar-fej input{ flex:1; min-width:200px; }
+.tar-szam{ font-size:12.5px; color:var(--soft); margin:10px 2px 6px; }
+.tar-lista{ overflow:auto; min-height:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:8px; align-content:start; }
+.tar-elem{ display:flex; gap:10px; align-items:center; text-align:left; background:var(--bg); border:0; border-radius:12px; padding:10px 12px; }
+.pont{ width:34px; height:34px; border-radius:50%; flex:none; border:1.2px solid var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--hand); font-size:16px; }
+.nevek{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.nevek b{ font-size:14px; } .nevek i{ font-size:12px; color:var(--soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.hely{ font-size:12px; color:var(--soft); }
+
+.hamarosan{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px; }
+.hamarosan h2{ font-family:var(--head); font-size:30px; margin:10px 0 4px; }
+.hamarosan p{ color:var(--soft); max-width:360px; }
+.hamarosan .hand{ font-size:22px; color:var(--acc); }
+
+@media (max-width: 760px){
+  .app{ flex-direction:column-reverse; }
+  .oldal{ width:auto; flex-direction:row; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); gap:0; }
+  .brand,.pista{ display:none; }
+  .menu{ flex-direction:row; flex:1; justify-content:space-around; }
+  .menu button{ padding:8px 6px; font-size:12.5px; }
+  .beall-gomb{ border:0; font-size:0; padding:8px 6px; }
+  .beall-gomb::after{ content:'⚙'; font-size:20px; }
+  .menu button{ font-size:12px; padding:8px 3px; }
+  .beall{ left:auto; right:8px; bottom:54px; width:260px; }
+  .terkep{ padding:12px 10px 8px; }
+  .terkep-fej .h{ font-size:20px; }
+  .honapok button{ font-size:11px; padding:3px 2px; }
+  .kartya{ left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:75vh; }
+}
