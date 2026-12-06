@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { TELEK, ELEMEK, AGYASOK, FAK, CSOBOGO, C_TOVEK, C_FAK, alapKod } from './kert.js';
+import { TELEK, ELEMEK, AGYASOK, FAK, CSOBOGO, MADARETETO, KAVICS_B, C_TOVEK, C_FAK, alapKod } from './kert.js';
 
 const H = TELEK.mely;
 const ty = (y) => H - y; // szöveg-koordináta a megfordított térképhez
@@ -8,7 +8,7 @@ const HONAPBAN = ['januárban', 'februárban', 'márciusban', 'áprilisban', 'm�
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 
 function agyasKeret(id) {
-  return { A: [-0.6, 21.0, 10.2, 14.2], B: [11.6, 29.6, 9.0, 5.6], C: [-0.5, 17.6, 10.2, 4.8] }[id];
+  return { A: [-0.6, 21.0, 10.2, 14.2], B: [11.8, 30.0, 8.6, 5.2], C: [-0.5, 17.6, 10.2, 4.8] }[id];
 }
 
 export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas }) {
@@ -112,6 +112,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <path d={ELEMEK.haz} fill="none" stroke="var(--ink)" strokeWidth={sw(.09)} filter="url(#ceruza)" />
             <path d={ELEMEK.garazs} fill="var(--mid)" fillOpacity=".35" stroke="var(--ink)" strokeWidth={sw(.06)} filter="url(#ceruza)" />
 
+            <path d={KAVICS_B} fill="var(--side)" /><path d={KAVICS_B} fill="url(#kavicsm)" />
             {/* ágyások */}
             {AGYASOK.map((a) => (
               <g key={a.id} className={'agyas' + (agyas === a.id ? ' akt' : '')} onClick={klik(() => megy(a.id))}>
@@ -119,6 +120,12 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
                   <g key={i}>
                     <path d={d} fill="var(--acc2)" fillOpacity={agyas === a.id ? 0.3 : 0.45} filter="url(#akvarell)" />
                     <path d={d} fill="none" stroke="var(--ink)" strokeWidth={sw(.07)} filter="url(#ceruza)" />
+                  </g>
+                ))}
+                {(a.magasagyasok || []).map((d, i) => (
+                  <g key={'m' + i}>
+                    <path d={d} fill="var(--low)" fillOpacity=".8" />
+                    <path d={d} fill="none" stroke="var(--ink)" strokeWidth={sw(.11)} filter="url(#ceruza)" />
                   </g>
                 ))}
               </g>
@@ -135,6 +142,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
               </g>
             ))}
             <circle cx={CSOBOGO.x} cy={CSOBOGO.y} r={CSOBOGO.r} fill="#bcd8e6" stroke="#6f9db5" strokeWidth=".05" filter="url(#ceruza)" />
+            <g transform={`translate(${MADARETETO.x} ${MADARETETO.y})`}><path d="M-.22 -.2 L.22 -.2 L0 .22 Z" fill="var(--high)" stroke="var(--ink)" strokeWidth=".03" /></g>
 
             {/* C ágyás tövei */}
             {C_FAK.map((t) => (
@@ -170,6 +178,8 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           {reszlet && C_TOVEK.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.09} className="t-kod" pointerEvents="none">{t.kod}</text>)}
           {reszlet && C_FAK.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.1} className="t-kod t-fa" pointerEvents="none">{t.kod}</text>)}
           {reszlet && <text x={CSOBOGO.x} y={ty(CSOBOGO.y) - 0.6} className="t-kicsi" style={fs(.75)}>csobogó</text>}
+          {reszlet && <text x={MADARETETO.x + 0.95} y={ty(MADARETETO.y) + 0.1} className="t-kicsi" style={fs(.6)}>madáretető</text>}
+          {reszlet && FAK.filter((t) => t.id.startsWith('olaj')).map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.12} className="t-kicsi" style={fs(.7)}>olajfa</text>)}
           <g transform={`translate(21.6 ${ty(31.5)}) rotate(35)`} opacity={reszlet ? 0 : 1}>
             <path d="M0 0.9 L0 -0.9 M-0.35 -0.45 L0 -0.9 L0.35 -0.45" stroke="var(--ink)" strokeWidth=".09" fill="none" />
             <text x="0" y="-1.15" className="t-kicsi" style={fs(.75)}>É</text>
