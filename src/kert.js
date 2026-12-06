@@ -19,12 +19,23 @@ export function simaZart(pontok, t = 0.5) {
   return d + ' Z';
 }
 const f = (v) => +v.toFixed(3);
+// nyitott, sima görbe (Catmull-Rom) a megadott pontokon át – az első pontból indul, 'M' nélkül
+export function simaNyitott(p, t = 0.5) {
+  let d = '';
+  for (let i = 0; i < p.length - 1; i++) {
+    const p0 = p[Math.max(i - 1, 0)], p1 = p[i], p2 = p[i + 1], p3 = p[Math.min(i + 2, p.length - 1)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) * t / 3, p1[1] + (p2[1] - p0[1]) * t / 3];
+    const c2 = [p2[0] - (p3[0] - p1[0]) * t / 3, p2[1] - (p3[1] - p1[1]) * t / 3];
+    d += ` C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return d;
+}
 export const poly = (pts) => 'M' + pts.map((p) => `${f(p[0])} ${f(p[1])}`).join(' L') + ' Z';
 
-// A kék tollas (C) ágyásterv helyi koordinátái → telek koordináták
-// u: a kerítés mentén (8,91 m), v: a kerítéstől befelé
-const cX = (x) => 0.2 + (x - 40) * 0.0165;
-const cY = (y) => 16.4 - (y - 40) * 0.0125;
+// A kék tollas (C) ágyásterv rajzpixelei → telek koordináták (kb. 195 px = 1 m)
+// u: a kerítés mentén a rajz bal szélétől, v: a kerítéstől befelé
+const cX = (x) => 0.2 + (x - 240) / 195;
+const cY = (y) => 16.4 - (y - 225) / 195;
 const C = (x, y) => [cX(x), cY(y)];
 
 export const ELEMEK = {
@@ -54,15 +65,17 @@ export const AGYASOK = [
   {
     id: 'B', nev: 'Előkert', leiras: 'A ház és az utca között: négy téglaszegélyes ágyás kavicssávval, középen a csobogó és a madáretető, hátul az olajfa. Színezett terv és fotók alapján.',
     ut: teglalap(13.0, 2.6, 15.6, 4.0),
-    fulek: [teglalap(16.9, 2.6, 19.3, 4.0), teglalap(13.0, 0.7, 16.0, 1.9), teglalap(16.6, 0.7, 19.3, 1.9)],
+    fulek: [teglalap(16.9, 2.6, 19.3, 4.0), teglalap(13.0, 0.7, 16.0, 1.9), teglalap(16.6, 0.7, 18.2, 1.9)],
     cimke: [14.3, 3.05],
   },
   {
-    id: 'C', nev: 'Kocsibeálló előtti ágyás', leiras: 'A kocsibeálló kerítése mentén, a vörös fák felé. Kék tollas terv alapján.',
-    ut: 'M' + [[100, 40], [520, 40], [520, 118]].map(([x, y]) => C(x, y).map(f).join(' ')).join(' L') +
-      ` C${C(474, 150)} ${C(432, 176)} ${C(384, 170)} C${C(334, 164)} ${C(330, 140)} ${C(292, 150)} C${C(252, 162)} ${C(262, 250)} ${C(182, 256)} C${C(124, 260)} ${C(100, 206)} ${C(100, 120)} Z`.replace(/,/g, ' '),
-    fulek: [poly([C(40, 40), C(100, 40), C(100, 120)]), poly([C(520, 40), C(580, 40), C(520, 118)])],
-    cimke: [cX(300), cY(215)],
+    id: 'C', nev: 'Kocsibeálló előtti ágyás', leiras: 'A kocsibeálló kerítése mentén, a vörös fák felé, kb. 6,9 m hosszan. Kék tollas terv alapján, a rajz minden tövével.',
+    ut: (() => {
+      const also = [[440, 420], [520, 560], [640, 640], [800, 685], [980, 670], [1130, 600], [1250, 520], [1360, 470], [1480, 478], [1560, 510], [1650, 495], [1740, 430], [1790, 345]].map(([x, y]) => C(x, y));
+      const [a, b] = [C(440, 225), C(1790, 225)];
+      return `M${f(a[0])} ${f(a[1])} L${f(also[0][0])} ${f(also[0][1])}` + simaNyitott(also) + ` L${f(b[0])} ${f(b[1])} Z`;
+    })(),
+    cimke: [cX(1180), cY(650)],
   },
 ];
 
@@ -82,16 +95,29 @@ export const FAK = [
 ];
 
 export const CSOBOGO = { x: 16.25, y: 3.1, r: 0.45 };
+export const AKNA = teglalap(18.4, 0.6, 19.4, 1.6);
 export const MADARETETO = { x: 17.15, y: 3.1 };
 export const KAVICS_B = teglalap(12.4, 0.3, 19.7, 4.3);
 
-// A C ágyás növényeinek helye (kód → hely); kör sugara a zóna szerint
-const SPOTS = [
-  [140, 70, '1'], [178, 62, '4'], [210, 68, '3'], [330, 58, '3'], [372, 60, '4'], [405, 58, '2'], [490, 62, '7'], [492, 104, '6'],
-  [130, 110, 'b'], [165, 100, 'f'], [200, 112, 'h'], [250, 150, 'k'], [340, 108, 'g'], [382, 100, 'a'], [420, 120, 'm'], [455, 135, 'l'], [300, 128, 'j'],
-  [140, 160, 'D'], [176, 190, 'E'], [210, 170, 'C'], [150, 220, 'F'], [200, 225, 'D'], [270, 170, 'B'], [300, 200, 'A'], [350, 152, 'C'], [410, 150, 'G'], [445, 155, 'H'],
+// A C ágyás tövei a rajzról (x, y rajzpixel, kód a rajzon).
+// A rajz kódjai az Excel jelöléseire: I→G (parti pázsitszegfű), J→H (fehér ligeti zsálya),
+// 5→n, 6→o, 8→p, 9→q, 10→p; 7 = fürtös hanga (név szerint).
+const RAJZ = [
+  [493, 283, '1'], [645, 265, '4'], [752, 258, '3'], [985, 245, '3'], [1098, 238, '4'], [1355, 242, '2'], [1432, 240, '2'], [1720, 262, '7'],
+  [483, 368, 'b'], [483, 398, 'b'], [515, 383, 'b'], [622, 350, 'f'], [608, 388, 'f'], [650, 384, 'k'],
+  [718, 330, 'h'], [758, 327, 'h'], [730, 363, 'h'],
+  [1360, 338, 'a'], [1360, 383, 'a'], [1430, 358, '8'], [1490, 280, 'm'], [1485, 322, 'm'], [1493, 368, 'h'], [1642, 258, 'h'], [1655, 330, 'h'], [1720, 378, '6'],
+  [1188, 382, 'g'], [1170, 412, 'g'], [1213, 412, 'g'], [1283, 375, 'k'], [1280, 433, '9'],
+  [1557, 402, 'l'], [1598, 410, 'l'], [1452, 425, 'i'], [1675, 433, 'I'], [1640, 462, 'I'], [1520, 477, 'J'], [1580, 477, 'J'], [1383, 452, 'e'], [1455, 473, 'C'],
+  [633, 445, 'h'], [758, 455, 'd'], [728, 493, 'd'], [845, 440, 'h'], [900, 428, 'b'], [940, 428, 'b'], [920, 465, 'b'],
+  [1050, 460, 'l'], [1078, 473, 'l'], [1117, 440, 'h'], [1150, 490, 'C'], [1205, 483, 'B'],
+  [510, 490, 'D'], [543, 500, 'D'], [610, 510, '11'], [848, 493, 'k'], [875, 520, 'k'], [942, 528, 'j'], [1030, 545, '10'], [1145, 560, 'A'],
+  [680, 555, 'E'], [725, 563, 'E'], [695, 592, 'E'], [820, 600, 'h'], [910, 600, 'h'],
+  [835, 680, 'F'], [910, 680, 'F'], [1005, 660, 'D'], [1037, 665, 'D'],
 ];
-export const C_TOVEK = SPOTS.map(([x, y, kod], i) => ({ id: 'ct' + i, agyas: 'C', kod, x: cX(x), y: cY(y) }));
-export const C_FAK = [[238, 98, 'I', 0.55], [296, 92, 'II', 0.38], [452, 88, 'III', 0.42]].map(([x, y, kod, r]) => ({ id: 'cf' + kod, agyas: 'C', kod, x: cX(x), y: cY(y), r }));
+export const REF = { I: 'G', J: 'H', 5: 'n', 6: 'o', 8: 'p', 9: 'q', 10: 'p', 7: 'nev:Fürtös hanga' };
+export const zonaKod = (k) => (/^\d+$/.test(k) ? 'magas' : /^[a-z]$/.test(k) ? 'kozep' : 'alacsony');
+export const C_TOVEK = RAJZ.map(([x, y, kod], i) => ({ id: 'ct' + i, agyas: 'C', kod, ref: REF[kod] || kod, x: cX(x), y: cY(y) }));
+export const C_FAK = [[865, 320, 'I', 0.42], [1030, 345, 'II', 0.27], [1560, 305, 'III', 0.32]].map(([x, y, kod, r]) => ({ id: 'cf' + kod, agyas: 'C', kod, x: cX(x), y: cY(y), r }));
 
 export const alapKod = (k) => (k ? String(k).split(/[-/ ]/)[0].replace(/\.$/, '') : null);

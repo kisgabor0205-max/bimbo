@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { TELEK, ELEMEK, AGYASOK, FAK, CSOBOGO, MADARETETO, KAVICS_B, C_TOVEK, C_FAK, alapKod } from './kert.js';
+import { TELEK, ELEMEK, AGYASOK, FAK, CSOBOGO, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, alapKod, zonaKod } from './kert.js';
 
 const H = TELEK.mely;
 const ty = (y) => H - y; // szöveg-koordináta a megfordított térképhez
@@ -8,7 +8,7 @@ const HONAPBAN = ['januárban', 'februárban', 'márciusban', 'áprilisban', 'm�
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 
 function agyasKeret(id) {
-  return { A: [-0.6, 21.0, 10.2, 14.2], B: [11.8, 30.0, 8.6, 5.2], C: [-0.5, 17.6, 10.2, 4.8] }[id];
+  return { A: [-0.6, 21.0, 10.2, 14.2], B: [11.8, 30.0, 8.6, 5.2], C: [0.9, 18.1, 8.6, 3.4] }[id];
 }
 
 export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas }) {
@@ -23,6 +23,11 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     return m;
   }, [novenyek]);
 
+  const keres = (ref) => {
+    if (!ref) return null;
+    if (ref.startsWith('nev:')) { const n = ref.slice(4).toLowerCase(); const p = novenyek.find((x) => (x.magyar || '').toLowerCase() === n); return p ? [p] : null; }
+    return zona[ref] || null;
+  };
   const megy = (id) => { setAgyas(id); setVb(id ? agyasKeret(id) : TELJES); };
 
   const toLocal = (e) => {
@@ -59,11 +64,10 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
   const onUp = (e) => { pointers.current.delete(e.pointerId); };
 
   const viragzik = (lista) => lista?.some((p) => p.honapok?.includes(honap));
-  const szinFor = (kod) => {
-    const l = zona[kod]; if (!l) return 'var(--mid)';
-    if (reteg === 'magassag') { const z = l[0].zona; return z === 'magas' ? 'var(--high)' : z === 'kozep' ? 'var(--mid)' : 'var(--low)'; }
-    const sz = l.find((p) => p.szin)?.szin;
-    return sz || (l[0].zona === 'magas' ? 'var(--high)' : l[0].zona === 'kozep' ? 'var(--mid)' : 'var(--low)');
+  const szinFor = (ref, z) => {
+    const zs = z === 'magas' ? 'var(--high)' : z === 'kozep' ? 'var(--mid)' : 'var(--low)';
+    if (reteg === 'magassag') return zs;
+    const l = keres(ref); return l?.find((p) => p.szin)?.szin || zs;
   };
   const klik = (fn) => (e) => { if (drag.current?.moved) return; e.stopPropagation(); fn(); };
   const reszlet = vb[2] < 16;
@@ -141,23 +145,24 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
                 ))}
               </g>
             ))}
+            <path d={AKNA} fill="#b9b2a6" stroke="var(--ink)" strokeWidth={sw(.05)} />
             <circle cx={CSOBOGO.x} cy={CSOBOGO.y} r={CSOBOGO.r} fill="#bcd8e6" stroke="#6f9db5" strokeWidth=".05" filter="url(#ceruza)" />
             <g transform={`translate(${MADARETETO.x} ${MADARETETO.y})`}><path d="M-.22 -.2 L.22 -.2 L0 .22 Z" fill="var(--high)" stroke="var(--ink)" strokeWidth=".03" /></g>
 
             {/* C ágyás tövei */}
             {C_FAK.map((t) => (
-              <g key={t.id} className="to" onClick={klik(() => onNoveny(zona[t.kod]?.[0]))}>
+              <g key={t.id} className="to" onClick={klik(() => onNoveny(keres(t.kod)?.[0]))}>
                 <circle cx={t.x} cy={t.y} r={t.r} fill="var(--acc2)" fillOpacity=".45" filter="url(#akvarell)" />
                 <circle cx={t.x} cy={t.y} r={t.r} fill="none" stroke="var(--ink)" strokeWidth=".035" strokeDasharray=".08 .06" />
               </g>
             ))}
             {C_TOVEK.map((t) => {
-              const l = zona[t.kod]; const z = l?.[0]?.zona; const r = z === 'magas' ? 0.25 : z === 'kozep' ? 0.2 : 0.17;
-              const ki = kivalasztott && alapKod(kivalasztott.kod) === t.kod && kivalasztott.agyas === 'C';
+              const l = keres(t.ref); const z = zonaKod(t.kod); const r = z === 'magas' ? 0.12 : z === 'kozep' ? 0.1 : 0.09;
+              const ki = kivalasztott && l?.some((p) => p.id === kivalasztott.id);
               const halvany = reteg === 'virag' && !viragzik(l);
               return (
                 <g key={t.id} className="to" onClick={klik(() => onNoveny(l?.[0]))} opacity={halvany ? 0.35 : 1}>
-                  <circle cx={t.x} cy={t.y} r={r + 0.04} fill={szinFor(t.kod)} filter="url(#akvarell)" />
+                  <circle cx={t.x} cy={t.y} r={r + 0.03} fill={szinFor(t.ref, z)} filter="url(#akvarell)" />
                   <circle cx={t.x} cy={t.y} r={r} fill="none" stroke="var(--ink)" strokeWidth={ki ? 0.06 : 0.028} />
                 </g>
               );
@@ -175,8 +180,9 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           {AGYASOK.filter((a) => a.id !== agyas).map((a) => (
             <text key={a.id} style={fs(1.8)} x={a.cimke[0]} y={ty(a.cimke[1])} className="t-agyas" onClick={klik(() => megy(a.id))}>{a.id}</text>
           ))}
-          {reszlet && C_TOVEK.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.09} className="t-kod" pointerEvents="none">{t.kod}</text>)}
+          {reszlet && C_TOVEK.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.05} className="t-kod" pointerEvents="none">{t.kod}</text>)}
           {reszlet && C_FAK.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.1} className="t-kod t-fa" pointerEvents="none">{t.kod}</text>)}
+          {reszlet && <text x={18.9} y={ty(1.1) + 0.12} className="t-kicsi" style={fs(.55)}>vízóra</text>}
           {reszlet && <text x={CSOBOGO.x} y={ty(CSOBOGO.y) - 0.6} className="t-kicsi" style={fs(.75)}>csobogó</text>}
           {reszlet && <text x={MADARETETO.x + 0.95} y={ty(MADARETETO.y) + 0.1} className="t-kicsi" style={fs(.6)}>madáretető</text>}
           {reszlet && FAK.filter((t) => t.id.startsWith('olaj')).map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.12} className="t-kicsi" style={fs(.7)}>olajfa</text>)}
