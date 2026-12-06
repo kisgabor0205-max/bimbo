@@ -156,7 +156,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
       if (!h.moved && Math.hypot(e.clientX - h.x, e.clientY - h.y) < 5) return;
       h.moved = true;
       const [px, py] = telek(e);
-      if (h.fogas != null) { szerk.onFogasHuz(h.fogas, kerek(px), kerek(py)); return; }
+      if (h.fogas != null) { if (!h.kezdve) { h.kezdve = true; szerk.onFogasKezd?.(); } szerk.onFogasHuz(h.fogas, kerek(px), kerek(py)); return; }
       h.pos = { id: h.t.id, x: kerek(px + h.dx), y: kerek(py + h.dy) };
       setHuzPoz(h.pos);
       return;
