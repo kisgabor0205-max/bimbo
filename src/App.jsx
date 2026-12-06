@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
 import Tervezo, { Kerdes } from './Tervezo.jsx';
-import Katalogus, { latinKulcs } from './Katalogus.jsx';
+import Katalogus, { latinKulcs, KATALOGUS } from './Katalogus.jsx';
 import Teendok from './Teendok.jsx';
 import Belepes from './Belepes.jsx';
 import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
@@ -84,7 +84,7 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista, onFel
   return (
     <aside className="kartya" role="dialog" aria-label={p.magyar || p.latin}>
       <button className="bezar" onClick={onClose} aria-label="Bezárás">×</button>
-      <div className="kod-sor"><div className="kod">{rovidKod(p)}</div><span className="kod-teljes">{p.kod || p.id}</span></div>
+      <div className="kod-sor"><div className="kod">{rovidKod(p)}</div><span className="kod-teljes">{p.katalogus ? "a katalógusból" : p.kod || p.id}</span></div>
       <div className="hu">{p.magyar || p.latin}</div>
       {p.latin && <div className="la">{p.latin}</div>}
       {MERGEZO(p.haziallat) && <div className={'allat-figy' + (p.haziallat.startsWith('‼') ? ' eros' : '')}>🐾 {p.haziallat.replace(/^‼\s*/, '')}</div>}
@@ -122,8 +122,7 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista, onFel
   );
 }
 
-function Novenytar({ novenyek, onNoveny, agyasLista }) {
-  const [q, setQ] = useState('');
+function Novenytar({ novenyek, onNoveny, agyasLista, q, setQ, fej }) {
   const [hol, setHol] = useState('mind');
   const [ho, setHo] = useState(0);
   const lista = useMemo(() => {
@@ -135,6 +134,7 @@ function Novenytar({ novenyek, onNoveny, agyasLista }) {
   }, [novenyek, q, hol, ho]);
   return (
     <div className="tar">
+      {fej}
       <div className="tar-fej">
         <input type="search" placeholder="Keresés magyar vagy latin névvel…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select value={hol} onChange={(e) => setHol(e.target.value)} aria-label="Hely">
@@ -157,6 +157,21 @@ function Novenytar({ novenyek, onNoveny, agyasLista }) {
       </div>
     </div>
   );
+}
+
+function NovenytarOldal({ novenyek, onNoveny, agyasLista }) {
+  const [nezet, setNezet] = useState(() => mentett('tar-nezet', 'kert'));
+  const [q, setQ] = useState('');
+  const valt = (n) => { setNezet(n); ment('tar-nezet', n); };
+  const fej = (
+    <div className="tar-valto">
+      <button className={nezet === 'kert' ? 'on' : ''} onClick={() => valt('kert')}>🌷 A kertem <small>{novenyek.length}</small></button>
+      <button className={nezet === 'katalogus' ? 'on' : ''} onClick={() => valt('katalogus')}>📖 Katalógus <small>{KATALOGUS.length}</small></button>
+    </div>
+  );
+  return nezet === 'kert'
+    ? <Novenytar novenyek={novenyek} onNoveny={onNoveny} agyasLista={agyasLista} q={q} setQ={setQ} fej={fej} />
+    : <Katalogus novenyek={novenyek} onValaszt={onNoveny} q={q} setQ={setQ} fej={fej} />;
 }
 
 function Hamarosan({ cim, szoveg }) {
@@ -236,7 +251,7 @@ export default function App() {
   const agyasLista = [...ALAP_AGYASOK, ...agyasokDb.map((b) => b.betu)];
   const terkepProps = { novenyek, honap, setHonap, reteg, setReteg, kivalasztott: kiv, agyas, setAgyas };
   const testverek = kiv ? novenyek.filter((p) => rovidKod(p) === rovidKod(kiv)) : null;
-  const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['katalogus', 'Katalógus'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];
+  const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];
 
   return (
     <div className="app">
@@ -271,8 +286,7 @@ export default function App() {
           </div>
         )}
         {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} />}
-        {lap === 'katalogus' && <Katalogus novenyek={novenyek} onValaszt={setKiv} />}
-        {lap === 'tar' && <Novenytar novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} />}
+        {lap === 'tar' && <NovenytarOldal novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} />}
         {lap === 'tervezo' && (szerkeszthet
           ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb}
               terkepProps={terkepProps} onNoveny={(p) => p && setKiv(p)} kilepesOr={kilepesOr} />

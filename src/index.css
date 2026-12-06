@@ -234,3 +234,7 @@ svg.szerk-ultet{ cursor:copy; }
 .sajat-teendo{ display:flex; gap:8px; margin-top:14px; }
 .sajat-teendo input{ flex:1; font:inherit; font-size:15px; padding:9px 12px; border-radius:10px; border:1px solid rgba(0,0,0,.12); background:var(--bg); color:var(--ink); min-width:0; }
 @media (max-width: 760px){ .teendok{ padding:12px 10px; } .haladas{ width:90px; } }
+.tar-valto{ display:inline-flex; gap:4px; background:var(--bg); padding:4px; border-radius:12px; margin-bottom:10px; align-self:flex-start; }
+.tar-valto button{ border:0; background:none; border-radius:9px; padding:8px 14px; font-size:14px; }
+.tar-valto button.on{ background:var(--acc); color:#fff; font-weight:700; }
+.tar-valto small{ opacity:.75; font-weight:400; margin-left:3px; }

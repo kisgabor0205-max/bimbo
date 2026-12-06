@@ -207,7 +207,7 @@ export function toNovenyei(t, novenyek) {
   return l.length ? l : null;
 }
 // rövid, egységes címke a térképre és a listákba (3 betű)
-export const rovidKod = (p) => (p ? (p.rovid || (p.kod || p.id || '').slice(0, 3)) : '');
+export const rovidKod = (p) => (p ? (p.rovid || p.elotag || (p.kod || p.id || '').slice(0, 3)) : '');
 // egy (beépített) ágyás SVG útvonalából szerkeszthető pontsor
 export function utbolPontok(d, lepes = 0.25) {
   const NS = 'http://www.w3.org/2000/svg';

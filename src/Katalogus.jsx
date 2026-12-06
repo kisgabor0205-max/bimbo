@@ -8,8 +8,7 @@ const MERGEZO = (h) => /^(MÉRGEZŐ|‼|mérgező|enyhén|nagy|éretlen|a magja)
 export const latinKulcs = (l) => (l || '').toLowerCase().replace(/[‘’'"×x()]/g, '').replace(/\s+/g, ' ').trim();
 export const KATALOGUS = katalogus;
 
-export default function Katalogus({ novenyek, onValaszt }) {
-  const [q, setQ] = useState('');
+export default function Katalogus({ novenyek, onValaszt, q, setQ, fej }) {
   const [kat, setKat] = useState('');
   const [ho, setHo] = useState(0);
   const [feny, setFeny] = useState('');
@@ -25,6 +24,7 @@ export default function Katalogus({ novenyek, onValaszt }) {
   }, [q, kat, ho, feny, bep, allatbarat]);
   return (
     <div className="tar">
+      {fej}
       <div className="tar-fej">
         <input type="search" placeholder="Keresés a katalógusban…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select value={kat} onChange={(e) => setKat(e.target.value)} aria-label="Kategória">
