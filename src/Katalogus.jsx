@@ -17,6 +17,7 @@ export default function Katalogus({ novenyek, onValaszt, q, setQ, fej, katalogus
   const [ho, setHo] = useState(0);
   const [feny, setFeny] = useState('');
   const [szin, setSzin] = useState('');
+  const [zona, setZona] = useState('');
   const [bep, setBep] = useState(false);
   const [allatbarat, setAllatbarat] = useState(false);
   const kertben = useMemo(() => new Set(novenyek.map((p) => latinKulcs(p.latin))), [novenyek]);
@@ -25,9 +26,9 @@ export default function Katalogus({ novenyek, onValaszt, q, setQ, fej, katalogus
     return lista0.filter((p) =>
       (!s || p.magyar.toLowerCase().includes(s) || p.latin.toLowerCase().includes(s)) &&
       (!kat || p.katkat === kat) && (!bolt || p.forras.includes(bolt)) && (!ho || p.honapok.includes(ho)) &&
-      (!feny || (p.feny || '').includes(feny)) && (!szin || szinCsoport(p.szin) === szin) && (!bep || p.beporzo) && (!allatbarat || !MERGEZO(p.haziallat)));
-  }, [lista0, q, kat, ho, feny, szin, bep, allatbarat, bolt]);
-  useEffect(() => setDb(120), [q, kat, ho, feny, szin, bep, allatbarat, bolt]);
+      (!feny || (p.feny || '').includes(feny)) && (!szin || szinCsoport(p.szin) === szin) && (!zona || p.zona === zona) && (!bep || p.beporzo) && (!allatbarat || !MERGEZO(p.haziallat)));
+  }, [lista0, q, kat, ho, feny, szin, zona, bep, allatbarat, bolt]);
+  useEffect(() => setDb(120), [q, kat, ho, feny, szin, zona, bep, allatbarat, bolt]);
   return (
     <div className="tar">
       {fej}
@@ -44,6 +45,9 @@ export default function Katalogus({ novenyek, onValaszt, q, setQ, fej, katalogus
         </select>
         <select value={szin} onChange={(e) => setSzin(e.target.value)} aria-label="Virágszín">
           <option value="">Bármilyen szín</option>{SZINCSOPORTOK.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+        </select>
+        <select value={zona} onChange={(e) => setZona(e.target.value)} aria-label="Magasság">
+          <option value="">Bármilyen magasság</option><option value="alacsony">Alacsony (10–50 cm)</option><option value="kozep">Középmagas (50–120 cm)</option><option value="magas">Magas (120 cm fölött)</option><option value="fa">Fás szárú (cserje, fa, futó)</option>
         </select>
         <select value={feny} onChange={(e) => setFeny(e.target.value)} aria-label="Fény">
           <option value="">Bármilyen fény</option><option value="napos">Napos</option><option value="félárnyék">Félárnyék</option><option value="árnyék">Árnyék</option>

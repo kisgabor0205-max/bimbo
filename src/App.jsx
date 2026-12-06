@@ -130,13 +130,14 @@ function Novenytar({ novenyek, onNoveny, agyasLista, q, setQ, fej }) {
   const [hol, setHol] = useState('mind');
   const [ho, setHo] = useState(0);
   const [szin, setSzin] = useState('');
+  const [zona, setZona] = useState('');
   const lista = useMemo(() => {
     const s = q.trim().toLowerCase();
     return novenyek.filter((p) =>
       (!s || (p.magyar || '').toLowerCase().includes(s) || (p.latin || '').toLowerCase().includes(s)) &&
       (hol === 'mind' || (hol.startsWith('agyas:') && p.agyas === hol.slice(6)) || (hol === 'nincs' && !p.agyas && p.kategoria === 'kert') || (hol === p.kategoria && hol !== 'kert')) &&
-      (!ho || p.honapok?.includes(ho)) && (!szin || szinCsoport(p.szin) === szin));
-  }, [novenyek, q, hol, ho, szin]);
+      (!ho || p.honapok?.includes(ho)) && (!szin || szinCsoport(p.szin) === szin) && (!zona || p.zona === zona));
+  }, [novenyek, q, hol, ho, szin, zona]);
   return (
     <div className="tar">
       {fej}
@@ -151,6 +152,9 @@ function Novenytar({ novenyek, onNoveny, agyasLista, q, setQ, fej }) {
         </select>
         <select value={szin} onChange={(e) => setSzin(e.target.value)} aria-label="Virágszín">
           <option value="">Bármilyen szín</option>{SZINCSOPORTOK.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+        </select>
+        <select value={zona} onChange={(e) => setZona(e.target.value)} aria-label="Magasság">
+          <option value="">Bármilyen magasság</option><option value="alacsony">Alacsony (10–50 cm)</option><option value="kozep">Középmagas (50–120 cm)</option><option value="magas">Magas (120 cm fölött)</option><option value="fa">Fás szárú (cserje, fa, futó)</option>
         </select>
       </div>
       <div className="tar-szam">{lista.length} növény</div>
