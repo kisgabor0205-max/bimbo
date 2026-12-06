@@ -348,6 +348,9 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <line x1={BEJARAT.x} y1={BEJARAT.y1} x2={BEJARAT.x} y2={BEJARAT.y2} stroke="var(--acc)" strokeWidth={sw(.22)} strokeLinecap="round" />
             <path d={`M${BEJARAT.x - 0.95} ${(BEJARAT.y1 + BEJARAT.y2) / 2 - 0.32} L${BEJARAT.x - 0.95} ${(BEJARAT.y1 + BEJARAT.y2) / 2 + 0.32} L${BEJARAT.x - 0.35} ${(BEJARAT.y1 + BEJARAT.y2) / 2} Z`} fill="var(--acc)" />
             <path d={ELEMEK.garazs} fill="var(--mid)" fillOpacity=".35" stroke="var(--ink)" strokeWidth={sw(.06)} filter="url(#ceruza)" />
+            <path d={ELEMEK.garazs2} fill="var(--mid)" fillOpacity=".25" stroke="var(--ink)" strokeWidth={sw(.06)} filter="url(#ceruza)" />
+            <path d={ELEMEK.pince} fill="var(--side)" stroke="var(--ink)" strokeWidth={sw(.04)} />
+            {[0.25, 0.5, 0.75, 1.0, 1.25, 1.5].map((d) => <line key={d} x1={10.9} y1={12.25 - d} x2={11.89} y2={12.25 - d} stroke="var(--ink)" strokeOpacity=".45" strokeWidth={sw(.025)} />)}
 
             <path d={KAVICS_B} fill="var(--side)" /><path d={KAVICS_B} fill="url(#kavicsm)" />
             {/* ágyások */}
@@ -498,6 +501,8 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           <text x="10" y={ty(-1.9)} className="t-ut forg-allo" style={fs(.9)}>Bajcsy-Zsilinszky utca</text>
           <text x="15.95" y={ty(10.3)} className="t-nagy" style={fs(1.4)}>HÁZ</text>
           <text x="16.3" y={ty(17.8)} className="t-kicsi" style={fs(.75)}>garázs</text>
+          <text x="15.6" y={ty(21.1)} className="t-kicsi" style={fs(.75)}>garázs 2</text>
+          {reszlet && <text x="11.4" y={ty(11.35)} className="t-kicsi fuggoleges" style={fs(.4)} transform={forg ? undefined : `rotate(-90 11.4 ${ty(11.35)})`}>pincelejáró</text>}
           <text x="11.1" y={ty(14.3)} className="t-kicsi" style={fs(.75)}>terasz</text>
           <text x="4.2" y={ty(18.2)} className="t-kicsi" style={fs(.75)}>kocsibeálló</text>
           <text x="9.2" y={ty(13.9)} className="t-kicsi fuggoleges" style={fs(.6)} transform={forg ? undefined : `rotate(-90 9.2 ${ty(13.9)})`}>járda</text>

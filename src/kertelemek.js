@@ -37,8 +37,8 @@ export const elemNev = (e) => TIPUSOK[e?.tipus]?.nev || 'Elem';
 
 // a korábban kódba rajzolt elemek – most szerkeszthetők
 export const BEEPITETT_ELEMEK = [
-  { id: 'be-jarda', tipus: 'ut', anyag: 'terko', szel: 1, pontok: [[12.35, 0], [12.35, 7.0], [11.2, 7.85], [10.2, 8.6], [9.2, 10.8], [9.2, 16.45]] }, // utcától a konyha előtt, a bejárattól átlósan a terasz elé (helyszínrajz)
-  { id: 'be-kocsibeallo', tipus: 'burkolat', anyag: 'kavics', pontok: [[0, 16.45], [0, 19.7], [8.1, 19.7], [11.2, 22.7], [14.8, 22.7], [14.8, 19.47], [12.53, 19.47], [12.53, 16.45]] },
+  { id: 'be-jarda', tipus: 'ut', anyag: 'terko', szel: 1, pontok: [[12.35, 0], [12.35, 7.0], [11.2, 7.85], [10.0, 8.6], [9.2, 9.9], [9.2, 16.45]] }, // utcától a konyha előtt, a bejárattól átlósan a terasz elé (helyszínrajz)
+  { id: 'be-kocsibeallo', tipus: 'burkolat', anyag: 'kavics', pontok: [[0, 16.45], [0, 19.7], [8.1, 19.7], [11.2, 22.7], [11.2, 19.47], [12.53, 19.47], [12.53, 16.45]] },
   { id: 'be-csobogo', tipus: 'csobogo', x: CSOBOGO.x, y: CSOBOGO.y, meret: CSOBOGO.r * 2 },
   { id: 'be-madaretet', tipus: 'madaretet', x: MADARETETO.x, y: MADARETETO.y, meret: 0.45 },
 ];
