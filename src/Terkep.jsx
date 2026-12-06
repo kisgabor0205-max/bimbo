@@ -13,6 +13,8 @@ function agyasKeret(id) {
 
 export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas }) {
   const [vb, setVb] = useState(TELJES);
+  const [lomb, setLomb] = useState(() => { try { return localStorage.getItem('lomb') !== '0'; } catch { return true; } });
+  const lombValt = () => setLomb((v) => { try { localStorage.setItem('lomb', v ? '0' : '1'); } catch { /* */ } return !v; });
   const svg = useRef(null);
   const drag = useRef(null);
   const pointers = useRef(new Map());
@@ -86,6 +88,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
           {[['virag', 'Virágszín'], ['magassag', 'Magasság'], ['nap', 'Nap/árnyék']].map(([k, n]) => (
             <button key={k} className={reteg === k ? 'on' : ''} onClick={() => setReteg(k)} disabled={k === 'nap'} title={k === 'nap' ? 'Hamarosan' : ''}>{n}</button>
           ))}
+          <button className={lomb ? 'on' : ''} onClick={lombValt} aria-pressed={lomb}>Lombkorona</button>
         </div>
       </div>
 
@@ -139,9 +142,11 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             {/* fák */}
             {FAK.map((t) => (
               <g key={t.id} opacity={agyas && agyas !== 'A' ? 0.55 : 1}>
+                {lomb ? (<>
                 <circle cx={t.x} cy={t.y} r={t.r} fill={t.szin} fillOpacity={t.tipus === 'orokzold' ? 0.4 : 0.28} filter="url(#akvarell)" pointerEvents="none" />
                 <circle cx={t.x} cy={t.y} r={t.r} fill="none" stroke="var(--ink)" strokeWidth={sw(.05)} strokeDasharray={`${sw(.18)} ${sw(.12)}`} filter="url(#ceruza)" pointerEvents="none" />
-                {[0, 1, 2, 3, 4, 5].map((k) => (
+                </>) : <circle cx={t.x} cy={t.y} r={0.18} fill={t.szin} stroke="var(--ink)" strokeWidth={sw(.04)} pointerEvents="none" />}
+                {lomb && [0, 1, 2, 3, 4, 5].map((k) => (
                   <line key={k} x1={t.x} y1={t.y} x2={t.x + Math.cos(k * 1.047) * t.r * 0.7} y2={t.y + Math.sin(k * 1.047) * t.r * 0.7} stroke="var(--ink)" strokeOpacity=".35" strokeWidth=".035" pointerEvents="none" />
                 ))}
               </g>
