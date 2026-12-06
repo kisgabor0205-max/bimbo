@@ -11,8 +11,8 @@ jobs:
     steps:
       - name: Adatbázis lekérdezése
         run: |
-          KOD=$(curl -s -o valasz.txt -w '%{http_code}' \
-            'https://yoptmdiinhxjueacefis.supabase.co/rest/v1/elemek?select=id&limit=1' \
-            -H 'apikey: sb_publishable__UyeZhj7mcBrQxashMdixA_qFikPyaR')
+          KOD=$(curl -s -o valasz.txt -w '%{http_code}' -X POST \
+            'https://yoptmdiinhxjueacefis.supabase.co/rest/v1/rpc/ebreszto' \
+            -H 'apikey: sb_publishable__UyeZhj7mcBrQxashMdixA_qFikPyaR' -H 'Content-Type: application/json' -d '{}')
           echo "HTTP $KOD"; cat valasz.txt; echo
           test "$KOD" = "200"

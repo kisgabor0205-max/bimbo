@@ -142,3 +142,8 @@ grant select, update on public.profilok to authenticated;
 grant select, insert, update, delete on public.meghivottak to authenticated;
 grant select on public.valtozasok to authenticated;
 grant execute on function public.szerepem(), public.szerkeszthet(), public.admin_e() to authenticated;
+
+-- 7) Ébresztő (a GitHub Actions hetente kétszer hívja, hogy a free projekt ne aludjon el)
+create or replace function public.ebreszto() returns timestamptz
+language sql stable as $$ select now() $$;
+grant execute on function public.ebreszto() to anon;
