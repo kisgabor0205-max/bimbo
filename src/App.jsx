@@ -3,6 +3,7 @@ import Terkep from './Terkep.jsx';
 import Tervezo, { Kerdes } from './Tervezo.jsx';
 import Katalogus, { latinKulcs, KATALOGUS } from './Katalogus.jsx';
 import Teendok from './Teendok.jsx';
+import Ajanlo from './Ajanlo.jsx';
 import Belepes from './Belepes.jsx';
 import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
@@ -68,7 +69,7 @@ function Szerkeszto({ p, onMent, onMegse, agyasLista }) {
   );
 }
 
-function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista, onFelvesz, kertbenVan }) {
+function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista, onFelvesz, kertbenVan, onAjanlo }) {
   const [szerk, setSzerk] = useState(false);
   const [felvetel, setFelvetel] = useState(false);
   useEffect(() => setSzerk(false), [p?.id]);
@@ -114,6 +115,7 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista, onFel
           <ul>{testverek.filter((t) => t.id !== p.id).map((t) => <li key={t.id}>{t.kod || t.id} – {t.magyar || t.latin}</li>)}</ul></div>
       )}
       {/nepeta/i.test(p.latin || '') && <div className="cimke"><Mancs s={12} /> Elza és Luna kedvence</div>}
+      <button className="masod-gomb szerk-gomb" onClick={() => onAjanlo(p)}>💡 Mi illik mellé?</button>
       {p.katalogus && <div className="blokk"><b>Kapható</b><p>{p.forras.join(', ')}</p></div>}
       {p.katalogus && (kertbenVan ? <div className="kertben-jel">✓ Ez a növény már a kertedben van</div>
         : szerkeszthet && <button className="fo-gomb szerk-gomb" disabled={felvetel} onClick={async () => { setFelvetel(true); try { await onFelvesz(p); } finally { setFelvetel(false); } }}>{felvetel ? 'Felvétel…' : '+ Felveszem a kertbe'}</button>)}
@@ -189,6 +191,7 @@ export default function App() {
   const [reteg, setReteg] = useState('virag');
   const [agyas, setAgyas] = useState(null);
   const [kiv, setKiv] = useState(null);
+  const [ajanloCel, setAjanloCel] = useState(null);
   const [beall, setBeall] = useState(false);
   const [munkamenet, setMunkamenet] = useState(undefined);
   const [profil, setProfil] = useState(null);
@@ -285,7 +288,7 @@ export default function App() {
               : <p>Hamarosan feltöltjük a növényeket.</p>}
           </div>
         )}
-        {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} />}
+        {lap === 'terkep' && <Terkep {...terkepProps} tovekDb={tovekDb} agyasokDb={agyasokDb} onNoveny={(p) => p && setKiv(p)} onAjanlo={(id, nev) => setAjanloCel({ tipus: 'agyas', id, nev })} />}
         {lap === 'tar' && <NovenytarOldal novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} />}
         {lap === 'tervezo' && (szerkeszthet
           ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb}
@@ -298,8 +301,9 @@ export default function App() {
         onMent={() => { kilepesOr.current?.ment(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
         onElvet={() => { kilepesOr.current?.elvet(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
         onMegse={() => setKilepKerdes(null)} />}
+      {ajanloCel && <Ajanlo cel={ajanloCel} novenyek={novenyek} tovekDb={tovekDb} onNoveny={setKiv} onClose={() => setAjanloCel(null)} />}
       <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} agyasLista={agyasLista}
-        onFelvesz={felvesz} kertbenVan={kiv?.katalogus && novenyek.some((p) => latinKulcs(p.latin) === latinKulcs(kiv.latin))} />
+        onFelvesz={felvesz} onAjanlo={(p) => { setAjanloCel({ tipus: 'noveny', p }); setKiv(null); }} kertbenVan={kiv?.katalogus && novenyek.some((p) => latinKulcs(p.latin) === latinKulcs(kiv.latin))} />
     </div>
   );
 }

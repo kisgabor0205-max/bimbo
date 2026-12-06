@@ -244,3 +244,23 @@ svg.szerk-ultet{ cursor:copy; }
   .tar-fej select{ flex:1 1 30%; min-width:0; font-size:13px; padding:8px 6px; }
   .tar-valto{ align-self:stretch; } .tar-valto button{ flex:1; }
 }
+/* ajánló */
+.ajanlo{ position:fixed; left:236px; top:16px; bottom:16px; width:420px; max-width:calc(100vw - 32px); background:var(--paper); border-radius:18px; box-shadow:0 10px 40px rgba(0,0,0,.18); padding:20px 18px; overflow:auto; z-index:9; display:flex; flex-direction:column; gap:8px; }
+.ajanlo-cim{ font-family:var(--head); font-size:24px; font-weight:600; }
+.ajanlo-al{ color:var(--soft); font-size:13.5px; margin-top:-4px; }
+.ajanlo-szuro{ display:flex; flex-direction:column; gap:6px; font-size:13.5px; }
+.ajanlo-szuro label{ display:flex; gap:6px; align-items:center; }
+.tar-valto.kis button{ padding:6px 10px; font-size:13px; }
+.ajanlo-lista{ display:flex; flex-direction:column; gap:6px; }
+.ajanlo-elem{ display:flex; gap:10px; text-align:left; background:var(--bg); border:0; border-radius:12px; padding:10px 12px; align-items:flex-start; }
+.ajanlo-test{ display:flex; flex-direction:column; min-width:0; }
+.ajanlo-test b{ font-size:14.5px; display:inline; }
+.ajanlo-test i{ font-size:12px; color:var(--soft); }
+.forras-cimke{ font-size:10.5px; border-radius:8px; padding:1px 6px; background:var(--paper); color:var(--soft); margin-left:4px; vertical-align:2px; }
+.forras-cimke.kert{ background:var(--low); color:var(--ink); }
+.okok{ display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.ok{ font-size:11.5px; background:var(--paper); border-radius:8px; padding:2px 7px; color:var(--ink); }
+.ok.figy{ background:#f6e3e0; color:#7a2d3a; }
+.chips .ajanlo-gomb{ background:var(--paper); border-color:var(--acc); color:var(--acc); font-weight:700; }
+@media (max-width: 760px){ .ajanlo{ left:8px; right:8px; top:auto; bottom:62px; width:auto; max-height:72vh; } .chips{ flex-wrap:wrap; } }
+.ajanlo-nev{ display:block; } .forras-cimke{ display:inline-block; }

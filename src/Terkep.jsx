@@ -18,7 +18,7 @@ function agyasKeret(id, sajat) {
 }
 const zonaSzin = (z) => (z === 'magas' || z === 'fa' ? 'var(--high)' : z === 'kozep' ? 'var(--mid)' : 'var(--low)');
 
-export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas, tovekDb = [], agyasokDb = [], szerk = null }) {
+export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas, tovekDb = [], agyasokDb = [], szerk = null, onAjanlo }) {
   const [vb, setVb] = useState(TELJES);
   const [lomb, setLomb] = useState(() => { try { return localStorage.getItem('lomb') !== '0'; } catch { return true; } });
   const lombValt = () => setLomb((v) => { try { localStorage.setItem('lomb', v ? '0' : '1'); } catch { /* */ } return !v; });
@@ -102,9 +102,9 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
   const onDown = (e) => {
     pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
     if (pointers.current.size > 1) { megszakit(); return; }
-    try { svg.current.setPointerCapture(e.pointerId); } catch { /* */ }
-    if (szerk?.eszkoz === 'rajz' && (szerk.szabadkezi || e.pointerType === 'pen')) { const p = telek(e); rajz.current = { start: p, last: null, x: e.clientX, y: e.clientY }; return; }
-    drag.current = { x: e.clientX, y: e.clientY, vb };
+    if (szerk?.eszkoz === 'rajz' && (szerk.szabadkezi || e.pointerType === 'pen')) {
+      try { svg.current.setPointerCapture(e.pointerId); } catch { /* */ } const p = telek(e); rajz.current = { start: p, last: null, x: e.clientX, y: e.clientY }; return; }
+    drag.current = { x: e.clientX, y: e.clientY, vb, id: e.pointerId };
   };
   const fogasLe = (i) => (e) => {
     e.stopPropagation();
@@ -161,7 +161,10 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
     if (!drag.current) return;
     const u = upp(drag.current.vb);
     const dx = (e.clientX - drag.current.x) * u, dy = (e.clientY - drag.current.y) * u;
-    if (Math.abs(dx) + Math.abs(dy) > 0.02) { drag.current.moved = true; const o = drag.current.vb; setVb([o[0] - dx, o[1] - dy, o[2], o[3]]); }
+    if (Math.abs(dx) + Math.abs(dy) > 0.02) {
+      if (!drag.current.moved) { try { svg.current.setPointerCapture(drag.current.id); } catch { /* */ } }
+      drag.current.moved = true; const o = drag.current.vb; setVb([o[0] - dx, o[1] - dy, o[2], o[3]]);
+    }
   };
   const onUp = (e) => {
     const egy = pointers.current.size === 1;
@@ -215,6 +218,7 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <button key={k} className={reteg === k ? 'on' : ''} onClick={() => setReteg(k)} disabled={k === 'nap'} title={k === 'nap' ? 'Hamarosan' : ''}>{n}</button>
           ))}
           <button className={lomb ? 'on' : ''} onClick={lombValt} aria-pressed={lomb}>Lombkorona</button>
+          {agyas && !szerk && onAjanlo && <button className="ajanlo-gomb" onClick={() => onAjanlo(agyas, minden.find((a) => a.id === agyas)?.nev)}>💡 Ajánló ehhez az ágyáshoz</button>}
         </div>
       </div>
 
