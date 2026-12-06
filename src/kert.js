@@ -44,13 +44,17 @@ const C = (x, y) => [cX(x), cY(y)];
 // Ház, terasz, garázs: a földszinti alaprajz (m=1:50) alapján. Ház 11,62 × 8,10 m (hosszanti oldala merőleges az utcára),
 // terasz 3,90 × 3,20 m a ház közút felőli oldalán, a garázs mellett; garázs 3,30 × 10,40 m, a közút felé nyúlik a kocsibeálló végéig.
 export const JARDA = { szel: 1.0, ut: 'M10.4 12.29 L10.4 8.9 L11.0 8.0 L11.35 7.4 L11.35 0' };
-export const LEPCSO = [[11.25, 7.45], [11.9, 7.45], [11.9, 8.65], [11.25, 8.65]];
+// Bejárat (földszinti alaprajz): az előszoba ajtaja a konyha-előszoba szárny közút felőli falán (X 12,84; Y 7,2–8,4),
+// előtte fedett lépcsős pihenő; a ház elején az étkező 0,95 m-rel kiugrik (X 11,89).
+export const LEPCSO = [[11.6, 7.14], [12.84, 7.14], [12.84, 8.4], [11.6, 8.4]];
+export const BEJARAT = { x: 12.84, y1: 7.2, y2: 8.4 };
 
 export const ELEMEK = {
-  kavics: poly([[0, 16.45], [0, 19.7], [8.1, 19.7], [11.4, 22.7], [14.7, 22.7], [14.7, 19.47], [9.6, 19.47], [9.6, 16.45]]),
-  terasz: poly([[8.7, 12.29], [11.9, 12.29], [11.9, 16.17], [8.7, 16.17]]),
-  haz: poly([[11.9, 4.55], [20, 4.55], [20, 16.17], [11.9, 16.17]]),
-  garazs: poly([[9.6, 16.17], [20, 16.17], [20, 19.47], [9.6, 19.47]]), // 10,40 m: a közút felé, a kocsibeálló végéig
+  kavics: poly([[0, 16.45], [0, 19.7], [8.1, 19.7], [11.2, 22.7], [14.8, 22.7], [14.8, 19.47], [12.53, 19.47], [12.53, 16.45]]),
+  // földszinti alaprajz (m=1:50): konyha–előszoba szárny X 12,84-ig, az étkező kiugrása X 11,89-ig, a nappali X 12,53-ig
+  terasz: poly([[9.7, 12.25], [12.53, 12.25], [12.53, 16.17], [9.7, 16.17]]),
+  haz: poly([[12.84, 4.55], [12.84, 8.4], [11.89, 8.4], [11.89, 12.25], [12.53, 12.25], [12.53, 16.17], [20, 16.17], [20, 4.55]]),
+  garazs: poly([[12.53, 16.17], [20, 16.17], [20, 19.47], [12.53, 19.47]]), // 3,30 × 7,47 m: a ház hátsó végétől, a kapuja a kocsibeálló felé
 };
 
 export const kor = (x, y, r) => `M${f(x - r)} ${f(y)} a${r} ${r} 0 1 0 ${f(2 * r)} 0 a${r} ${r} 0 1 0 ${f(-2 * r)} 0 Z`;
