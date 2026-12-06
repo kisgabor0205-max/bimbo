@@ -4,7 +4,7 @@ import { betuSzin } from './kert.js';
 
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 const KATEGORIAK = ['évelő', 'díszfű', 'cserje, fa', 'futó, kúszó', 'fűszer, haszon'];
-const BOLTOK = ['Erdős Kertészet', 'Tom-Kert', 'Növényfutár', 'Garden Centrum', 'Innoflora', 'Special Mix'];
+const BOLTOK = ['Erdős Kertészet', 'Tom-Kert', 'Növényfutár', 'Garden Centrum', 'Innoflora', 'Special Mix', 'Olivafa.com'];
 const MERGEZO = (h) => /^(MÉRGEZŐ|‼|mérgező|enyhén|nagy|éretlen|a magja)/.test(h || '');
 export { latinKulcs } from './katalogusBovit.js';
 import { latinKulcs } from './katalogusBovit.js';
