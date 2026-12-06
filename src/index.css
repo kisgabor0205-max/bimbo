@@ -189,3 +189,15 @@ svg.szerk-ultet{ cursor:copy; }
   .tv-mod-cim{ flex:1; font-size:13px; }
   .tv-mod-gombok button{ flex:none; padding:8px 12px; }
 }
+.t-regi{ fill:var(--soft); font-style:italic; opacity:.75; }
+.kod-sor{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.kod-sor .kod{ margin-bottom:0; font-size:15px; width:auto; min-width:42px; padding:0 8px; border-radius:21px; }
+.kod-teljes{ font-size:12px; color:var(--soft); letter-spacing:.04em; }
+.pont{ font-size:12px; letter-spacing:-.02em; }
+.allat-figy{ background:#f6e3e0; color:#7a2d3a; border-radius:10px; padding:8px 10px; font-size:13px; margin:0 0 12px; line-height:1.35; }
+.allat-figy.eros{ background:#f3c9c4; font-weight:700; }
+.cimkek{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+.cimkek .cimke{ margin-top:0; }
+.cimke.halvany{ background:var(--bg); color:var(--soft); }
+.blokk.megjegyzes p{ color:var(--soft); }
+.szerk .pipa{ flex-direction:row; align-items:center; gap:8px; }

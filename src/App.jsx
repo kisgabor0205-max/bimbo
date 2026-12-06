@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
 import Tervezo, { Kerdes } from './Tervezo.jsx';
 import Belepes from './Belepes.jsx';
-import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt } from './adat.js';
+import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
-import { alapKod, ALAP_AGYASOK } from './kert.js';
+import { ALAP_AGYASOK, rovidKod } from './kert.js';
 
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
+const MERGEZO = (h) => /^(MÉRGEZŐ|‼|mérgező|enyhén)/.test(h || '');
 const ZONA = { alacsony: 'alacsony (10–50 cm)', kozep: 'középmagas (50–120 cm)', magas: 'magas (120–250 cm)', fa: 'fás szárú' };
 const MON = { jan: 1, feb: 2, márc: 3, már: 3, ápr: 4, máj: 5, jún: 6, júl: 7, aug: 8, szept: 9, szep: 9, okt: 10, nov: 11, dec: 12 };
 function honapokBol(s) {
@@ -36,7 +37,8 @@ function Mancs({ s = 16 }) {
 }
 
 function Szerkeszto({ p, onMent, onMegse, agyasLista }) {
-  const [v, setV] = useState({ magyar: p.magyar || '', latin: p.latin || '', kod: p.kod || '', agyas: p.agyas || '', viragzas: p.viragzas || '', metszes: p.metszes || '', apolas: p.apolas || '' });
+  const MEZOK = ['magyar', 'latin', 'kod', 'agyas', 'viragzas', 'metszes', 'apolas', 'magassag', 'feny', 'viz', 'telallo', 'haziallat', 'megjegyzes'];
+  const [v, setV] = useState({ ...Object.fromEntries(MEZOK.map((k) => [k, p[k] || ''])), beporzo: !!p.beporzo });
   const [folyik, setFolyik] = useState(false); const [hiba, setHiba] = useState(null);
   const m = (k) => (e) => setV({ ...v, [k]: e.target.value });
   const ment = async (e) => {
@@ -51,8 +53,13 @@ function Szerkeszto({ p, onMent, onMegse, agyasLista }) {
       <div className="ket"><label>Kód<input value={v.kod} onChange={m('kod')} /></label>
         <label>Ágyás<select value={v.agyas} onChange={m('agyas')}><option value="">nincs</option>{agyasLista.map((b) => <option key={b}>{b}</option>)}</select></label></div>
       <label>Virágzás (pl. jún-szept)<input value={v.viragzas} onChange={m('viragzas')} /></label>
+      <div className="ket"><label>Magasság<input value={v.magassag} onChange={m('magassag')} /></label><label>Télállóság<input value={v.telallo} onChange={m('telallo')} /></label></div>
+      <div className="ket"><label>Fény<input value={v.feny} onChange={m('feny')} /></label><label>Víz<input value={v.viz} onChange={m('viz')} /></label></div>
+      <label className="pipa"><input type="checkbox" checked={v.beporzo} onChange={(e) => setV({ ...v, beporzo: e.target.checked })} /> Beporzóbarát</label>
+      <label>Háziállatok (Elza, Luna, Pista)<input value={v.haziallat} onChange={m('haziallat')} /></label>
       <label>Metszés<textarea rows={3} value={v.metszes} onChange={m('metszes')} /></label>
       <label>Ápolás<textarea rows={3} value={v.apolas} onChange={m('apolas')} /></label>
+      <label>Megjegyzés<textarea rows={2} value={v.megjegyzes} onChange={m('megjegyzes')} /></label>
       {hiba && <div className="uzenet hiba">{hiba}</div>}
       <div className="ket"><button type="button" className="masod-gomb" onClick={onMegse}>Mégse</button><button className="fo-gomb" disabled={folyik}>{folyik ? 'Mentés…' : 'Mentés'}</button></div>
     </form>
@@ -74,22 +81,34 @@ function Kartya({ p, testverek, onClose, szerkeszthet, onMent, agyasLista }) {
   return (
     <aside className="kartya" role="dialog" aria-label={p.magyar || p.latin}>
       <button className="bezar" onClick={onClose} aria-label="Bezárás">×</button>
-      {p.kod && <div className="kod">{alapKod(p.kod)}</div>}
+      <div className="kod-sor"><div className="kod">{rovidKod(p)}</div><span className="kod-teljes">{p.kod || p.id}</span></div>
       <div className="hu">{p.magyar || p.latin}</div>
       {p.latin && <div className="la">{p.latin}</div>}
+      {MERGEZO(p.haziallat) && <div className={'allat-figy' + (p.haziallat.startsWith('‼') ? ' eros' : '')}>🐾 {p.haziallat.replace(/^‼\s*/, '')}</div>}
       <div className="tenyek">
         <div><span>Hely</span><b>{helye}</b></div>
         <div><span>Zóna</span><b>{ZONA[p.zona] || '–'}</b></div>
+        {p.magassag && <div><span>Magasság</span><b>{p.magassag}</b></div>}
+        {p.telallo && <div><span>Télállóság</span><b>{p.telallo}</b></div>}
+        {p.feny && <div><span>Fény</span><b>{p.feny}</b></div>}
+        {p.viz && <div><span>Víz</span><b>{p.viz}</b></div>}
       </div>
+      {(p.beporzo || (p.haziallat && !MERGEZO(p.haziallat))) && (
+        <div className="cimkek">
+          {p.beporzo && <span className="cimke">🐝 Beporzóbarát</span>}
+          {p.haziallat && !MERGEZO(p.haziallat) && <span className="cimke halvany">🐾 {p.haziallat}</span>}
+        </div>
+      )}
       <div className="virsav" aria-label="Virágzási idő">
         {HONAP.map((h, i) => <div key={h} className={p.honapok?.includes(i + 1) ? 'on' : ''} style={p.szin && p.honapok?.includes(i + 1) ? { background: p.szin } : null}><span>{h}</span></div>)}
       </div>
       {!p.honapok?.length && <div className="hianyzik">A virágzási idő még hiányzik – később az adatbázisból pótoljuk.</div>}
       {p.metszes && <div className="blokk"><b>Metszés</b><p>{p.metszes}</p></div>}
       {p.apolas && <div className="blokk"><b>Ápolás</b><p>{p.apolas}</p></div>}
+      {p.megjegyzes && <div className="blokk megjegyzes"><b>Megjegyzés</b><p>{p.megjegyzes}</p></div>}
       {testverek?.length > 1 && (
-        <div className="blokk"><b>Ugyanezzel a kóddal</b>
-          <ul>{testverek.map((t) => <li key={t.id}>{t.kod} – {t.magyar || t.latin}</li>)}</ul></div>
+        <div className="blokk"><b>Ugyanebből a nemzetségből</b>
+          <ul>{testverek.filter((t) => t.id !== p.id).map((t) => <li key={t.id}>{t.kod || t.id} – {t.magyar || t.latin}</li>)}</ul></div>
       )}
       {/nepeta/i.test(p.latin || '') && <div className="cimke"><Mancs s={12} /> Elza és Luna kedvence</div>}
       {szerkeszthet && <button className="masod-gomb szerk-gomb" onClick={() => setSzerk(true)}>Szerkesztés</button>}
@@ -124,7 +143,7 @@ function Novenytar({ novenyek, onNoveny, agyasLista }) {
       <div className="tar-lista">
         {lista.map((p) => (
           <button key={p.id} className="tar-elem" onClick={() => onNoveny(p)}>
-            <span className="pont" style={{ background: p.szin || (p.zona === 'magas' ? 'var(--high)' : p.zona === 'kozep' ? 'var(--mid)' : 'var(--low)') }}>{p.kod ? alapKod(p.kod) : ''}</span>
+            <span className="pont" style={{ background: p.szin || (p.zona === 'magas' ? 'var(--high)' : p.zona === 'kozep' ? 'var(--mid)' : 'var(--low)') }}>{rovidKod(p)}</span>
             <span className="nevek"><b>{p.magyar || p.latin}</b><i>{p.magyar ? p.latin : ''}</i></span>
             <span className="hely">{p.agyas ? p.agyas : p.kategoria === 'kert' ? '–' : p.kategoria}</span>
           </button>
@@ -157,6 +176,8 @@ export default function App() {
   const [agyasokDb, setAgyasokDb] = useState([]);
   const [tolt, setTolt] = useState(false);
   const [hiba, setHiba] = useState(null);
+  const [verzio, setVerzio] = useState(ADATVERZIO);
+  const [frissul, setFrissul] = useState(false);
 
   useEffect(() => {
     sb.auth.getSession().then(({ data }) => setMunkamenet(data.session));
@@ -166,7 +187,8 @@ export default function App() {
   const betolt = async () => {
     setTolt(true); setHiba(null);
     try {
-      const [pr, nv, tv, ag] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas')]);
+      const [pr, nv, tv, ag, ve] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas'), adatverzio()]);
+      setVerzio(ve);
       setProfil(pr); setNovenyek(nv); setTovekDb(tv); setAgyasokDb(ag.sort((a, b) => a.betu.localeCompare(b.betu)));
     }
     catch (e) { setHiba(e.message); } finally { setTolt(false); }
@@ -177,6 +199,10 @@ export default function App() {
     await elemMent('noveny', uj);
     setNovenyek((l) => l.map((x) => (x.id === uj.id ? uj : x)));
     setKiv(uj);
+  };
+  const frissit = async () => {
+    setFrissul(true); setHiba(null);
+    try { await adatFrissites(); await betolt(); } catch (e) { setHiba(e.message); } finally { setFrissul(false); }
   };
   const feltolt = async () => { setTolt(true); try { await kezdoAdatokFeltolt(); await betolt(); } catch (e) { setHiba(e.message); setTolt(false); } };
 
@@ -191,7 +217,7 @@ export default function App() {
   if (!munkamenet) return <Belepes nev={nev} logo={<Logo meret={64} />} />;
   const agyasLista = [...ALAP_AGYASOK, ...agyasokDb.map((b) => b.betu)];
   const terkepProps = { novenyek, honap, setHonap, reteg, setReteg, kivalasztott: kiv, agyas, setAgyas };
-  const testverek = kiv?.kod ? novenyek.filter((p) => p.munkalap === kiv.munkalap && alapKod(p.kod) === alapKod(kiv.kod)) : null;
+  const testverek = kiv ? novenyek.filter((p) => rovidKod(p) === rovidKod(kiv)) : null;
   const MENU = [['terkep', 'Kerttérkép'], ['tar', 'Növénytár'], ['tervezo', 'Tervező'], ['teendok', 'Teendők'], ['naplo', 'Kertnapló']];
 
   return (
@@ -214,6 +240,10 @@ export default function App() {
         )}
       </nav>
       <main className="tartalom">
+        {profil?.szerep === 'admin' && novenyek.length > 0 && verzio < ADATVERZIO && (
+          <div className="uzenet ok sav">Elkészültek a bővített növényadatok és az egységes kódok (pl. ECH-01).
+            <button className="fo-gomb" disabled={frissul} onClick={frissit}>{frissul ? 'Betöltés…' : 'Betöltés'}</button></div>
+        )}
         {hiba && <div className="uzenet hiba sav">Hiba: {hiba} <button className="masod-gomb" onClick={betolt}>Újra</button></div>}
         {!tolt && !hiba && novenyek.length === 0 && (
           <div className="ures">

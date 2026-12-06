@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
 import { elemMent, elemTorol } from './adat.js';
-import { AGYASOK, ALAP_AGYASOK, C_TOVEK, C_FAK, EGYEB_TOVEK, alapKod, egyszerusit, toNovenyei, utbolPontok, agyasReszek, reszKulcs } from './kert.js';
+import { AGYASOK, ALAP_AGYASOK, C_TOVEK, C_FAK, EGYEB_TOVEK, egyszerusit, toNovenyei, utbolPontok, agyasReszek, reszKulcs } from './kert.js';
 
 const ESZKOZOK = [
   ['valaszt', 'Kijelölés, húzás', 'Koppints egy tőre a kijelöléshez, vagy húzd át máshová. Két ujjal nagyíts és mozgasd a térképet.'],
@@ -255,7 +255,7 @@ export default function Tervezo({ novenyek, setNovenyek, tovekDb, setTovekDb, ag
 
         {eszkoz === 'valaszt' && (kt ? (
           <div className="tv-blokk">
-            <div className="tv-cim">Kijelölt tő {kt.kod ? `· ${kt.kod}` : ''} {kt.agyas ? `· ${kt.agyas} ágyás` : ''}</div>
+            <div className="tv-cim">Kijelölt tő {kijeloltNovenyei?.length ? `· ${kijeloltNovenyei.map((p) => p.kod || p.id).join(', ')}` : kt.kod ? `· ${kt.kod}` : ''} {kt.agyas ? `· ${kt.agyas} ágyás` : ''}</div>
             {kijeloltNovenyei ? kijeloltNovenyei.map((p) => (
               <button key={p.id} className="tv-noveny" onClick={() => onNoveny(p)}><b>{p.magyar || p.latin}</b><i>{p.magyar ? p.latin : ''}</i></button>
             )) : <div className="small">Ehhez a tőhöz még nincs növény rendelve.</div>}
@@ -263,7 +263,7 @@ export default function Tervezo({ novenyek, setNovenyek, tovekDb, setTovekDb, ag
               <select value={kt.noveny || ''} onChange={(e) => hozzarendel(e.target.value)}>
                 <option value="">{kt.uj ? '– válassz –' : 'a rajz kódja szerint'}</option>
                 {novenyek.filter((p) => p.kategoria === 'kert').sort((a, b) => (a.magyar || a.latin || '').localeCompare(b.magyar || b.latin || '', 'hu'))
-                  .map((p) => <option key={p.id} value={p.id}>{p.magyar || p.latin}{p.kod ? ` (${alapKod(p.kod)})` : ''}</option>)}
+                  .map((p) => <option key={p.id} value={p.id}>{p.magyar || p.latin}{` (${p.kod || p.id})`}</option>)}
               </select>
             </label>
             <div className="small">Áthelyezéshez fogd meg és húzd a térképen.</div>

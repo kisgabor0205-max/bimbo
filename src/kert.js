@@ -136,10 +136,11 @@ const RAJZ = [
   [680, 555, 'E'], [725, 563, 'E'], [695, 592, 'E'], [820, 600, 'h'], [910, 600, 'h'],
   [835, 680, 'F'], [910, 680, 'F'], [1005, 660, 'D'], [1037, 665, 'D'],
 ];
-export const REF = { I: 'G', J: 'H', 5: 'n', 6: 'o', 8: 'p', 9: 'q', 10: 'p', 7: 'nev:Fürtös hanga' };
+// a rajz jelei → a növények egységes azonosítói (2026-12: MAG-01, ECH-02 …)
+export const C_REF = {"1": ["ARU-01"], "4": ["CAG-01"], "3": ["VRC-01"], "2": ["RUD-01"], "7": ["CLL-01"], "b": ["CEN-01"], "f": ["MON-01"], "k": ["ASR-01"], "h": ["ECH-01", "ECH-02", "ECH-03"], "a": ["ANE-01"], "8": ["PEN-01"], "m": ["AGA-01"], "6": ["HEB-01"], "g": ["PHL-01", "PHL-02", "PHL-03"], "9": ["PEN-02"], "l": ["VRB-01"], "i": ["GAI-01"], "I": ["ARM-01"], "J": ["SAL-01"], "e": ["SCA-01"], "C": ["COR-01", "COR-02"], "d": ["GIL-01"], "D": ["GEU-01", "GEU-02"], "j": ["THA-01"], "10": ["PEN-01"], "A": ["AST-01"], "E": ["NEP-01"], "F": ["SED-01", "SED-02"], "B": ["VER-01", "VER-02"], "faI": ["MAG-01"], "faII": ["HYD-01"], "faIII": ["MAG-02"]};
 export const zonaKod = (k) => (/^\d+$/.test(k) ? 'magas' : /^[a-z]$/.test(k) ? 'kozep' : 'alacsony');
-export const C_TOVEK = RAJZ.map(([x, y, kod], i) => ({ id: 'ct' + i, agyas: 'C', kod, ref: REF[kod] || kod, x: cX(x), y: cY(y) }));
-export const C_FAK = [[865, 320, 'I', 0.42], [1030, 345, 'II', 0.27], [1560, 305, 'III', 0.32]].map(([x, y, kod, r]) => ({ id: 'cf' + kod, agyas: 'C', kod, x: cX(x), y: cY(y), r }));
+export const C_TOVEK = RAJZ.map(([x, y, kod], i) => ({ id: 'ct' + i, agyas: 'C', kod, nov: C_REF[kod] || [], x: cX(x), y: cY(y) }));
+export const C_FAK = [[865, 320, 'I', 0.42], [1030, 345, 'II', 0.27], [1560, 305, 'III', 0.32]].map(([x, y, kod, r]) => ({ id: 'cf' + kod, agyas: 'C', kod, nov: C_REF['fa' + kod] || [], x: cX(x), y: cY(y), r }));
 
 // Az A és a B ágyás rajzon szereplő tövei (kóddal; az A kódjaihoz nincs jelmagyarázat)
 const A_RAJZ = [
@@ -199,15 +200,14 @@ export function egyszerusit(pts, eps = 0.08) {
   if (max <= eps) return [a, b];
   return [...egyszerusit(pts.slice(0, idx + 1), eps).slice(0, -1), ...egyszerusit(pts.slice(idx), eps)];
 }
-// egy tőhöz tartozó növény(ek): saját hozzárendelés, különben a rajz kódja
+// egy tőhöz tartozó növény(ek): saját hozzárendelés, különben a rajz szerinti azonosítók
 export function toNovenyei(t, novenyek) {
-  if (t.noveny) { const p = novenyek.find((x) => x.id === t.noveny); return p ? [p] : null; }
-  const ref = t.ref || t.kod;
-  if (t.agyas !== 'C' || !ref) return null;
-  if (ref.startsWith('nev:')) { const n = ref.slice(4).toLowerCase(); const p = novenyek.find((x) => (x.magyar || '').toLowerCase() === n); return p ? [p] : null; }
-  const l = novenyek.filter((p) => p.agyas === 'C' && p.kod && alapKod(p.kod) === ref);
+  const ids = t.noveny ? [t.noveny] : t.nov || [];
+  const l = ids.map((id) => novenyek.find((x) => x.id === id)).filter(Boolean);
   return l.length ? l : null;
 }
+// rövid, egységes címke a térképre és a listákba (3 betű)
+export const rovidKod = (p) => (p ? (p.rovid || (p.kod || p.id || '').slice(0, 3)) : '');
 // egy (beépített) ágyás SVG útvonalából szerkeszthető pontsor
 export function utbolPontok(d, lepes = 0.25) {
   const NS = 'http://www.w3.org/2000/svg';
