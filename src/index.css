@@ -238,3 +238,9 @@ svg.szerk-ultet{ cursor:copy; }
 .tar-valto button{ border:0; background:none; border-radius:9px; padding:8px 14px; font-size:14px; }
 .tar-valto button.on{ background:var(--acc); color:#fff; font-weight:700; }
 .tar-valto small{ opacity:.75; font-weight:400; margin-left:3px; }
+@media (max-width: 760px){
+  .tar{ padding:12px 10px; }
+  .tar-fej input{ flex:1 1 100%; }
+  .tar-fej select{ flex:1 1 30%; min-width:0; font-size:13px; padding:8px 6px; }
+  .tar-valto{ align-self:stretch; } .tar-valto button{ flex:1; }
+}
