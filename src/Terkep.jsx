@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { TELEK, ELEMEK, AGYASOK, FAK, CSOBOGO, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, alapKod, zonaKod } from './kert.js';
+import { TELEK, ELEMEK, AGYASOK, FAK, CSOBOGO, TER_B, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, EGYEB_TOVEK, LEPOKOVEK, PAD_A, alapKod, zonaKod } from './kert.js';
 
 const H = TELEK.mely;
 const ty = (y) => H - y; // szöveg-koordináta a megfordított térképhez
@@ -8,7 +8,7 @@ const HONAPBAN = ['januárban', 'februárban', 'márciusban', 'áprilisban', 'm�
 const HONAP = ['jan', 'feb', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec'];
 
 function agyasKeret(id) {
-  return { A: [-0.6, 21.0, 10.2, 14.2], B: [11.8, 30.0, 8.6, 5.2], C: [0.9, 18.1, 8.6, 3.4] }[id];
+  return { A: [-0.4, 23.6, 8.6, 9.2], B: [12.2, 30.3, 8.2, 4.8], C: [0.9, 18.1, 8.6, 3.4] }[id];
 }
 
 export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kivalasztott, onNoveny, agyas, setAgyas }) {
@@ -145,9 +145,20 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
                 ))}
               </g>
             ))}
+            <circle cx={TER_B.x} cy={TER_B.y} r={TER_B.r} fill="var(--side)" stroke="var(--soft)" strokeWidth=".03" />
             <path d={AKNA} fill="#b9b2a6" stroke="var(--ink)" strokeWidth={sw(.05)} />
             <circle cx={CSOBOGO.x} cy={CSOBOGO.y} r={CSOBOGO.r} fill="#bcd8e6" stroke="#6f9db5" strokeWidth=".05" filter="url(#ceruza)" />
             <g transform={`translate(${MADARETETO.x} ${MADARETETO.y})`}><path d="M-.22 -.2 L.22 -.2 L0 .22 Z" fill="var(--high)" stroke="var(--ink)" strokeWidth=".03" /></g>
+
+            {/* A és B ágyás rajzról átvett tövei */}
+            {EGYEB_TOVEK.map((t) => (
+              <g key={t.id} opacity={agyas && agyas !== t.agyas ? 0.6 : 1}>
+                <circle cx={t.x} cy={t.y} r={t.r + 0.02} fill={t.agyas === 'B' ? (/lev|T|Ar/.test(t.kod) ? 'var(--mid)' : 'var(--low)') : t.nagy ? 'var(--high)' : /^P/.test(t.kod) ? 'var(--high)' : /^K/.test(t.kod) ? 'var(--mid)' : 'var(--low)'} filter="url(#akvarell)" />
+                <circle cx={t.x} cy={t.y} r={t.r} fill="none" stroke="var(--ink)" strokeWidth={t.nagy ? sw(.04) : 0.022} />
+              </g>
+            ))}
+            {LEPOKOVEK.map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx=".2" ry=".28" fill="var(--side)" stroke="var(--soft)" strokeWidth=".025" />)}
+            <path d={PAD_A} fill="none" stroke="var(--soft)" strokeWidth=".03" strokeDasharray=".1 .06" />
 
             {/* C ágyás tövei */}
             {C_FAK.map((t) => (
@@ -181,10 +192,11 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             <text key={a.id} style={fs(1.8)} x={a.cimke[0]} y={ty(a.cimke[1])} className="t-agyas" onClick={klik(() => megy(a.id))}>{a.id}</text>
           ))}
           {reszlet && C_TOVEK.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.05} className="t-kod" pointerEvents="none">{t.kod}</text>)}
+          {reszlet && EGYEB_TOVEK.filter((t) => t.kod).map((t) => <text key={t.id} x={t.x} y={ty(t.y) + (t.nagy ? 0.06 : 0.04)} className="t-kod" style={t.nagy || t.agyas === 'B' ? { fontSize: Math.min(t.r * 0.55, 0.2) } : { fontSize: 0.09 }} pointerEvents="none">{t.kod}</text>)}
           {reszlet && C_FAK.map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.1} className="t-kod t-fa" pointerEvents="none">{t.kod}</text>)}
-          {reszlet && <text x={18.9} y={ty(1.1) + 0.12} className="t-kicsi" style={fs(.55)}>vízóra</text>}
+          {reszlet && <text x={19.1} y={ty(1.6) + 0.1} className="t-kicsi" style={fs(.5)}>vízóra</text>}
           {reszlet && <text x={CSOBOGO.x} y={ty(CSOBOGO.y) - 0.6} className="t-kicsi" style={fs(.75)}>csobogó</text>}
-          {reszlet && <text x={MADARETETO.x + 0.95} y={ty(MADARETETO.y) + 0.1} className="t-kicsi" style={fs(.6)}>madáretető</text>}
+          {reszlet && <text x={MADARETETO.x} y={ty(MADARETETO.y) + 0.5} className="t-kicsi" style={fs(.6)}>madáretető</text>}
           {reszlet && FAK.filter((t) => t.id.startsWith('olaj')).map((t) => <text key={t.id} x={t.x} y={ty(t.y) + 0.12} className="t-kicsi" style={fs(.7)}>olajfa</text>)}
           <g transform={`translate(21.6 ${ty(31.5)}) rotate(35)`} opacity={reszlet ? 0 : 1}>
             <path d="M0 0.9 L0 -0.9 M-0.35 -0.45 L0 -0.9 L0.35 -0.45" stroke="var(--ink)" strokeWidth=".09" fill="none" />

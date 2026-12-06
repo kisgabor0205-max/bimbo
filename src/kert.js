@@ -48,25 +48,43 @@ export const ELEMEK = {
 
 export const kor = (x, y, r) => `M${f(x - r)} ${f(y)} a${r} ${r} 0 1 0 ${f(2 * r)} 0 a${r} ${r} 0 1 0 ${f(-2 * r)} 0 Z`;
 const teglalap = (x1, y1, x2, y2) => poly([[x1, y1], [x2, y1], [x2, y2], [x1, y2]]);
+const teglalapP = (p, q) => teglalap(Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1]));
+const rombusz = (x, y, h) => poly([[x - h, y], [x, y + h], [x + h, y], [x, y - h]]);
+
+// A ceruzás (A) terv rajzpixelei → telek: vízszintesen ~180 px/m (a ház fala mentén = Y),
+// függőlegesen ~154 px/m (a kerítés felé = X csökken). Igazodási pont: bal vörös fa (600, 690) = (X 3,0; Y 4,4).
+const aP = (x, y) => [3.0 + (y - 690) / 154, 4.4 + (x - 600) / 180];
+const A_ALSO = [[485, 930], [620, 950], [700, 925], [770, 870], [840, 790], [940, 760], [1100, 770], [1250, 760], [1300, 760], [1350, 820], [1450, 870], [1560, 890], [1640, 885],
+  [1560, 950], [1450, 1010], [1330, 1075], [1240, 1100], [1100, 1085], [1000, 1115], [900, 1165], [770, 1210], [640, 1195], [560, 1150], [510, 1050]];
+const A_FELSO = [[610, 520], [700, 400], [820, 320], [1000, 290], [1200, 310], [1400, 350], [1550, 320], [1650, 290], [1690, 380], [1640, 440], [1520, 440],
+  [1390, 470], [1290, 560], [1250, 640], [1150, 655], [1000, 660], [860, 655], [760, 610], [690, 560]];
+// A színezett (B) terv rajzpixelei → telek: balra a szomszéd (X 20), fent az utca (Y 0,3)
+const bP = (x, y) => [20 - (x - 415) / 169, 0.3 + (y - 300) / 274];
+
 
 export const AGYASOK = [
   {
-    id: 'A', nev: 'Vörös fák ágyása', leiras: 'A ház bal oldalán: nagy ívelt ágyás két téglaágyással, a két vörös lombú fa körágyása és az olajfa. Ceruzás terv és fotók alapján.',
-    // nagy, hullámos ágyás a ház felőli oldalon
-    ut: simaZart([[8.1, 1.3], [8.3, 3.6], [7.7, 5.6], [8.2, 7.8], [7.9, 9.6], [6.6, 11.6], [4.9, 12.9], [4.4, 11.7], [5.6, 10.2], [5.4, 8.6], [4.6, 7.4], [5.1, 5.9], [4.9, 4.2], [5.6, 2.6], [6.4, 1.4]], 0.45),
+    id: 'A', nev: 'Vörös fák ágyása', leiras: 'A ház bal oldalán: a két vörös lombú fa körágyása, a ház felőli nagy ágyás két téglaágyással, a kerítés felőli ágyás, köztük lépőkövek. Ceruzás terv alapján.',
+    ut: simaZart(A_ALSO.map(([x, y]) => aP(x, y)), 0.45),
     fulek: [
-      // ív a második vörös fa körül
-      simaZart([[1.2, 12.9], [3.0, 13.4], [4.6, 13.0], [4.2, 12.2], [3.0, 12.5], [1.8, 12.0], [1.1, 11.0], [0.7, 11.8]], 0.4),
-      kor(3.0, 4.4, 1.35), kor(3.0, 10.6, 1.35),
+      simaZart(A_FELSO.map(([x, y]) => aP(x, y)), 0.45),
+      kor(...aP(600, 690), 0.78), kor(...aP(1495, 640), 0.74),
+      // a jobb oldali fa körüli ív (holdsarló)
+      simaZart([[1300, 740], [1330, 830], [1420, 880], [1560, 885], [1640, 875], [1700, 760], [1720, 620], [1680, 500], [1600, 430], [1560, 470], [1640, 560], [1650, 680], [1600, 790], [1500, 830], [1400, 810], [1350, 760]].map(([x, y]) => aP(x, y)), 0.4),
     ],
-    magasagyasok: [teglalap(6.6, 2.4, 7.7, 3.5), teglalap(6.3, 6.8, 7.4, 7.9)],
-    cimke: [6.4, 9.6],
+    magasagyasok: [rombusz(...aP(775, 980), 0.42), rombusz(...aP(1290, 905), 0.42)],
+    cimke: aP(1200, 560),
   },
   {
-    id: 'B', nev: 'Előkert', leiras: 'A ház és az utca között: négy téglaszegélyes ágyás kavicssávval, középen a csobogó és a madáretető, hátul az olajfa. Színezett terv és fotók alapján.',
-    ut: teglalap(13.0, 2.6, 15.6, 4.0),
-    fulek: [teglalap(16.9, 2.6, 19.3, 4.0), teglalap(13.0, 0.7, 16.0, 1.9), teglalap(16.6, 0.7, 18.2, 1.9)],
-    cimke: [14.3, 3.05],
+    id: 'B', nev: 'Előkert', leiras: 'A ház és az utca között: kavicsos keret, középen kör alakú tér a csobogóval, körülötte ágyások, a ház előtt hosszú ágyás. Színezett terv alapján.',
+    ut: teglalapP(bP(490, 1105), bP(1580, 1330)),
+    fulek: [
+      teglalapP(bP(680, 555), bP(1590, 745)),
+      teglalapP(bP(510, 770), bP(850, 985)),
+      teglalapP(bP(1290, 820), bP(1590, 985)),
+      poly([[415, 300], [780, 300], [770, 420], [700, 470], [640, 555], [455, 555], [455, 650], [415, 650]].map(([x, y]) => bP(x, y))),
+    ],
+    cimke: bP(1000, 1290),
   },
   {
     id: 'C', nev: 'Kocsibeálló előtti ágyás', leiras: 'A kocsibeálló kerítése mentén, a vörös fák felé, kb. 6,9 m hosszan. Kék tollas terv alapján, a rajz minden tövével.',
@@ -81,10 +99,10 @@ export const AGYASOK = [
 
 // Fák (törzs helye, lombkorona sugara méterben)
 export const FAK = [
-  { id: 'vf1', nev: 'Vörös lombú fa', x: 3.0, y: 4.4, r: 2.2, szin: '#8d4a5c', tipus: 'lomb' },
-  { id: 'vf2', nev: 'Vörös lombú fa', x: 3.0, y: 10.6, r: 2.2, szin: '#8d4a5c', tipus: 'lomb' },
-  { id: 'olaj1', nev: 'Olajfa', x: 2.6, y: 7.5, r: 1.3, szin: '#9aa98a', tipus: 'orokzold' },
-  { id: 'olaj2', nev: 'Olajfa', x: 16.3, y: 1.3, r: 1.2, szin: '#9aa98a', tipus: 'orokzold' },
+  { id: 'vf1', nev: 'Vörös lombú fa', x: 3.0, y: 4.4, r: 2.0, szin: '#8d4a5c', tipus: 'lomb' },
+  { id: 'vf2', nev: 'Vörös lombú fa', x: 2.68, y: 9.37, r: 2.0, szin: '#8d4a5c', tipus: 'lomb' },
+  { id: 'olaj1', nev: 'Olajfa', x: 1.35, y: 6.9, r: 1.2, szin: '#9aa98a', tipus: 'orokzold' },
+  { id: 'olaj2', nev: 'Olajfa', x: 16.2, y: 1.55, r: 1.0, szin: '#9aa98a', tipus: 'orokzold' },
   { id: 'h1', nev: 'Lombhullató fa', x: 3.8, y: 26.0, r: 3.6, szin: '#9bb58f', tipus: 'lomb' },
   { id: 'h2', nev: 'Lombhullató fa', x: 11.9, y: 27.0, r: 2.8, szin: '#9bb58f', tipus: 'lomb' },
   { id: 'h3', nev: 'Lombhullató fa', x: 2.0, y: 32.9, r: 0.8, szin: '#9bb58f', tipus: 'lomb' },
@@ -94,9 +112,11 @@ export const FAK = [
   ...[[5.6, 20.4], [7.6, 20.4], [9.4, 21.0], [11.0, 22.1], [12.6, 23.3]].map(([x, y], i) => ({ id: 'es' + i, nev: 'Örökzöld sor', x, y, r: 1.0, szin: '#6f8f6a', tipus: 'orokzold' })),
 ];
 
-export const CSOBOGO = { x: 16.25, y: 3.1, r: 0.45 };
-export const AKNA = teglalap(18.4, 0.6, 19.4, 1.6);
-export const MADARETETO = { x: 17.15, y: 3.1 };
+export const CSOBOGO = { x: 16.2, y: 2.45, r: 0.4 };
+// kör alakú, kövezett tér a csobogó körül
+export const TER_B = { x: 16.2, y: 2.45, r: 1.3 };
+export const AKNA = teglalapP(bP(455, 560), bP(680, 750));
+export const MADARETETO = { x: 16.95, y: 2.2 };
 export const KAVICS_B = teglalap(12.4, 0.3, 19.7, 4.3);
 
 // A C ágyás tövei a rajzról (x, y rajzpixel, kód a rajzon).
@@ -119,5 +139,35 @@ export const REF = { I: 'G', J: 'H', 5: 'n', 6: 'o', 8: 'p', 9: 'q', 10: 'p', 7:
 export const zonaKod = (k) => (/^\d+$/.test(k) ? 'magas' : /^[a-z]$/.test(k) ? 'kozep' : 'alacsony');
 export const C_TOVEK = RAJZ.map(([x, y, kod], i) => ({ id: 'ct' + i, agyas: 'C', kod, ref: REF[kod] || kod, x: cX(x), y: cY(y) }));
 export const C_FAK = [[865, 320, 'I', 0.42], [1030, 345, 'II', 0.27], [1560, 305, 'III', 0.32]].map(([x, y, kod, r]) => ({ id: 'cf' + kod, agyas: 'C', kod, x: cX(x), y: cY(y), r }));
+
+// Az A és a B ágyás rajzon szereplő tövei (kóddal; az A kódjaihoz nincs jelmagyarázat)
+const A_RAJZ = [
+  [590, 962, 'Z7'], [622, 962, 'Z7'], [572, 993, 'Z3'], [660, 970, 'Z8'], [612, 998, 'Z3'], [567, 1027, 'Z8'], [712, 945, 'K3'], [785, 880, 'Z6'], [820, 875, 'Z6'],
+  [640, 1040, 'K6'], [678, 1032, 'K6'], [650, 1062, 'K6'], [712, 1077, 'K5'], [708, 1110, 'K5'], [742, 1095, 'K5'], [650, 1110, 'Z5'], [687, 1145, 'Z5'], [707, 1180, 'Z5'], [650, 1175, 'Z4'],
+  [770, 1125, 'Z11'], [772, 1165, 'Z11'], [830, 1140, 'Z11'], [870, 1130, 'Z2'], [910, 1110, 'Z2'], [958, 1100, 'Z7'], [997, 1082, 'Z7'], [1037, 1070, 'Z7'],
+  [815, 1085, 'H.m'], [855, 1062, 'H.m'], [870, 1095, 'H.m'],
+  [870, 795, 'K18'], [905, 790, 'K18'], [880, 825, 'K18'], [942, 805, 'K21'], [960, 832, 'K21'], [1010, 860, 'P8'], [1040, 850, 'P8'], [1037, 882, 'P8'],
+  [1000, 920, 'V.b'], [1030, 905, 'V.b'], [1000, 950, 'V.b'], [1035, 935, 'V.b'], [1003, 975, 'K1'], [1045, 980, 'K1'], [1015, 1020, 'K1'],
+  [1080, 868, 'K3'], [1100, 892, 'K3'], [1083, 918, 'K3'], [1095, 822, 'P2'], [1125, 820, 'P2'], [1100, 852, 'P2'], [1150, 822, 'K2'], [1190, 858, 'K2'],
+  [1225, 790, 'K17'], [1260, 795, 'K17'], [1270, 832, 'K24'], [1238, 862, 'K24'], [1218, 892, 'K21'], [1255, 742, 'Z8'], [1270, 770, 'Z8'], [1298, 797, 'Z8'],
+  [1178, 742, 'K22'], [1210, 745, 'K22'], [1180, 772, 'K22'],
+  [1090, 990, 'K6'], [1125, 985, 'K6'], [1110, 1015, 'K6'], [1095, 1055, 'Z10'], [1130, 1060, 'Z10'], [1165, 1030, 'Z10'], [1215, 975, 'K29'], [1250, 990, 'K29'], [1215, 1015, 'K29'],
+  [1225, 1050, 'Z3'], [1270, 1050, 'Z3'], [1320, 1045, 'Z3'], [1345, 1000, 'Z5'], [1375, 975, 'Z5'], [1385, 1005, 'Z5'], [1435, 940, 'Z7'], [1470, 955, 'Z7'], [1450, 985, 'Z7'], [1485, 905, 'Z4'],
+  [825, 470, 'P9'], [960, 365, ''], [1010, 340, ''], [1060, 340, ''],
+];
+const A_NAGY = [[885, 925, 'nyári orgona', 0.36], [945, 1035, 'cserjés pimpó', 0.25], [1165, 925, 'P13', 0.25]];
+export const LEPOKOVEK = [[880, 700], [945, 690], [1015, 685], [1090, 680], [1160, 678], [1225, 665]].map(([x, y]) => aP(x, y));
+export const PAD_A = teglalapP(aP(955, 700), aP(1150, 830));
+const B_RAJZ = [
+  [860, 640, 'R', 0.5], [1050, 640, 'T', 0.26], [1240, 620, 'R', 0.5], [1450, 620, 'lev', 0.2], [1520, 640, 'lev', 0.2],
+  [550, 925, 'Ar', 0.25], [660, 920, 'L', 0.3], [770, 925, 'lev', 0.28], [1330, 915, 'lev', 0.26], [1425, 905, 'L', 0.3], [1530, 905, 'Ar', 0.26],
+  [595, 1225, 'Hort', 0.45], [700, 1250, '', 0.25], [765, 1160, 'H.f', 0.36], [860, 1170, 'L', 0.22], [810, 1255, '', 0.24], [950, 1210, 'lev', 0.24], [1050, 1210, 'lev', 0.24],
+  [1140, 1205, 'lev', 0.24], [1250, 1230, '', 0.24], [1210, 1160, 'T', 0.2], [1320, 1160, 'H.f', 0.36], [1390, 1230, '', 0.24], [1520, 1210, 'Hort', 0.55],
+];
+export const EGYEB_TOVEK = [
+  ...A_RAJZ.map(([x, y, kod], i) => { const [X, Y] = aP(x, y); return { id: 'at' + i, agyas: 'A', kod, x: X, y: Y, r: 0.1 }; }),
+  ...A_NAGY.map(([x, y, kod, r], i) => { const [X, Y] = aP(x, y); return { id: 'an' + i, agyas: 'A', kod, x: X, y: Y, r, nagy: true }; }),
+  ...B_RAJZ.map(([x, y, kod, r], i) => { const [X, Y] = bP(x, y); return { id: 'bt' + i, agyas: 'B', kod, x: X, y: Y, r }; }),
+];
 
 export const alapKod = (k) => (k ? String(k).split(/[-/ ]/)[0].replace(/\.$/, '') : null);
