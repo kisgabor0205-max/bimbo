@@ -219,3 +219,17 @@ export function utbolPontok(d, lepes = 0.25) {
   const m = Math.floor(out.length / 2); // zárt görbe: két félben egyszerűsítünk
   return [...egyszerusit(out.slice(0, m + 1), 0.07).slice(0, -1), ...egyszerusit([...out.slice(m), out[0]], 0.07).slice(0, -1)];
 }
+// az ágyások külön igazítható részei (kulcs: '0' = fő forma, 'f0'… = további részek, 'm0'… = téglaágyások)
+const RESZNEVEK = {
+  A: { 0: 'fő ágyás', f0: 'utcai vörös fa töve', f1: 'hátsó vörös fa töve', m0: '1. téglaágyás', m1: '2. téglaágyás' },
+  B: { 0: 'ház előtti hosszú ágyás', f0: 'utcai hosszú ágyás', f1: 'szomszéd felőli kis ágyás', f2: 'járda felőli kis ágyás', f3: 'sarokágyás a vízóraaknánál' },
+  C: { 0: 'teljes ágyás' },
+};
+export function agyasReszek(a) {
+  return [
+    { kulcs: '0', d: a.ut },
+    ...(a.fulek || []).map((d, i) => ({ kulcs: 'f' + i, d })),
+    ...(a.magasagyasok || []).map((d, i) => ({ kulcs: 'm' + i, d, magas: true })),
+  ].map((r) => ({ ...r, nev: RESZNEVEK[a.id]?.[r.kulcs] || r.kulcs }));
+}
+export const reszKulcs = (b) => `${b.betu}:${b.resz ?? '0'}`;

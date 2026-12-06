@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import { TELEK, ELEMEK, JARDA, AGYASOK, FAK, CSOBOGO, TER_B, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, EGYEB_TOVEK, LEPOKOVEK, PAD_A, alapKod, zonaKod, sajatUt, kozeppont, pontBent, simaZart } from './kert.js';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { TELEK, ELEMEK, JARDA, AGYASOK, FAK, CSOBOGO, TER_B, MADARETETO, KAVICS_B, AKNA, C_TOVEK, C_FAK, EGYEB_TOVEK, LEPOKOVEK, PAD_A, alapKod, zonaKod, sajatUt, kozeppont, pontBent, simaZart, agyasReszek, reszKulcs } from './kert.js';
 
 const H = TELEK.mely;
 const ty = (y) => H - y; // szöveg-koordináta a megfordított térképhez
@@ -43,10 +43,20 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
   const cFak = C_FAK.map(hely).filter((t) => !t.rejtett);
   const egyeb = EGYEB_TOVEK.map(hely).filter((t) => !t.rejtett);
   const ujTovek = tovekDb.filter((t) => !t.alap && !t.rejtett).map((t) => (huzPoz?.id === t.id ? { ...t, x: huzPoz.x, y: huzPoz.y } : t));
-  const felulAgyas = Object.fromEntries(agyasokDb.filter((b) => b.felulir).map((b) => [b.betu, b]));
+  const felulAgyas = Object.fromEntries(agyasokDb.filter((b) => b.felulir).map((b) => [reszKulcs(b), b]));
+  const szerkKulcs = szerk?.igazit?.kulcs;
   const sajatok = agyasokDb.filter((b) => !b.felulir);
   const minden = [...AGYASOK.map((a) => ({ id: a.id, nev: a.nev, leiras: a.leiras })), ...sajatok.map((b) => ({ id: b.betu, nev: b.nev, leiras: b.leiras || 'Saját rajzolású ágyás a Tervezőből.' }))];
 
+  useEffect(() => {
+    if (!szerkKulcs || !svg.current) return;
+    const pts = szerk.igazit.pontok; const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const r = svg.current.getBoundingClientRect(); const asp = r.height / r.width || 1;
+    let w = Math.max(x1 - x0, 2.5) + 2.5, h = Math.max(y1 - y0, 2.5) + 2.5;
+    if (h / w > asp) w = h / asp; else h = w * asp;
+    setVb([(x0 + x1) / 2 - w / 2, H - (y0 + y1) / 2 - h / 2, w, h]);
+  }, [szerkKulcs]); // eslint-disable-line react-hooks/exhaustive-deps
   const telek = (e) => { const [lx, ly] = toLocal(e); return [lx, H - ly]; };
   const agyasNal = (x, y) => {
     for (const b of agyasokDb) if (pontBent([x, y], b.pontok)) return b.betu;
@@ -70,9 +80,11 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
   };
   const megy = (id) => { setAgyas(id); setVb(id ? agyasKeret(id, agyasokDb) : TELJES); };
 
+  // képernyő → térkép-koordináta; a „meet” illesztés miatti üres sávokat is figyelembe veszi
+  const upp = (v) => { const r = svg.current.getBoundingClientRect(); return Math.max(v[2] / r.width, v[3] / r.height); };
   const toLocal = (e) => {
-    const r = svg.current.getBoundingClientRect();
-    return [vb[0] + ((e.clientX - r.left) / r.width) * vb[2], vb[1] + ((e.clientY - r.top) / r.height) * vb[3]];
+    const r = svg.current.getBoundingClientRect(); const u = upp(vb);
+    return [vb[0] + vb[2] / 2 + (e.clientX - (r.left + r.width / 2)) * u, vb[1] + vb[3] / 2 + (e.clientY - (r.top + r.height / 2)) * u];
   };
   const zoomV = ([x, y, w, h], k, c) => {
     const cx = c ? c[0] : x + w / 2, cy = c ? c[1] : y + h / 2;
@@ -118,7 +130,8 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
       const c = toLocal({ clientX: m1[0], clientY: m1[1] });
       setVb((v) => {
         const z = d0 > 0 && d1 > 0 ? zoomV(v, d0 / d1, c) : v;
-        return [z[0] - ((m1[0] - m0[0]) / r.width) * z[2], z[1] - ((m1[1] - m0[1]) / r.height) * z[3], z[2], z[3]];
+        const u = Math.max(z[2] / r.width, z[3] / r.height);
+        return [z[0] - (m1[0] - m0[0]) * u, z[1] - (m1[1] - m0[1]) * u, z[2], z[3]];
       });
       return;
     }
@@ -141,8 +154,8 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
       return;
     }
     if (!drag.current) return;
-    const r = svg.current.getBoundingClientRect();
-    const dx = ((e.clientX - drag.current.x) / r.width) * vb[2], dy = ((e.clientY - drag.current.y) / r.height) * vb[3];
+    const u = upp(drag.current.vb);
+    const dx = (e.clientX - drag.current.x) * u, dy = (e.clientY - drag.current.y) * u;
     if (Math.abs(dx) + Math.abs(dy) > 0.02) { drag.current.moved = true; const o = drag.current.vb; setVb([o[0] - dx, o[1] - dy, o[2], o[3]]); }
   };
   const onUp = (e) => {
@@ -232,22 +245,25 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
             {/* ágyások */}
             {AGYASOK.map((a) => (
               <g key={a.id} className={'agyas' + (agyas === a.id ? ' akt' : '')} onClick={klik(() => megy(a.id))}>
-                {[felulAgyas[a.id] ? sajatUt(felulAgyas[a.id]) : a.ut, ...(a.fulek || [])].map((d, i) => (
-                  <g key={i}>
-                    <path ref={(el) => { if (el) utak.current.set(a.id + ':' + i, el); }} d={d} fill="var(--acc2)" fillOpacity={agyas === a.id ? 0.3 : 0.45} filter="url(#akvarell)" />
-                    <path d={d} fill="none" stroke="var(--ink)" strokeWidth={sw(.07)} filter="url(#ceruza)" />
-                  </g>
-                ))}
-                {(a.magasagyasok || []).map((d, i) => (
-                  <g key={'m' + i}>
-                    <path d={d} fill="var(--low)" fillOpacity=".8" />
-                    <path d={d} fill="none" stroke="var(--ink)" strokeWidth={sw(.11)} filter="url(#ceruza)" />
-                  </g>
-                ))}
+                {agyasReszek(a).map((r) => {
+                  const k = a.id + ':' + r.kulcs; if (szerkKulcs === k) return null;
+                  const d = felulAgyas[k] ? sajatUt(felulAgyas[k]) : r.d;
+                  return r.magas ? (
+                    <g key={r.kulcs}>
+                      <path d={d} fill="var(--low)" fillOpacity=".8" />
+                      <path d={d} fill="none" stroke="var(--ink)" strokeWidth={sw(.11)} filter="url(#ceruza)" />
+                    </g>
+                  ) : (
+                    <g key={r.kulcs}>
+                      <path ref={(el) => { if (el) utak.current.set(k, el); else utak.current.delete(k); }} d={d} fill="var(--acc2)" fillOpacity={agyas === a.id ? 0.3 : 0.45} filter="url(#akvarell)" />
+                      <path d={d} fill="none" stroke="var(--ink)" strokeWidth={sw(.07)} filter="url(#ceruza)" />
+                    </g>
+                  );
+                })}
               </g>
             ))}
 
-            {sajatok.map((b) => (
+            {sajatok.filter((b) => szerkKulcs !== 'sajat:' + b.betu).map((b) => (
               <g key={b.id} className={'agyas' + (agyas === b.betu ? ' akt' : '')} onClick={klik(() => megy(b.betu))}>
                 <path d={sajatUt(b)} fill="var(--acc2)" fillOpacity={agyas === b.betu ? 0.3 : 0.45} filter="url(#akvarell)" />
                 <path d={sajatUt(b)} fill="none" stroke="var(--ink)" strokeWidth={sw(.07)} filter="url(#ceruza)" />

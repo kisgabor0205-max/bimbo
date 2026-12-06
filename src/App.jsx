@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Terkep from './Terkep.jsx';
-import Tervezo from './Tervezo.jsx';
+import Tervezo, { Kerdes } from './Tervezo.jsx';
 import Belepes from './Belepes.jsx';
 import { sb, profilom, elemekBetolt, elemMent, kezdoAdatokFeltolt } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
@@ -141,7 +141,10 @@ function Hamarosan({ cim, szoveg }) {
 export default function App() {
   const [tema, setTema] = useState(() => mentett('tema', 'rozsa'));
   const [nevIdx, setNevIdx] = useState(() => +mentett('nev', 0));
-  const [lap, setLap] = useState('terkep');
+  const [lap, setLapNyers] = useState('terkep');
+  const kilepesOr = useRef(null);
+  const [kilepKerdes, setKilepKerdes] = useState(null);
+  const setLap = (uj) => { if (lap === 'tervezo' && uj !== 'tervezo' && kilepesOr.current) setKilepKerdes(uj); else setLapNyers(uj); };
   const [honap, setHonap] = useState(7);
   const [reteg, setReteg] = useState('virag');
   const [agyas, setAgyas] = useState(null);
@@ -223,11 +226,15 @@ export default function App() {
         {lap === 'tar' && <Novenytar novenyek={novenyek} onNoveny={setKiv} agyasLista={agyasLista} />}
         {lap === 'tervezo' && (szerkeszthet
           ? <Tervezo novenyek={novenyek} setNovenyek={setNovenyek} tovekDb={tovekDb} setTovekDb={setTovekDb} agyasokDb={agyasokDb} setAgyasokDb={setAgyasokDb}
-              terkepProps={terkepProps} onNoveny={(p) => p && setKiv(p)} />
+              terkepProps={terkepProps} onNoveny={(p) => p && setKiv(p)} kilepesOr={kilepesOr} />
           : <Hamarosan cim="Tervező" szoveg="A tervezéshez szerkesztői jog kell – szólj Gábornak." />)}
         {lap === 'teendok' && <Hamarosan cim="Teendők" szoveg="Metszés, tápanyag, téli védelem – a növényadatokból automatikusan." />}
         {lap === 'naplo' && <Hamarosan cim="Kertnapló" szoveg="Fotók dátummal, előtte–utána, madárnapló." />}
       </main>
+      {kilepKerdes && <Kerdes cim="Nem mentett változás" szoveg="A Tervezőben van mentetlen munkád. Mented, mielőtt kilépsz?"
+        onMent={() => { kilepesOr.current?.ment(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
+        onElvet={() => { kilepesOr.current?.elvet(); kilepesOr.current = null; setLapNyers(kilepKerdes); setKilepKerdes(null); }}
+        onMegse={() => setKilepKerdes(null)} />}
       <Kartya p={kiv} testverek={testverek} onClose={() => setKiv(null)} szerkeszthet={szerkeszthet} onMent={novenyMent} agyasLista={agyasLista} />
     </div>
   );
