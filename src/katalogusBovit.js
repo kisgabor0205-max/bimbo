@@ -15,7 +15,9 @@ export const latinKulcs = (l) => (l || '').toLowerCase().replace(/[‘’'"×®�
 
 // kertészeti kategóriakódok → katalógus-kategória (ha a nemzetség nem ismert)
 export const KATKOD = { E: 'évelő', S: 'évelő', F: 'díszfű', C: 'cserje, fa', O: 'cserje, fa', Z: 'fűszer, haszon', B: 'fűszer, haszon', R: 'cserje, fa', U: 'futó, kúszó', K: 'futó, kúszó', M: 'díszfű' };
-const GYUMOLCS = { Tulipánhagyma: 'Tulipa', Eper: 'Fragaria × ananassa', Málna: 'Rubus idaeus', Ribizli: 'Ribes rubrum', Szeder: 'Rubus fruticosus', Szedermálna: 'Rubus', Köszméte: 'Ribes uva-crispa', Josta: 'Ribes × nidigrolaria' };
+const MAGYAR_NEMZ = { Erika: 'Erica', Nárcisz: 'Narcissus', Tulipánhagyma: 'Tulipa', Tulipán: 'Tulipa' };
+const SZINSZO = /^(fehér|kék|sárga|lila|piros|rózsaszín|bordó|narancs|vörös|krém)$/i;
+const GYUMOLCS = { Eper: 'Fragaria × ananassa', Málna: 'Rubus idaeus', Ribizli: 'Ribes rubrum', Szeder: 'Rubus fruticosus', Szedermálna: 'Rubus', Köszméte: 'Ribes uva-crispa', Josta: 'Ribes × nidigrolaria' };
 
 const SZINEK = [
   [/\b(fehér|white|alba|albus|album|snow|hó|ivory|cream|krém|blanc|weiss|pearl|perl|bianca|vanilla)/i, '#f4f1ea'],
@@ -34,8 +36,9 @@ function szetszed(nyers) {
   s = s
     .replace(/\b\d+([,.]\d+)?\s*\/\s*\d+([,.]\d+)?(\s*cm)?/gi, '') // méret: 150/170, 6/8
     .replace(/\b\d+([,.]\d+)?\s?[-–]\s?\d+([,.]\d+)?\s?(cm|m|l|db)\b/gi, '').replace(/\b\d+([,.]\d+)?\s?(cm|l|db)\b/gi, '')
-    .replace(/\b(CS|C|K|P|MT|TM|T)\s?\d+([,.]\d+)?\b/g, '').replace(/\bTM\b/g, '')
-    .replace(/\bSZGY\b|\bszabadgyökerű\b/gi, '')
+    .replace(/\b(CS|C|K|P|MT|TM|T)\s?\d+([,.]\d+)?\b/gi, '').replace(/\bTM\b/g, '')
+    .replace(/\bSZGY\b/gi, '').replace(/szabadgyökerű\s*/gi, '').replace(/\b\d+\s?darabos\b/gi, '')
+    .replace(/^P\. laurocerasus/, 'Prunus laurocerasus')
     .replace(/\b\d+([,.]\d+)?\s?[-–]\s?\d+([,.]\d+)?\s?(cm|m|l|db)\b/gi, '').replace(/\b\d+([,.]\d+)?\s?(cm|l|db)\b/gi, '')
     .replace(/\s*,\s*(?=[-–/]|$)/g, ' ').replace(/,\s*,/g, ',')
     .replace(/\s+/g, ' ').trim();
@@ -47,13 +50,17 @@ function szetszed(nyers) {
   const zar = (lat.match(/\(([^)]*)\)/) || [])[1];
   lat = lat.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   if (zar && !/^[A-Z][a-z]+$/.test(zar) && !hu) hu = zar;
+  // fordított sorrend: előbb a magyar, utána a latin név
+  if (hu && /[áéíóöőúüű]/i.test(lat.split(' ')[0] + lat.split(' ')[1]) && (/^[A-Z]\.\s[a-z]/.test(hu) || (/^[A-Z][a-z]+\s[a-z]/.test(hu) && Object.hasOwn(NEMZ, hu.split(' ')[0])))) [lat, hu] = [hu, lat[0].toUpperCase() + lat.slice(1)];
+  lat = lat.replace(/^P\. laurocerasus/, 'Prunus laurocerasus');
   return { lat, hu };
 }
 function latinRendez(lat) {
-  lat = lat.replace(/(\w)'(\w)/g, '$1’$2'); // Wim's Red – a szón belüli aposztróf nem idézőjel
+  lat = lat.replace(/([a-z])'(s|t|ll)\b/g, '$1’$2').replace(/\b([dlDL])'([A-Z])/g, '$1’$2').replace(/^([A-Z][a-z]+)'(?=[A-Z])/, "$1 '"); // Wim's Red – a szón belüli aposztróf nem idézőjel; Rosa'Fairy → Rosa 'Fairy
   { const t = lat.split(' '); if (t.length === 2 && /^[A-Z][a-z]+$/.test(t[1]) && /(ata|osa|ensis|oides|iana|ifolia|iflora|ii|ae|us|um|ana|ina|ica)$/.test(t[1]) && !/'/.test(lat)) lat = t[0] + ' ' + t[1].toLowerCase(); }
   // nemzetség + kisbetűs fajnév/jelzők, a többi a fajta – idézőjelbe tesszük, ha nincs
   lat = lat.replace(/\bx\b/g, '×').replace(/\s+/g, ' ').trim();
+  if ((lat.match(/'/g) || []).length % 2 === 1) lat += "'"; // lezáratlan fajtanév
   if (/'/.test(lat)) return lat.replace(/'\s+/g, "'").replace(/\s+'/g, " '").replace(/' ([^']*)'/, " '$1'");
   const t = lat.split(' ');
   let i = 1;
@@ -80,13 +87,27 @@ export function szinCsoport(hex) {
   return l > 0.65 ? 'rozsaszin' : l < 0.4 ? 'bordo' : 'lila';
 }
 
+function ures(nev, hu, katKod, bolt) {
+  const n = nev.replace(/'/g, '').trim(); const kat = own(KATKOD, katKod) || 'évelő';
+  return { magyar: hu ? `${n} – ${hu}` : n, latin: n, katkat: kat, viragzas: null, honapok: [], szin: szinBol(n), magassag: null, zona: null, feny: null, viz: null, telallo: null, beporzo: false,
+    haziallat: 'nincs adat', forras: [bolt], nemzetseg: n.split(' ')[0], megjegyzes: 'Csomag vagy keverék – a pontos növények a kertészetnél derülnek ki.' };
+}
+
 export function tetelbol(nyers, katKod, bolt) {
   let { lat, hu } = szetszed(nyers);
+  // magyar nemzetségnév latin helyett (Erika – fehér, Nárcisz hagyma…)
+  { const g0 = lat.split(/[\s']/)[0]; const L = own(MAGYAR_NEMZ, g0);
+    if (L) { const rest = lat.slice(g0.length).replace(/\bhagyma\b/i, '').replace(/'/g, '').trim(); const szo = [rest, hu].filter((x) => x && x.toLowerCase() !== g0.toLowerCase()).join(', ');
+      hu = g0 + (szo ? ` (${szo.toLowerCase()})` : ''); lat = L + (rest && !SZINSZO.test(rest) && !/keverék/i.test(rest) ? ` '${rest}'` : ''); } }
+  // magyar színszó a latin név végén (Iris fehér) → a magyar névbe
+  { const t = lat.split(' '); if (t.length >= 2 && SZINSZO.test(t[t.length - 1])) { const sz = t.pop(); lat = t.join(' '); hu = hu ? `${hu} (${sz.toLowerCase()})` : ''; } }
+  // csak magyar név (pl. „Színes sziklakert”): latin helyett az egész név
+  { const g0 = lat.split(/[\s']/)[0]; if (katKod !== 'R' && ((/[áéíóöőúüű]/i.test(g0) && !own(GYUMOLCS, g0)) || /pakk|csomag|keverék|sziklakert\b/i.test(nyers) && !own(MAGYAR_NEMZ, g0) && !Object.values(MAGYAR_NEMZ).includes(g0))) return ures(lat, hu, katKod, bolt); }
   let gen = lat.split(/[\s']/)[0].replace(/[^A-Za-zÀ-ű-]/g, '');
   const t2 = (lat.split(' ')[1] || '').replace(/[^A-Za-z]/g, '');
   if (!own(NEMZ, own(ALIAS, gen) || gen) && !own(GYUMOLCS, gen) && own(NEMZ, t2)) { lat = `${t2} '${lat.replace(t2, '').replace(/\s+/g, ' ').trim()}'`; gen = t2; }
   if (own(GYUMOLCS, gen)) { const fajta = lat.slice(gen.length).trim(); hu = `${gen}${fajta ? ' ' + fajta : ''}${hu ? ` (${hu})` : ''}`; lat = own(GYUMOLCS, gen) + (fajta ? ` '${fajta.replace(/'/g, '')}'` : ''); gen = lat.split(' ')[0]; }
-  else if (katKod === 'R' && gen !== 'Rosa') { const tor = /törzses/i.test(nyers); const nev = lat.replace(/\(.*?\)/g, '').replace(/\brózsa\b/gi, '').trim(); lat = `Rosa '${nev}'`; hu = /rózsa/i.test(hu) ? hu : (hu ? hu + ' – ' : '') + (tor ? 'törzses rózsa' : 'rózsa'); gen = 'Rosa'; }
+  else if (katKod === 'R' && gen !== 'Rosa') { const tor = /törzses/i.test(nyers); const nev = lat.replace(/\(.*?\)/g, '').replace(/\brózsa\b/gi, '').trim(); lat = `Rosa '${nev}'`; hu = /^(törzses )?rózsa$/i.test(hu) ? `${hu[0].toUpperCase() + hu.slice(1)} ‘${nev}’` : /rózsa/i.test(hu) ? hu[0].toUpperCase() + hu.slice(1) : (hu ? hu + ' – ' : '') + (tor ? `Törzses rózsa ‘${nev}’` : `Rózsa ‘${nev}’`); gen = 'Rosa'; }
   gen = own(ALIAS, gen) || gen;
   lat = latinRendez(lat.replace(/^\S+/, (w) => own(ALIAS, w.replace(/[^A-Za-z-]/g, '')) || w));
   const faj = lat.split(' ').slice(0, 2).join(' ').replace(/'.*$/, '').trim();
