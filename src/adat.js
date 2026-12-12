@@ -149,3 +149,89 @@ export async function olajfaPotlas(novenyek, tovekDb) {
   await sb.from('elemek').upsert({ id: OLAJ_POTLAS, tipus: 'beallitas', adat: { mikor: new Date().toISOString() } });
   return { ujNov, ujTo };
 }
+
+// ---------- Biztonsági mentés (a „fotok” tárolóba, mentesek/ mappa) ----------
+const MAPPA = 'mentesek';
+export async function teljesAdat() {
+  const sorok = []; let tol = 0;
+  for (;;) { // lapozva, mert sok sor lehet
+    const { data, error } = await sb.from('elemek').select('id, tipus, adat, torolve, frissitve').order('id').range(tol, tol + 999);
+    if (error) throw error; sorok.push(...data); if (data.length < 1000) break; tol += 1000;
+  }
+  return { app: 'Bimbó – Timi kertbirodalma', mikor: new Date().toISOString(), sorok };
+}
+export async function mentesek() {
+  const { data, error } = await sb.storage.from('fotok').list(MAPPA, { limit: 200, sortBy: { column: 'name', order: 'desc' } });
+  if (error) throw error;
+  return (data || []).filter((f) => f.name.endsWith('.json'));
+}
+export async function mentesKeszit() {
+  const adat = await teljesAdat();
+  const nev = adat.mikor.replace(/[:.]/g, '-').slice(0, 19) + '.json';
+  const { error } = await sb.storage.from('fotok').upload(`${MAPPA}/${nev}`, new Blob([JSON.stringify(adat)], { type: 'application/json' }), { contentType: 'application/json' });
+  if (error) throw error;
+  // csak az utolsó 12 mentés marad meg
+  const lista = await mentesek();
+  const regi = lista.slice(12).map((f) => `${MAPPA}/${f.name}`);
+  if (regi.length) await sb.storage.from('fotok').remove(regi);
+  return { nev, adat };
+}
+// hetente egyszer, ha szerkesztő nyitja meg az appot
+export async function automataMentes() {
+  const lista = await mentesek();
+  const utolso = lista[0]?.created_at ? new Date(lista[0].created_at) : null;
+  if (utolso && Date.now() - utolso.getTime() < 7 * 864e5) return null;
+  return mentesKeszit();
+}
+export async function mentesBetolt(nev) {
+  const { data, error } = await sb.storage.from('fotok').download(`${MAPPA}/${nev}`);
+  if (error) throw error;
+  return JSON.parse(await data.text());
+}
+// visszaállítás egy mentésből: a mentés sorai visszakerülnek, a később létrehozott sorok törölt jelölést kapnak
+export async function visszaallit(mentes) {
+  if (!Array.isArray(mentes?.sorok)) throw new Error('ez nem Bimbó-mentés');
+  const most = await teljesAdat();
+  const benne = new Set(mentes.sorok.map((r) => r.id));
+  const sorok = [
+    ...mentes.sorok.map(({ id, tipus, adat, torolve }) => ({ id, tipus, adat, torolve: !!torolve })),
+    ...most.sorok.filter((r) => !benne.has(r.id) && !r.torolve).map(({ id, tipus, adat }) => ({ id, tipus, adat, torolve: true })),
+  ];
+  for (let i = 0; i < sorok.length; i += 200) {
+    const { error } = await sb.from('elemek').upsert(sorok.slice(i, i + 200));
+    if (error) throw error;
+  }
+  return sorok.length;
+}
+export function letolt(adat, nev) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(adat)], { type: 'application/json' }));
+  a.download = nev; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// ---------- Meghívottak (csak admin) ----------
+export async function meghivottak() {
+  const { data, error } = await sb.from('meghivottak').select('*').order('email');
+  if (error) throw error; return data;
+}
+export async function meghivottMent(m) {
+  const { error } = await sb.from('meghivottak').upsert({ email: m.email.trim().toLowerCase(), szerep: m.szerep, nev: m.nev?.trim() || null });
+  if (error) throw error;
+}
+export async function meghivottTorol(email) {
+  const { error } = await sb.from('meghivottak').delete().eq('email', email);
+  if (error) throw error;
+}
+
+// ---------- Kézikönyv (védett tárolóban, csak bejelentkezve) ----------
+const KK = 'kezikonyv/Bimbo-kezikonyv.pdf';
+export async function kezikonyvUrl() {
+  const { data, error } = await sb.storage.from('fotok').createSignedUrl(KK, 3600);
+  if (error) throw error; return data.signedUrl;
+}
+export async function kezikonyvFeltolt(fajl) {
+  await sb.storage.from('fotok').remove([KK]);
+  const { error } = await sb.storage.from('fotok').upload(KK, fajl, { contentType: 'application/pdf' });
+  if (error) throw error;
+}

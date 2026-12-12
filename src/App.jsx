@@ -8,7 +8,9 @@ import Teendok from './Teendok.jsx';
 import Ajanlo from './Ajanlo.jsx';
 import Nyomtatas from './Nyomtatas.jsx';
 import Belepes from './Belepes.jsx';
-import { sb, profilom, elemekBetolt, elemMent, foglaltAzonositok, faPotlas, olajfaPotlas, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
+import { MentesBlokk, AdminBlokk, kezikonyvMegnyit } from './Beallitasok.jsx';
+import Udvozlo from './Udvozlo.jsx';
+import { sb, profilom, elemekBetolt, elemMent, foglaltAzonositok, faPotlas, olajfaPotlas, automataMentes, kezdoAdatokFeltolt, adatverzio, adatFrissites, ADATVERZIO } from './adat.js';
 import { TEMAK, NEVEK } from './temak.js';
 import { ALAP_AGYASOK, rovidKod, betuSzin } from './kert.js';
 
@@ -238,6 +240,7 @@ export default function App() {
   const [faKiv, setFaKiv] = useState(null);
   const [nyomtatCel, setNyomtatCel] = useState(null);
   const [beall, setBeall] = useState(false);
+  const [udv, setUdv] = useState(false);
   const [munkamenet, setMunkamenet] = useState(undefined);
   const [profil, setProfil] = useState(null);
   const [novenyek, setNovenyek] = useState([]);
@@ -264,6 +267,8 @@ export default function App() {
     try {
       const [pr, nv, tv, ag, ve, te, be, ke] = await Promise.all([profilom(), elemekBetolt('noveny'), elemekBetolt('to'), elemekBetolt('agyas'), adatverzio(), elemekBetolt('teendo'), elemekBetolt('beallitas'), elemekBetolt('terv')]);
       setKertelemekDb(ke);
+      try { if (pr?.id && !localStorage.getItem('bimbo-udv-' + pr.id)) setUdv(true); } catch { /* */ }
+      if (pr?.szerep === 'admin' || pr?.szerep === 'szerkeszto') automataMentes().catch(() => {}); // heti biztonsági mentés
       setNyersKat(be.filter((b) => b.id.startsWith('katalogus-nyers-')));
       setHatterek(be.filter((b) => b.id.startsWith('hatter-')));
       setHatterKepek(Object.fromEntries(be.filter((b) => b.id.startsWith('hatterkep-')).map((b) => ['hatter-' + b.id.slice('hatterkep-'.length), b.kep])));
@@ -374,12 +379,16 @@ export default function App() {
           <div className="beall">
             <div className="beall-cim">Téma</div>
             {Object.entries(TEMAK).map(([k, t]) => <label key={k}><input type="radio" name="tema" checked={tema === k} onChange={() => setTema(k)} /> {t.nev}</label>)}
+            <button className="masod-gomb" onClick={kezikonyvMegnyit}>📖 Kézikönyv</button>
+            {szerkeszthet && <MentesBlokk admin={profil?.szerep === 'admin'} />}
+            {profil?.szerep === 'admin' && <AdminBlokk />}
             <div className="beall-cim">Fiók</div>
             <div className="small">{profil?.nev || profil?.email} · {({ admin: 'admin', szerkeszto: 'szerkesztő', nezo: 'néző' })[profil?.szerep] || ''}</div>
             <button className="masod-gomb" onClick={() => sb.auth.signOut()}>Kijelentkezés</button>
           </div>
         )}
       </nav>
+      {udv && <Udvozlo nev={profil?.nev} logo={<Logo meret={60} />} db={novenyek.length} onClose={() => { setUdv(false); try { localStorage.setItem('bimbo-udv-' + profil.id, '1'); } catch { /* */ } }} />}
       <main className="tartalom">
         {profil?.szerep === 'admin' && novenyek.length > 0 && verzio < ADATVERZIO && (
           <div className="uzenet ok sav">Elkészültek a bővített növényadatok és az egységes kódok (pl. ECH-01).
