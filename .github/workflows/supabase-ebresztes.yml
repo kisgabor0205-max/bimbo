@@ -11,8 +11,14 @@ jobs:
     steps:
       - name: Adatbázis lekérdezése
         run: |
-          KOD=$(curl -s -o valasz.txt -w '%{http_code}' -X POST \
-            'https://yoptmdiinhxjueacefis.supabase.co/rest/v1/rpc/ebreszto' \
-            -H 'apikey: sb_publishable__UyeZhj7mcBrQxashMdixA_qFikPyaR' -H 'Content-Type: application/json' -d '{}')
-          echo "HTTP $KOD"; cat valasz.txt; echo
-          test "$KOD" = "200"
+          # Egy pillanatnyi Supabase/Cloudflare-hiba (pl. 526, 5xx) miatt ne bukjon el: 4 próbálkozás, 2 perc szünettel.
+          for i in 1 2 3 4; do
+            KOD=$(curl -s -o valasz.txt -w '%{http_code}' -X POST \
+              'https://yoptmdiinhxjueacefis.supabase.co/rest/v1/rpc/ebreszto' \
+              -H 'apikey: sb_publishable__UyeZhj7mcBrQxashMdixA_qFikPyaR' -H 'Content-Type: application/json' -d '{}')
+            echo "Próba $i: HTTP $KOD"
+            if [ "$KOD" = "200" ]; then cat valasz.txt; echo; exit 0; fi
+            head -c 300 valasz.txt; echo
+            [ $i -lt 4 ] && sleep 120
+          done
+          exit 1
