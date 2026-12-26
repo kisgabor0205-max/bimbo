@@ -392,9 +392,12 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
               </g>
             ))}
 
+            {/* a csobogó körüli kövezett tér a fák alatt, hogy a lomb rálógjon */}
+            <circle cx={TER_B.x} cy={TER_B.y} r={TER_B.r} fill="var(--side)" stroke="var(--soft)" strokeWidth=".03" />
+
             {/* fák */}
             {FAK.map((t0) => { const t = faAdat(t0); return (
-              <g key={t.id} opacity={agyas && agyas !== 'A' ? 0.55 : 1}>
+              <g key={t.id} opacity={agyas && agyas !== (t0.agyas || 'A') ? 0.55 : 1}>
                 {lomb ? (<>
                 <circle cx={t.x} cy={t.y} r={t.r} fill={t.szin} fillOpacity={t.tipus === 'orokzold' ? 0.4 : 0.28} filter="url(#akvarell)" pointerEvents="none" />
                 <circle cx={t.x} cy={t.y} r={t.r} fill="none" stroke="var(--ink)" strokeWidth={sw(.05)} strokeDasharray={`${sw(.18)} ${sw(.12)}`} filter="url(#ceruza)" pointerEvents="none" />
@@ -406,7 +409,6 @@ export default function Terkep({ novenyek, honap, setHonap, reteg, setReteg, kiv
                 {onFa && <circle cx={t.x} cy={t.y} r={0.12} fill={t.nev !== t0.nev ? 'var(--acc)' : 'var(--ink)'} fillOpacity=".55" pointerEvents="none" />}
               </g>
             ); })}
-            <circle cx={TER_B.x} cy={TER_B.y} r={TER_B.r} fill="var(--side)" stroke="var(--soft)" strokeWidth=".03" />
             <path d={AKNA} fill="#b9b2a6" stroke="var(--ink)" strokeWidth={sw(.05)} />
             {kertelemek.filter((e) => fajtaja(e) === 'pont').map((e) => (
               <g key={e.id} className={elemMod ? 'kertelem' : ''} pointerEvents={elemMod ? undefined : 'none'} onPointerDown={elemLe(e)}

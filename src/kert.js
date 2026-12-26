@@ -121,7 +121,7 @@ export const FAK = [
   { id: 'vf1', nev: 'Vörös lombú fa', x: 4.65, y: 4.1, r: 1.7, szin: '#8d4a5c', tipus: 'lomb' },
   { id: 'vf2', nev: 'Vörös lombú fa', x: 3.85, y: 10.1, r: 1.7, szin: '#8d4a5c', tipus: 'lomb' },
   { id: 'olaj1', nev: 'Olajfa', x: 1.66, y: 7.03, r: 1.3, szin: '#9aa98a', tipus: 'orokzold' },
-  { id: 'olaj2', nev: 'Olajfa', x: 16.2, y: 1.55, r: 1.0, szin: '#9aa98a', tipus: 'orokzold' },
+  { id: 'olaj2', agyas: 'B', nev: 'Olajfa', x: 16.2, y: 1.55, r: 1.0, szin: '#9aa98a', tipus: 'orokzold' },
   { id: 'h1', nev: 'Lombhullató fa', x: 3.8, y: 26.0, r: 3.6, szin: '#9bb58f', tipus: 'lomb' },
   { id: 'h2', nev: 'Lombhullató fa', x: 11.9, y: 27.0, r: 2.8, szin: '#9bb58f', tipus: 'lomb' },
   { id: 'h3', nev: 'Lombhullató fa', x: 2.0, y: 32.9, r: 0.8, szin: '#9bb58f', tipus: 'lomb' },
